@@ -1,0 +1,25 @@
+/* Shared tokens: deck + prototype. Direction: serif display + grey sans (img1),
+   soft glow fields (img2), night indigo / magenta / amber lantern (img3) on Wingmann purple. */
+:root{
+  color-scheme:light;
+  --bg:#fff; --ink:#17142b; --grey:#6d6a80; --mute:#a3a0b4; --line:#ecebf3; --soft:#f6f5fb;
+  --indigo:#262566; --violet:#6b4fd8; --plum:#4a2c8f; --magenta:#d8467f; --amber:#f4ab45; --peach:#ffe6d6;
+  --ok:#1f8a5b; --no:#c2384a;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+
+/* Device shell. Screens are designed at 390x844 and scaled by --s. */
+.dev{--s:.66;position:relative;width:calc(390px*var(--s) + 20px);height:calc(844px*var(--s) + 20px);
+  padding:10px;border-radius:calc(54px*var(--s) + 10px);background:#0f0e17;
+  box-shadow:0 1px 0 1px #2a2838 inset,0 30px 60px -24px rgba(38,37,102,.35),0 12px 24px -12px rgba(23,20,43,.25);flex:none}
+.dev .vp{width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(46px*var(--s));overflow:hidden;position:relative;background:#fff}
+.dev .ph{width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;position:absolute;inset:0}
+.dev .isl{position:absolute;top:calc(11px*var(--s) + 10px);left:50%;translate:-50% 0;width:calc(120px*var(--s));height:calc(34px*var(--s));background:#0f0e17;border-radius:99px;z-index:9}

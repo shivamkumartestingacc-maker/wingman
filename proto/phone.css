@@ -1,0 +1,64 @@
+/* App screens. Everything scoped under .ph (390x844 canvas). */
+.ph{font-family:var(--sans);color:#1d1730;background:#fbf9ff;overflow:hidden;display:flex;flex-direction:column}
+.ph *{box-sizing:border-box}
+.ph .sb{height:50px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px 36px;font:600 16px/1 var(--sans)}
+.ph .sb i{display:flex;gap:6px;align-items:center;font-style:normal}
+.ph .body{flex:1;overflow:hidden;position:relative}
+
+/* ---------- Current Wingmann Home (recreated from screenshot) ---------- */
+.now{background:#f7f4fd}
+.now .top{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 4px}
+.now .top b{font:400 26px/1 var(--serif);color:#2a1a5e;letter-spacing:.2px}
+.now .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #ebe5f7}
+.now .hi{padding:14px 22px 0;font:400 30px/1.1 var(--serif);color:#1e1440}
+.now .hi span{display:block;font:14px/1.4 var(--sans);color:#7a7290;margin-top:6px}
+.now .steps{margin:18px 18px 0;background:#fff;border:1px solid #ece6f8;border-radius:20px;padding:16px 16px 14px}
+.now .steps h4{margin:0 0 14px;font:600 13px/1 var(--sans);color:#7a7290}
+.now .row{display:flex;justify-content:space-between;position:relative}
+.now .row:before{content:"";position:absolute;left:24px;right:24px;top:17px;height:2px;background:#ece6f8}
+.now .st{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:70px;font:500 11.5px/1.2 var(--sans);color:#9a93ad;text-align:center}
+.now .st u{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f4f0fb;border:1.5px solid #e3dbf5;text-decoration:none}
+.now .st.on{color:#4b2fa6}
+.now .st.on u{background:#5b3cc4;border-color:#5b3cc4;box-shadow:0 0 0 5px #e7defc}
+.now .card{border:0;margin:14px 18px 0;border-radius:24px;padding:22px 20px 20px;color:#fff;background:linear-gradient(160deg,#6a4bd0 0%,#4b2c9e 60%,#3b2283 100%);position:relative;overflow:hidden}
+.now .card>*{position:relative;z-index:1}
+.now .card:after{content:"";pointer-events:none;position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.now .card small{font:600 12px/1 var(--sans);opacity:.75}
+.now .card h3{margin:8px 0 6px;font:400 30px/1.05 var(--serif)}
+.now .card p{margin:0;font:14px/1.45 var(--sans);color:rgba(255,255,255,.9)}
+.now .aud{margin-top:16px;display:flex;align-items:center;gap:10px}
+.now .av{width:40px;height:40px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffcfb4,#f39a7d);border:2px solid rgba(255,255,255,.7)}
+.now .aud em{font:600 13px/1.2 var(--sans);font-style:normal;display:block}
+.now .pill{flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:99px;padding:7px 12px 7px 7px}
+.now .pill .pl{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.now .wave{flex:1;height:20px;display:flex;align-items:center;gap:2px}
+.now .wave i{flex:1;background:rgba(255,255,255,.7);border-radius:2px}
+.now .pill time{font:600 11px/1 var(--sans);opacity:.85}
+.now .pay{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.now .pay b{font:400 30px/1 var(--serif)}
+.now .pay button{border:0;background:#fff;color:#3b2283;font:600 15px/1 var(--sans);padding:14px 22px;border-radius:99px}
+.now .lnk{display:block;text-align:center;margin:16px 0 0;font:600 13px/1 var(--sans);color:#5b3cc4;text-decoration:underline;text-underline-offset:3px}
+.now .nav{position:absolute;left:0;right:0;bottom:0;height:88px;background:#fff;border-top:1px solid #eee8f8;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
+.now .nav span{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 10.5px/1 var(--sans);color:#9a93ad;width:64px}
+.now .nav span.on{color:#4b2fa6}
+.now .nav .mid{margin-top:-30px}
+.now .nav .mid u{width:58px;height:58px;border-radius:50%;background:#5b3cc4;display:grid;place-items:center;box-shadow:0 10px 20px -6px rgba(91,60,196,.6);border:4px solid #fff}
+
+/* Annotation pins (deck slide 7, prototype "annotate" toggle) */
+.ann [data-pin]{position:relative}
+.ann [data-pin]:after{content:attr(data-pin);position:absolute;z-index:5;right:-6px;top:-8px;width:26px;height:26px;border-radius:50%;
+  background:var(--magenta);color:#fff;font:700 13px/26px var(--sans);text-align:center;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(216,70,127,.45);text-decoration:none;opacity:1}
+.ann [data-pin].pl-l:after{right:auto;left:-8px}
+/* inline text pins sit after the words instead of on top of them */
+.ann span[data-pin]:after,.ann b[data-pin]:after{position:relative;display:inline-block;right:auto;top:-2px;left:auto;margin-left:6px;width:20px;height:20px;font-size:11px;line-height:20px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+
+/* ---------- Placeholder screens (UI direction pending) ---------- */
+.ph.ghost{background:radial-gradient(120% 60% at 20% 0%,#ffe6d6 0%,rgba(255,230,214,0) 60%),radial-gradient(90% 50% at 100% 30%,#efe4ff 0%,rgba(239,228,255,0) 60%),#fdfbff}
+.ghost .body{padding:22px 24px}
+.ghost .tag{display:inline-block;font:600 12px/1 var(--sans);color:#6d6a80;background:#fff;border:1px dashed #cfc8e3;border-radius:99px;padding:8px 12px}
+.ghost h3{margin:18px 0 6px;font:400 34px/1.05 var(--serif);color:#1d1730}
+.ghost p{margin:0 0 18px;font:15px/1.45 var(--sans);color:#6d6a80}
+.ghost ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ghost li{background:rgba(255,255,255,.75);border:1px dashed #d8d1ea;border-radius:16px;padding:12px 14px;font:13.5px/1.4 var(--sans);color:#3a3450}
+.ghost li b{display:block;font:600 11.5px/1.2 var(--sans);color:#9a93ad;margin-bottom:3px}
+.ghost .cta{position:absolute;left:24px;right:24px;bottom:34px;height:56px;border-radius:99px;border:1.5px dashed #b9aee0;display:grid;place-items:center;font:600 15px/1 var(--sans);color:#4a2c8f;background:rgba(255,255,255,.6)}

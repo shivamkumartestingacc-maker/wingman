@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wingmann paywall case study</title>
+<meta name="claude:search" content="A product design case study deck about reducing the drop-off at a dating app's paid first-session screen. Scroll through slides covering the problem, a user storyboard, flow review, barriers, hypotheses and tests, an annotated recreation of the current home screen, design decisions and measurement. White minimal slides with serif headlines and phone mock-ups; links to a separate prototype mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="proto/phone.css">
+<style>
+html{scroll-snap-type:y proximity;scroll-padding-top:56px}
+/* chrome */
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar b{font:400 22px/1 var(--serif)}
+.bar .ct{margin-left:auto;color:var(--grey);font-size:14px;font-variant-numeric:tabular-nums}
+.pm{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.pm i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(244,171,69,.25)}
+.prog{position:fixed;top:56px;left:0;height:2px;background:var(--violet);z-index:21;width:0;transition:width .3s var(--ease)}
+.nx{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:20;display:flex;gap:8px}
+.nx button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;box-shadow:0 6px 16px -8px rgba(23,20,43,.25)}
+/* slides */
+.s{min-height:100vh;padding:96px max(5vw,16px) 72px;scroll-snap-align:start;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.w{width:100%;max-width:1240px;margin:0 auto}
+.k{color:var(--grey);font-size:14px;margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.k span{color:var(--mute)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.6vw,76px)}
+h2{font-size:clamp(34px,4vw,54px);max-width:22ch}
+h2 em,h1 em{font-style:italic}
+h3{font:600 17px/1.3 var(--sans);margin:0 0 8px}
+.lede{color:var(--grey);font-size:clamp(17px,1.5vw,19px);max-width:62ch;margin:16px 0 0}
+.take{margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--soft);max-width:860px}
+.take b{display:block;font-size:13px;color:var(--grey);font-weight:600;margin-bottom:4px}
+.g{display:grid;gap:clamp(16px,2.4vw,32px);margin-top:36px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split .ph-col{justify-self:center}}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff}
+.card p,.card li{color:var(--grey);font-size:15px}
+.card p{margin:0}
+ul.lc{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.lc li{font-size:16px;color:var(--grey)}
+ul.lc li b{color:var(--ink);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:5px 11px;background:var(--soft);color:var(--grey)}
+.chip.ok{background:#e7f5ee;color:var(--ok)}.chip.no{background:#fbe9ec;color:var(--no)}.chip.v{background:#efeafe;color:var(--plum)}
+.ph-col{display:flex;gap:clamp(14px,2vw,28px);align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.cap{text-align:center;font-size:13px;color:var(--grey);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--grey);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:#3a3650}
+td b{color:var(--ink)}
+.scroll{overflow-x:auto}
+/* cover */
+.cover{position:relative;overflow:hidden;background:
+  radial-gradient(50% 60% at 88% 18%,rgba(244,171,69,.28),transparent 70%),
+  radial-gradient(60% 70% at 100% 100%,rgba(216,70,127,.14),transparent 70%),
+  radial-gradient(70% 70% at 0% 0%,#ffeadd 0%,transparent 60%),#fff}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:44px;max-width:980px}
+.vs .card{background:rgba(255,255,255,.75)}
+.vs .night{background:linear-gradient(160deg,#262566 0%,#3a2a86 55%,#5b2f8f 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.vs .night:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(244,171,69,.55),transparent 70%)}
+.vs .night p,.vs .night li{color:rgba(255,255,255,.8)}
+.vs ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.meta{margin-top:36px;color:var(--grey);font-size:14px}
+/* funnel */
+.fun{display:grid;gap:12px;margin-top:8px}
+.fun div{display:flex;align-items:center;gap:14px}
+.fun span{height:46px;border-radius:12px;background:linear-gradient(90deg,var(--indigo),var(--violet));display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:600;white-space:nowrap}
+.fun span.lo{background:linear-gradient(90deg,var(--magenta),var(--amber))}
+.big{font:400 clamp(64px,9vw,128px)/.9 var(--serif)}
+/* storyboard */
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:36px}
+.sc{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.sc .im{aspect-ratio:16/10;background:radial-gradient(80% 80% at 20% 10%,#ffe9dc,transparent 70%),radial-gradient(70% 70% at 100% 100%,#ece4ff,transparent 70%),#faf8ff;display:grid;place-items:center;color:var(--mute);font-size:13px;position:relative}
+.sc .im u{position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:13px;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.sc .tx{padding:14px 16px 16px}
+.sc .tx p{margin:0;font-size:15px}
+.sc q{display:block;margin-top:10px;font:italic 400 19px/1.25 var(--serif);color:var(--plum)}
+.sc q:before,.sc q:after{content:none}
+.sc.drop{border-color:#f3c6d4}
+/* flow rail */
+.rail{display:flex;gap:0;overflow-x:auto;padding:28px 0 8px;margin-top:20px}
+.rail div{flex:1 0 118px;position:relative;padding:0 6px;text-align:center;font-size:13px;color:var(--grey)}
+.rail div:before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:var(--line)}
+.rail i{position:relative;display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 10px;background:#fff;border:2px solid var(--violet)}
+.rail .x i{border-color:var(--magenta);background:var(--magenta);box-shadow:0 0 0 6px rgba(216,70,127,.15)}
+.rail .x{color:var(--magenta);font-weight:600}
+.rail .gr{opacity:.55}
+/* annotation list */
+.an{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:a}
+.an li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:15px;color:var(--grey)}
+.an li:before{counter-increment:a;content:counter(a);width:26px;height:26px;border-radius:50%;background:var(--magenta);color:#fff;font:700 13px/26px var(--sans);text-align:center}
+.an b{color:var(--ink);display:block;font-weight:600}
+.pend{border:1.5px dashed #d6cfe8;border-radius:20px;padding:28px;color:var(--grey);text-align:center;background:var(--soft)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 24px;border-radius:99px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;text-decoration:none;font-weight:600;box-shadow:0 14px 30px -12px rgba(107,79,216,.6)}
+.story{border-radius:22px;padding:22px;color:#fff;background:linear-gradient(165deg,#262566,#4a2c8f 60%,#8b3a8f);position:relative;overflow:hidden}
+.story:after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(244,171,69,.5),transparent 70%)}
+.story p{color:rgba(255,255,255,.82);font-size:15px;margin:6px 0 0}
+.story h3{font:400 28px/1.05 var(--serif);margin:0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.letter{font:italic 400 clamp(22px,2.4vw,30px)/1.25 var(--serif);color:var(--plum);max-width:34ch;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){.s{padding-top:84px}.dev{--s:.58}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>Wingmann</b>
+  <span class="ct" id="ct">1 / 18</span>
+  <a class="pm" href="proto/index.html"><i></i>Prototype mode</a>
+</header>
+<div class="prog" id="prog"></div>
+
+<main>
+<!-- 1 · Title -->
+<section class="s cover" id="title">
+  <div class="w">
+    <p class="k">Product design assignment <span>·</span> Wingmann</p>
+    <h1>Turning a 90% Paywall Drop-Off into <em>High-Intent</em> Conversion</h1>
+    <p class="lede">Designing an anti-retention onboarding and paywall flow for a serious-relationship dating product ("excited to lose customers to someone they love").</p>
+    <div class="vs">
+      <div class="card"><h3>Retention-first swipe apps</h3><p>Success means you keep swiping.</p>
+        <ul><li>Endless feed, free to browse</li><li>Pay to go faster or be seen more</li><li>Monthly subscription, measured on time spent</li></ul></div>
+      <div class="card night"><h3>Wingmann: the intentional exit</h3><p>Success means you leave with someone.</p>
+        <ul><li>One 30-minute call with a Wingmate writes your letter</li><li>Curated letters at 12:00 PM, a 2-day private chat, then a date we organise</li><li>One payment of ₹299. No subscription.</li></ul></div>
+    </div>
+    <p class="meta">Scroll or use ← → to move · Prototype mode is top right</p>
+  </div>
+</section>
+
+<!-- 2 · Problem statement -->
+<section class="s" id="problem">
+  <div class="w split">
+    <div>
+      <p class="k">Problem statement</p>
+      <h2>9 in 10 people who sign up <em>never</em> book their first session.</h2>
+      <ul class="lc" style="margin-top:28px">
+        <li><b>Context:</b> Before a first match, Wingmann asks for ₹299: a 30-minute video call with a Wingmate, who then writes the member's letter.</li>
+        <li><b>Problem:</b> 90% of sign-ups leave before paying and booking that call.</li>
+        <li><b>Why it matters:</b> No session, no letter. No letter, no matches. Every later part of the product waits on this one step.</li>
+        <li><b>What we don't know:</b> Why they leave. Price, trust, effort and clarity are all suspects. None is proven.</li>
+        <li><b>Constraint:</b> Member quality. The session is also the filter, so it can't be skipped or made optional.</li>
+      </ul>
+      <div class="take"><b>How might we</b>How might we reduce the drop-off between sign-up and a booked first session, without lowering who we let in?</div>
+      <p class="note">Scope: from sign-up to a paid, booked session. Matching, letters and everything after the call are out.</p>
+    </div>
+    <div style="min-width:min(100%,340px)">
+      <div class="big">90%</div>
+      <p style="color:var(--grey);margin:10px 0 24px">leave at the ₹299 ask</p>
+      <div class="fun">
+        <div><span style="width:100%">100 sign up</span></div>
+        <div><span class="lo" style="width:22%;min-width:120px">10 pay &amp; book</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Storyboard -->
+<section class="s" id="story">
+  <div class="w">
+    <p class="k">Storyboard <span>·</span> Riya, 28, Bengaluru <span>·</span> assumed persona</p>
+    <h2>She wanted something real. She left at the <em>first</em> ask.</h2>
+    <p class="lede">Eight moments from sign-up to drop-off, with the doubt she never says out loud. Illustrations pending; frames are written to brief them.</p>
+    <div class="sb" id="sbx"></div>
+  </div>
+</section>
+
+<!-- 4 · Flow review -->
+<section class="s" id="flow">
+  <div class="w">
+    <p class="k">Flow review <span>·</span> insights <span>·</span> levers</p>
+    <h2>The money ask arrives before <em>any</em> value does.</h2>
+    <div class="rail" id="rail"></div>
+    <div class="g g2">
+      <div>
+        <h3>What the flow tells us</h3>
+        <ul class="lc">
+          <li><b>Ask before value:</b> No profile, match or letter is seen before ₹299.</li>
+          <li><b>Process, not outcome:</b> Home explains steps (Know Yourself, Letter, Quiz) instead of showing what happens at the end.</li>
+          <li><b>No proof:</b> The only "evidence" is a 46-second audio explainer. It can't be skimmed and proves nothing.</li>
+          <li><b>Double commitment:</b> Money plus 30 minutes on camera with a stranger.</li>
+          <li><b>Open questions at the button:</b> Who is the Wingmate? What if I'm not approved? What if the call never happens?</li>
+        </ul>
+      </div>
+      <div class="scroll">
+        <h3>Psychology we can use</h3>
+        <table><thead><tr><th>Lever</th><th>What it does</th><th>Where</th></tr></thead><tbody id="lev"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Priority & scope -->
+<section class="s" id="scope">
+  <div class="w">
+    <p class="k">Priority &amp; scope</p>
+    <h2>Fix the screen where people <em>leave</em>, then the steps around it.</h2>
+    <div class="g g3">
+      <div class="card"><span class="chip v">P0</span><h3 style="margin-top:12px">Home money ask</h3><p>Where the 90% drop happens. Highest leverage, lowest build cost: mostly content, order and copy.</p></div>
+      <div class="card"><span class="chip">P1</span><h3 style="margin-top:12px">Onboarding</h3><p>Sets intent before the ask and turns answers into the Wingmate's briefing, so the call feels already started.</p></div>
+      <div class="card"><span class="chip">P1</span><h3 style="margin-top:12px">Slot &amp; pay</h3><p>Keeps the yes. Pick a time first, pay to confirm, with refund and not-approved terms shown before money moves.</p></div>
+    </div>
+    <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow. Each matters, none is where people leave.</div>
+  </div>
+</section>
+
+<!-- 6 · Research & benchmarking -->
+<section class="s" id="bench">
+  <div class="w">
+    <p class="k">Research &amp; benchmarking <span>·</span> iOS flows reviewed on Mobbin</p>
+    <h2>Every app we looked at shows value <em>before</em> it asks for money.</h2>
+    <div class="g g3" id="bx"></div>
+    <div class="take"><b>The gap</b>None of these sell a paid human session before the first match. Wingmann does, so the ask screen has to carry the value on its own. Next benchmark: paid consultation and coaching products.</div>
+  </div>
+</section>
+
+<!-- 7 · Home dissection -->
+<section class="s" id="home">
+  <div class="w split">
+    <div>
+      <p class="k">Home dissection <span>·</span> current screen, recreated</p>
+      <h2>The screen sells the <em>process</em>, not the result.</h2>
+      <ol class="an" style="margin-top:28px">
+        <li><div><b>"Know Yourself"</b>Reads as self-help. "I know myself" is the natural answer. Nothing links it to matches.</div></li>
+        <li><div><b>"Wingmate"</b>Undefined, at the exact moment money is asked. Who is this person and why trust them?</div></li>
+        <li><div><b>"We'd love to meet you first."</b>About us, not about her. No outcome promised.</div></li>
+        <li><div><b>"30-minute video session"</b>Leads with the cost in time and exposure, before any benefit.</div></li>
+        <li><div><b>Audio, 0:46</b>An explainer, not proof. Can't be skimmed, easy to skip, often played on mute.</div></li>
+        <li><div><b>Bare ₹299</b>No "what's included", no lifetime access, no refund if the call doesn't happen.</div></li>
+        <li><div><b>"What is a Know Yourself Session?"</b>The answer to the main question is a small link under the ask.</div></li>
+        <li><div><b>Four steps before a first match</b>Shows the distance, not the payoff. Missing entirely: a real person, a result, and what happens if she isn't approved.</div></li>
+      </ol>
+    </div>
+    <div class="ph-col"><div><div class="dev" data-screen="home-now" data-ann style="--s:.74"></div><p class="cap">Current Home · recreated in HTML</p></div></div>
+  </div>
+</section>
+
+<!-- 8 · Onboarding dissection -->
+<section class="s" id="onb">
+  <div class="w split">
+    <div>
+      <p class="k">Onboarding dissection</p>
+      <h2>Onboarding lets the right people in. It doesn't <em>sell</em> the session.</h2>
+      <ul class="lc" style="margin-top:28px">
+        <li><b>Job today:</b> Introduce Wingmann and filter for intent. It does that.</li>
+        <li><b>What to check:</b> Length, which questions earn their place, and whether answers are used again.</li>
+        <li><b>Missed chance:</b> Answers vanish. They could become the Wingmate's briefing and make the ₹299 call feel already started.</li>
+        <li><b>Why it's secondary:</b> People finish onboarding. They leave one screen later.</li>
+      </ul>
+    </div>
+    <div class="pend" style="min-width:min(100%,320px)">Current onboarding screens<br>to be added</div>
+  </div>
+</section>
+
+<!-- 9a · Barriers -->
+<section class="s" id="barriers">
+  <div class="w">
+    <p class="k">9a <span>·</span> Possible barriers</p>
+    <h2>Many reasons to leave. We don't know <em>which</em> one wins yet.</h2>
+    <p class="lede">Every barrier we could find, grouped. No single cause is assumed: social proof, price, effort and clarity all move this decision.</p>
+    <div class="g g4" id="bar4"></div>
+  </div>
+</section>
+
+<!-- 9b · Hypotheses & tests -->
+<section class="s" id="tests">
+  <div class="w">
+    <p class="k">9b <span>·</span> Hypotheses &amp; how we test</p>
+    <h2>Diagnose first. Then test one <em>belief</em> at a time.</h2>
+    <div class="take" style="max-width:none"><b>Step 0 · Diagnose (week 1)</b>Event tracking on every Home element, a one-tap exit prompt ("What's holding you back?"), 5–8 short calls with people who left, and scroll depth on Home.</div>
+    <div class="scroll" style="margin-top:24px"><table>
+      <thead><tr><th>#</th><th>We believe</th><th>We change</th><th>We watch</th></tr></thead>
+      <tbody id="hyp"></tbody></table></div>
+    <div class="g g2" style="margin-top:24px">
+      <div class="card"><h3>Run order</h3><p>Copy and clarity tests first: cheap, fast, low risk. Then a 2×2 of price (₹299 vs ₹199) × proof (stories vs none), about 690 users per arm to detect 10% → 15% at 80% power, 5% significance.</p></div>
+      <div class="card"><h3>Caveat on price</h3><p>If ₹199 lifts bookings but show-ups or approval rates fall, it bought the wrong people. Price wins only if guardrails hold. Same tension with disclosure: telling people they may not be approved can lower bookings but raise trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Prototype reveal -->
+<section class="s cover" id="proto">
+  <div class="w split">
+    <div>
+      <p class="k">Prototype</p>
+      <h2>From a process card to a screen that shows <em>what happens</em>.</h2>
+      <p class="lede">The proposed flow: four onboarding taps, a story-led Home, the Wingmate, slot, pay, booked. UI and motion are in progress; placeholders carry the agreed content.</p>
+      <a class="cta" href="proto/index.html">Open prototype mode →</a>
+    </div>
+    <div class="ph-col">
+      <div><div class="dev" data-screen="home-now"></div><p class="cap">Before</p></div>
+      <div><div class="dev" data-screen="home-new"></div><p class="cap">After</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Home decisions -->
+<section class="s" id="d-home">
+  <div class="w">
+    <p class="k">Decisions <span>·</span> Home</p>
+    <h2>Result first. Then the person. Then the <em>price</em>.</h2>
+    <div class="split" style="margin-top:28px;align-items:start">
+      <div class="scroll"><table>
+        <thead><tr><th>Block</th><th>Copy</th><th>What it does</th></tr></thead>
+        <tbody id="hcopy"></tbody></table></div>
+      <div class="ph-col"><div class="dev" data-screen="home-new"></div></div>
+    </div>
+    <h3 style="margin-top:36px">Variations we weighed</h3>
+    <div class="scroll"><table><thead><tr><th>Option</th><th>Idea</th><th>Verdict</th><th>Why</th></tr></thead><tbody id="hvar"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 12 · Story module -->
+<section class="s" id="d-story">
+  <div class="w">
+    <p class="k">Decisions <span>·</span> Story module</p>
+    <h2>Proof you can <em>skim</em> in three seconds or read in thirty.</h2>
+    <div class="g g3">
+      <div class="card"><h3>Three depths</h3><p><b>3s:</b> a card with two names, a city and how long they've been together.<br><b>30s:</b> five tap-through slides.<br><b>Full:</b> both letters, side by side.</p></div>
+      <div class="card"><h3>Five beats</h3><p>Before → the call → her letter → the match → where they are now. Same order every time, so people learn to scan it.</p></div>
+      <div class="card"><h3>Trust details</h3><p>Illustrated avatars, the Wingmate's signature on the letter, "Shared with permission", "Every story is different".</p></div>
+    </div>
+    <div class="g g3" id="stories"></div>
+    <div class="g g2" style="align-items:center">
+      <div><p class="k" style="margin:0 0 10px">From Meera's letter</p><p class="letter">"Warm, direct, slow to trust. Wants a partner who is calm in disagreement and shows up on ordinary Tuesdays, not just big days."</p></div>
+      <div class="card"><h3>Rejected formats</h3><p><span class="chip no">Audio</span> can't skim · <span class="chip no">Autoplay video</span> loud, heavy · <span class="chip no">Auto-advance</span> takes control away · <span class="chip no">Long scroll</span> buries the result</p></div>
+    </div>
+    <p class="note">All stories, names and quotes on this slide are illustrative placeholders, to be replaced with real, consented stories.</p>
+  </div>
+</section>
+
+<!-- 13 · Onboarding decisions -->
+<section class="s" id="d-onb">
+  <div class="w split">
+    <div>
+      <p class="k">Decisions <span>·</span> Onboarding</p>
+      <h2>Four taps that become your Wingmate's <em>briefing</em>.</h2>
+      <ul class="lc" style="margin-top:28px">
+        <li><b>Endowed progress:</b> The stepper starts with "Account created" already ticked, so she begins at step 2, not step 1.</li>
+        <li><b>Goal gradient:</b> Four short questions, one per screen, progress visible. Fast near the end.</li>
+        <li><b>Reflect-back:</b> After the last tap: "You want something steady, with room to breathe. Your Wingmate will start there."</li>
+        <li><b>Answers are reused:</b> They become the opening of the call, so the ₹299 session feels already started.</li>
+        <li><b>Left out:</b> Religion, caste and income. Sensitive, and better handled by a person on the call.</li>
+      </ul>
+      <p class="note">Rejected: a 20-question quiz (fatigue before the ask), chat-style bot (slow, feels fake).</p>
+    </div>
+    <div style="min-width:min(100%,360px)" class="scroll"><table><thead><tr><th>Question</th><th>Tap answers</th></tr></thead><tbody id="qs"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 14 · Slot & pay -->
+<section class="s" id="d-pay">
+  <div class="w">
+    <p class="k">Decisions <span>·</span> Slot &amp; pay</p>
+    <h2>Pick a time first. Pay only to <em>confirm</em> it.</h2>
+    <div class="ph-col" style="justify-content:flex-start;margin-top:32px">
+      <div><div class="dev" data-screen="wingmate" style="--s:.5"></div><p class="cap">Wingmate</p></div>
+      <div><div class="dev" data-screen="slot" style="--s:.5"></div><p class="cap">Pick a time</p></div>
+      <div><div class="dev" data-screen="pay" style="--s:.5"></div><p class="cap">Confirm · ₹299</p></div>
+      <div><div class="dev" data-screen="booked" style="--s:.5"></div><p class="cap">Booked</p></div>
+    </div>
+    <div class="g g3">
+      <div class="card"><h3>Commitment before cost</h3><p>Choosing a slot is a small yes. Paying to keep it is easier than paying to start.</p></div>
+      <div class="card"><h3>Risk shown, not hidden</h3><p>"If the session doesn't happen, your ₹299 goes back to you." Next to the button, not in an FAQ.</p></div>
+      <div class="card"><h3>Not-approved, before money</h3><p>"Not the right fit yet? You'll get personal pointers and can reapply in 90 days." Said on the Wingmate sheet, before payment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · Measurement -->
+<section class="s" id="measure">
+  <div class="w">
+    <p class="k">Measurement</p>
+    <h2>One number to move. Three that must <em>not</em> break.</h2>
+    <div class="g g3">
+      <div class="card"><span class="chip v">Primary</span><h3 style="margin-top:12px">Home view → paid booking</h3><p>Today about 10%. Target 15% (an assumption to validate in diagnosis).</p></div>
+      <div class="card"><span class="chip">Leading</span><h3 style="margin-top:12px">Step-by-step funnel</h3><p>Story opens, Wingmate sheet opens, slot picked, payment started, exit-prompt answers.</p></div>
+      <div class="card"><span class="chip no">Guardrails</span><h3 style="margin-top:12px">Quality holds</h3><p>Show-up rate for booked calls, approval rate after the call, post-call satisfaction.</p></div>
+    </div>
+    <div class="scroll" style="margin-top:28px"><table><thead><tr><th>Event</th><th>Fires when</th><th>Answers</th></tr></thead><tbody id="ev"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 16 · What's next -->
+<section class="s" id="next">
+  <div class="w">
+    <p class="k">What's next</p>
+    <h2>Ship the Home first. Learn. Then <em>widen</em>.</h2>
+    <div class="g g4" id="nx4"></div>
+    <div class="take"><b>Open question</b>Is reapplying after 90 days free, or another ₹299? The answer changes the not-approved copy.</div>
+  </div>
+</section>
+
+<!-- 17 · Thanks -->
+<section class="s cover" id="end">
+  <div class="w">
+    <h1>Thank you.</h1>
+    <p class="lede">The live prototype has the flow, the motion and the before and after.</p>
+    <a class="cta" href="proto/index.html">Open prototype mode →</a>
+  </div>
+</section>
+</main>
+
+<nav class="nx"><button id="pv" aria-label="Previous slide">←</button><button id="nxb" aria-label="Next slide">→</button></nav>
+
+<script src="proto/screens.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fill=(id,rows,f)=>{$(id).innerHTML=rows.map(f).join('')};
+
+fill('sbx',[
+  ['A friend says Wingmann is "for people who are done with apps". She signs up.','Finally, something serious?'],
+  ['Onboarding asks what she wants. She answers honestly.','Okay, they care about intent.'],
+  ['Home: "Know Yourself". Step 1 of 4.','I know myself. I want to meet someone.'],
+  ['"Your Wingmate" is mentioned, never explained.','Who is this person, exactly?'],
+  ['She plays the 0:46 audio. It explains the session.','So… what do I actually get?'],
+  ['₹299 sits next to "Choose a time".','For a call? What if it doesn\'t work?'],
+  ['30 minutes, on video, with a stranger.','Not today. Maybe this weekend.'],
+  ['She closes the app. She doesn\'t come back.','',1]
+],([t,q,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><u>${i+1}</u>Illustration</div><div class="tx"><p>${t}</p>${q?`<q>"${q}"</q>`:'<q style="color:var(--magenta)">Drop-off</q>'}</div></div>`);
+
+fill('rail',[['Sign up'],['Onboarding'],['Home · ₹299 ask','x'],['Pick slot','gr'],['30-min call','gr'],['Letter','gr'],['Quiz & vibe','gr'],['First picks','gr'],['Letters at 12:00 PM','gr'],['2-day private chat','gr'],['Date, organised','gr']],
+  ([t,c])=>`<div class="${c||''}"><i></i>${t}${c==='x'?'<br>90% leave':''}</div>`);
+
+fill('lev',[
+  ['Social proof','People like me did this and it worked','Story strip'],
+  ['Similarity','Stories match her age, city, intent','Story choice'],
+  ['Specificity','Real details beat claims','Letter excerpts'],
+  ['Authority','A named expert, not a "session"','Wingmate block'],
+  ['Risk reversal','Money back if the call doesn\'t happen','Next to price'],
+  ['Risk disclosure','Say not-approved upfront','Wingmate sheet'],
+  ['Foot-in-the-door','Small yes before the big one','Slot before pay'],
+  ['Endowed progress','Start partly done','Onboarding'],
+  ['Goal gradient','Effort rises near the finish','Onboarding'],
+  ['Reflect-back','"We heard you" builds trust','After onboarding']
+],([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`);
+
+fill('bx',[
+  ['Hinge','Profiles built from prompts and photos; personality is visible before any upgrade.','Borrow: specific prompts over generic bios.'],
+  ['Coffee Meets Bagel','A small, curated batch arrives at noon each day.','Borrow: the daily ritual. Wingmann already has 12:00 PM letters; say so on Home.'],
+  ['Bumble','Free core loop; paid features sit on top of a working product.','Borrow: pay after a taste of value.'],
+  ['Tinder','Free swiping; payment buys speed and visibility.','Avoid: framing payment as a boost.'],
+  ['Badoo','Free browsing, paid visibility and extras.','Avoid: many small upsells.'],
+  ['Plenty of Fish','Free messaging core, paid add-ons.','Avoid: crowded upgrade screens.']
+],([a,b,c])=>`<div class="card"><h3>${a}</h3><p>${b}</p><p style="margin-top:10px;color:var(--ink)">${c}</p></div>`);
+
+fill('bar4',[
+  ['Value & price',['Unclear what ₹299 buys','No match seen yet, so no reason to pay','Compared with free apps','Feels like paying to be judged']],
+  ['Trust & proof',['No social proof: no couples, no letters','Wingmate\'s legitimacy unclear','Does this actually work?','Is my data and video safe?']],
+  ['Effort & exposure',['30 minutes on camera','Fear of being judged','Rejected after paying','Payment and scheduling friction']],
+  ['Clarity & fit',['Jargon: Know Yourself, Wingmate, Waves','What happens after the call?','"Not ready yet" for something serious','Just exploring, low intent']]
+],([h,l])=>`<div class="card"><h3>${h}</h3><ul class="lc" style="gap:8px">${l.map(x=>`<li style="font-size:15px">${x}</li>`).join('')}</ul></div>`);
+
+fill('hyp',[
+  ['H1','Price is the main barrier','₹199 vs ₹299','Paid bookings, show-up'],
+  ['H2','People need proof it works','Story strip vs none','Paid bookings, story opens'],
+  ['H3','Jargon hides the value','Plain copy vs current','Click-through to slot'],
+  ['H4','30 minutes feels like too much','Lead with outcome, time later','Slot picks'],
+  ['H5','Fear of judgment stops them','"No wrong answers" block','Exit-prompt answers'],
+  ['H6','Fear of paying then being rejected','Not-approved disclosure upfront','Bookings and post-call CSAT']
+],r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`);
+
+fill('hcopy',[
+  ['Heading','They started with a letter. Now they\'re together.','Leads with the result, not the process.'],
+  ['Title','Meet your Wingmate. Get your letter.','Names the person and the output.'],
+  ['Wingmate','A relationship expert with expertise in human behaviour and emotion. In one 30-minute call, they get to know you and write your letter.','Authority without the "therapy" stigma.'],
+  ['Expect','30 minutes, one-on-one, on video. No wrong answers. Not the right fit yet? You\'ll get personal pointers and can reapply in 90 days.','Lowers judgment fear; discloses the risk.'],
+  ['Price','One payment of ₹299. Everything included. Lifetime access. No subscription.','Turns a bare number into a value stack.'],
+  ['CTA','Book my session · ₹299','Says what happens and what it costs.'],
+  ['Micro','Pick a time first. You pay only to confirm it.','Removes the fear of paying blind.']
+],([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`);
+
+fill('hvar',[
+  ['A','Story-led','ok','Shows the result. Skimmable. Strongest answer to "does this work?"'],
+  ['B','Letter-first','v','Strong but abstract without the match. Kept inside the story.'],
+  ['C','Wingmate-first','v','Builds trust in a person, still sells process. Kept as a strip under stories.'],
+  ['D','Guarantee banner','v','Answers one fear only. Kept as one line beside the price.'],
+  ['E','Value-stack price','v','Kept inside the price block.'],
+  ['F','Free sample letter','', 'Strongest proof, real ops cost. Test in v2.'],
+  ['G','Audio intro (current)','no','Can\'t skim; explains, doesn\'t prove.']
+],([a,b,c,d])=>`<tr><td><b>${a}</b></td><td>${b}</td><td><span class="chip ${c}">${{ok:'Chosen',v:'Merged',no:'Rejected','':'Later'}[c]}</span></td><td>${d}</td></tr>`);
+
+fill('stories',[
+  ['Meera 29 &amp; Karan 31','Pune','Calm conflict style · routine over nightlife · marriage in 2–3 years','Café in Pune. Together 8 months.'],
+  ['Aditi 27 &amp; Rohan 30','Bengaluru','Values ambition · slow pacing · shared weekends','First date by week 2. Together 5 months.'],
+  ['Neha 34 &amp; Vikram 36','Jaipur','Values stability · low-key lifestyle · wants family','Met at a book café. Together 10 months.']
+],([a,b,c,d])=>`<div class="story"><p style="margin:0 0 8px;font-size:13px">${b} · illustrative</p><h3>${a}</h3><p>${c}</p><p style="color:#fff;font-weight:600;margin-top:14px">${d}</p></div>`);
+
+fill('qs',[
+  ['What are you here to build?','Marriage in 1–2 years · A long-term partner · Taking it slow, but serious'],
+  ['How do you like to move in a new relationship?','Slow and steady · Clear and direct · Let it unfold'],
+  ['When there\'s a disagreement, you usually…','Talk it out now · Take space, then talk · Write it down first'],
+  ['What does a good Sunday look like?','Quiet morning, long lunch · Out with friends · Somewhere new']
+],([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`);
+
+fill('ev',[
+  ['home_viewed','Home loads','Denominator'],
+  ['story_opened','A story card is tapped','Does proof get attention?'],
+  ['wingmate_opened','Wingmate sheet opens','Is the person the question?'],
+  ['slot_selected','A time is held','Intent before money'],
+  ['payment_started / paid','Checkout opens / succeeds','Where money drops'],
+  ['exit_reason','Exit prompt answered','Why they leave, in their words']
+],([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`);
+
+fill('nx4',[
+  ['1 · Diagnose','Instrument Home, add the exit prompt, run 5–8 calls.'],
+  ['2 · Ship Home','Story-led Home with plain copy, behind a 50/50 flag.'],
+  ['3 · Then onboarding','Four taps and the reflect-back, once Home reads clean.'],
+  ['4 · Follow-ups','Real story pipeline with consent, free sample letter test, paid-session benchmark, post-call states.']
+],([a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p></div>`);
+
+W.mount();
+
+/* nav */
+const S=[...document.querySelectorAll('.s')], n=S.length;
+let cur=0;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').textContent=`${cur+1} / ${n}`;$('prog').style.width=`${(cur+1)/n*100}%`}})},{threshold:.5});
+S.forEach(s=>io.observe(s));
+const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('pv').onclick=()=>go(cur-1);$('nxb').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+}
+</script>
+</body>
+</html>
