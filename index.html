@@ -152,6 +152,18 @@ td b{color:var(--ink)}
 .note b{display:inline;font-size:17px;color:#17120a}
 .note b:after{content:"";display:block;height:4px}
 .note em{font-style:normal;display:inline-block;font-size:12px;font-weight:700;background:#17120a;color:#ffd95e;border-radius:99px;padding:3px 10px;margin:0 8px 0 0;vertical-align:1px}
+
+.stat{flex:.9;background:var(--soft);border-radius:24px;padding:36px 36px 28px;display:flex;flex-direction:column;justify-content:center}
+.stat .big{font:600 150px/.9 var(--sans);letter-spacing:-.04em;color:var(--violet)}
+.stat .sl{font-size:22px;font-weight:500;margin:14px 0 26px;color:var(--ink)}
+.pbar{display:flex;height:52px;border-radius:14px;overflow:hidden;gap:3px}
+.pbar span{display:flex;align-items:center;padding:0 18px;color:#fff;font-weight:600;font-size:17px;white-space:nowrap}
+.pbar .no{background:linear-gradient(90deg,var(--magenta),#e8794f)}
+.pbar .yes{background:var(--violet)}
+.scp{font-size:15px;color:var(--mute);margin:20px 0 0}
+.pleg{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;color:var(--grey)}
+.pleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pleg i.no{background:var(--magenta)}.pleg i.yes{background:var(--violet);margin-left:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -177,22 +189,25 @@ td b{color:var(--ink)}
 
 <!-- 2 -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Problem</b></p>
-  <div class="row">
-    <div class="col" style="flex:1.35">
-      <h2>9 in 10 sign-ups <em>never</em> book a first session</h2>
-      <ul class="lc" style="gap:14px;margin-top:30px">
-        <li><b>Context:</b> Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who writes the member's letter.</li>
+  <p class="k"><b>Problem statement</b></p>
+  <div class="row" style="align-items:stretch;gap:64px">
+    <div class="col" style="flex:1.25;justify-content:flex-start">
+      <h2>Context</h2>
+      <p class="lede" style="margin-top:12px">Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</p>
+      <ul class="lc" style="gap:12px;margin-top:24px">
+        <li><b>Problem:</b> 90% of people don't book a first session.</li>
         <li><b>Why it matters:</b> No session, no letter. No letter, no matches.</li>
         <li><b>Unknown:</b> Why they leave. Price, trust, effort and clarity are all suspects.</li>
         <li><b>Constraint:</b> Member quality. The session is also the filter.</li>
       </ul>
       <div class="take"><b>How might we</b>Reduce the drop-off between sign-up and a booked first session, without lowering who we let in?</div>
     </div>
-    <div class="col" style="flex:.8">
-      <div class="big">90%</div><p style="font-size:19px;color:var(--grey);margin:14px 0 0">leave at the ₹299 ask</p>
-      <div class="fun"><span style="width:100%">100 sign up</span><span class="lo" style="width:26%;min-width:200px">10 pay and book</span></div>
-      <p class="note">Scope: sign-up to a paid, booked session.</p>
+    <div class="stat">
+      <div class="big">90%</div>
+      <p class="sl">of people don't book a first session</p>
+      <div class="pbar"><span class="no" style="width:90%">Don't book</span><span class="yes" style="width:10%"></span></div>
+      <div class="pleg"><i class="no"></i>Don't book · 90%<i class="yes"></i>Book · 10%</div>
+      <p class="scp">Scope: sign-up to a paid, booked session.</p>
     </div>
   </div>
 </div></div></section>
@@ -380,7 +395,7 @@ td b{color:var(--ink)}
       </ul>
     </div>
     <div class="col"><table style="font-size:16px"><thead><tr><th>Question</th><th>Taps</th></tr></thead><tbody id="qs"></tbody></table>
-    <p class="note">Rejected: a 20-question quiz, a chat bot.</p></div>
+    <p class="scp">Rejected: a 20-question quiz, a chat bot.</p></div>
   </div>
 </div></div></section>
 
