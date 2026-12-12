@@ -177,6 +177,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .mstrip span{padding:9px 14px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.35;color:var(--grey)}.mstrip b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
 .sp3{display:flex;gap:70px;justify-content:center;margin-top:34px}.sp3>div{display:grid;justify-items:center;gap:12px;width:300px;text-align:center}
 .sp3 .ot{width:auto;display:inline-block;padding:6px 14px;margin-top:6px}.sp3 p{margin:0;font-size:15px;color:var(--grey)}
+.hvr.tight{gap:14px}
 .hvr{display:flex;gap:24px;justify-content:center;margin-top:18px}
 .hv{display:grid;justify-items:center;gap:8px;outline:none;position:relative}
 .hv .dev{transition:transform .25s}.hv:hover .dev,.hv:focus .dev{transform:translateY(-6px)}
@@ -247,6 +248,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 <section class="s"><div class="fit"><div class="stg cover">
   <div class="row" style="gap:40px;align-items:center;height:100%">
     <div class="col" style="flex:1.1;justify-content:center">
+      <svg width="72" height="40" viewBox="0 0 112 62" fill="none" stroke="#3a2370" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="Wingmann" style="margin-bottom:26px"><path d="M4 54 C12 54 22 36 22 17 C22 5 8 4 8 16 C8 32 24 48 34 54 C46 54 56 36 56 17 C56 5 42 4 42 16 C42 32 58 48 68 54 C80 54 90 36 90 17 C90 5 76 4 76 16 C76 32 92 48 102 54"/></svg>
       <p class="k">Product design assignment <span>·</span> Wingmann</p>
       <h1>Designing to reduce the <em>90%</em> drop-off at the paywall</h1>
       <p class="lede">Wingmann is a dating app for serious relationships. It is built around matches, not retention. 90% of people drop off, and not at sign in: they drop off at the screen where the paywall sits. This case study redesigns that screen.</p>
@@ -425,6 +427,22 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
   <div class="hvr"><div class="hv" tabindex="0"><div class="dev" data-screen="home-v1" style="--s:.6"></div><div class="hvt"><span class="ot">V1</span><b>Steps, then the call</b><em class="chip v">Not shown</em></div><small>Avatar steps on top, a Draft your letter card with the price, then stories.</small></div><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V2</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Letter behind gradient</b><em class="chip v">Not shown</em></div><small>Taller card, the letter sits behind the gradient.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V4</span><b>Letter image first</b><em class="chip v">Not shown</em></div><small>No envelope. The letter leads, quotes below.</small></div></div>
 </div></div></section>
 
+<!-- onboarding animation variations -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Decisions</b> <span>·</span> Onboarding welcome</p>
+  <h2>Variations of the welcome <em>animation</em></h2>
+  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="ow-welcome" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Letters rise from the logo</b></div><small>Letters float up out of the wordmark. Two meet, a heart appears, and "love" drifts up.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="ow-welcome2" style="--s:.62"></div><div class="hvt"><span class="ot">V2</span><b>Words on black</b></div><small>One step of how Wingmann works per tap, with emojis. Text blurs in word by word.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="ow-welcome3" style="--s:.62"></div><div class="hvt"><span class="ot">V3</span><b>Letters drift</b></div><small>Letters drift across a soft gradient. Three short pages say what Wingmann stands for.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="ow-welcome4" style="--s:.62"></div><div class="hvt"><span class="ot">V4</span><b>Logo orbit</b></div><small>The logo appears, then tiny letters orbit around it. Personality first, intent second.</small></div></div>
+</div></div></section>
+
+<!-- onboarding screens -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Onboarding</b></p>
+  <h2>One question a screen, <em>no photos</em></h2>
+  <div class="hvr tight"><div class="hv"><div class="dev" data-screen="ow-welcome" style="--s:.34"></div><div class="hvt"><b>Welcome</b></div></div><div class="hv"><div class="dev" data-screen="ow-phone" style="--s:.34"></div><div class="hvt"><b>Phone</b></div></div><div class="hv"><div class="dev" data-screen="ow-otp" style="--s:.34"></div><div class="hvt"><b>Code</b></div></div><div class="hv"><div class="dev" data-screen="ow-about" style="--s:.34"></div><div class="hvt"><b>Name</b></div></div><div class="hv"><div class="dev" data-screen="ow-dob" style="--s:.34"></div><div class="hvt"><b>Birthday</b></div></div><div class="hv"><div class="dev" data-screen="ow-city" style="--s:.34"></div><div class="hvt"><b>City</b></div></div><div class="hv"><div class="dev" data-screen="ow-intent" style="--s:.34"></div><div class="hvt"><b>Looking for</b></div></div><div class="hv"><div class="dev" data-screen="ow-selfie" style="--s:.34"></div><div class="hvt"><b>Selfie</b></div></div></div>
+
+  <div class="take" style="margin-top:26px"><b>Why so minimal</b>Onboarding should be quick and easy, so each screen asks one thing and nothing else. The welcome animation up front already tells people how Wingmann works, so the screens after it don't have to explain anything.</div>
+</div></div></section>
+
 <!-- 19 measurement -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
 <div class="ahd"><p class="k"><b>Measurement</b></p><h2>What we track, <em>and where</em></h2></div>
@@ -505,7 +523,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','Try it','Thank you'];
+const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Onboarding motion','Onboarding','Measurement','Try it','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
@@ -533,7 +551,10 @@ W.render(el,'home-new');
 new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()}).observe(el);
 async function loop(){run=true;
  while(on){
-  sh('home-new');await wait(1200);
+  const ph1=sh('home-new');
+  {const EO='cubic-bezier(.23,1,.32,1)',inn=(q,d,y,sc)=>ph1.querySelectorAll(q).forEach((e,i)=>e.animate([{opacity:0,transform:`translateY(${y}px) scale(${sc||1})`},{opacity:1,transform:'none'}],{duration:440,delay:d+(q==='.hm-e'?i*90:0),easing:EO,fill:'backwards'}));
+   inn('.hm-hi',0,8);inn('[data-pin="5"]',80,14);inn('.hm-d.gc',170,18,.97);inn('.gc-bt',330,10);inn('.hm-lt',290,16);inn('.hm-sh',420,8);inn('.hm-e',480,18)}
+  await wait(1900);
   const sc=el.querySelector('.hm-sc');sc.scrollTop=sc.scrollHeight;await wait(300);
   const card=el.querySelector('.hm-e .hm-env'),clue=await tap('.hm-e');
   const vp=el.querySelector('.vp'),p=pos(card),ph0=vp.querySelector('.ph'),W0=ph0.offsetWidth,H0=ph0.offsetHeight,sv=sc.scrollTop;
