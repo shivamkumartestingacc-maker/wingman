@@ -305,3 +305,6 @@
 .hn .hn-ref{display:inline-flex;align-self:flex-start;padding:7px 12px;border-radius:99px;background:linear-gradient(180deg,#eefaf3,#d7f1e2);border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #bfe3cf}
 .hn .py-r{margin-left:22px}
 .hn .hh-r{padding:7px 12px;border-radius:99px;background:linear-gradient(180deg,#eefaf3,#d7f1e2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #bfe3cf;width:max-content;margin:10px auto 0}
+/* Tab bar: only selected tab colored */
+.hn .nav span:not(.on) svg{background:none;box-shadow:none;stroke:#9a95a6;fill:none;stroke-width:1.6}
+.hn .nav span:not(.on) svg *{stroke:#9a95a6}
