@@ -79,12 +79,9 @@ td b{color:var(--ink)}
 .lede.ps{font-size:21px;line-height:1.4;color:var(--ink);margin-top:14px}
 .lede.ps b{color:#c0273f;font-weight:600}
 ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm{gap:10px!important;margin-top:18px!important}
+.pbx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.pb{padding:14px 16px;border-radius:16px;background:var(--soft)}.pb p{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--grey)}.pb .ot{width:auto;display:inline-block;padding:4px 10px}
 .dropv{position:relative;flex:none;display:flex;justify-content:center;width:430px}
-.dropg{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:301px;height:250px;border-radius:0 0 46px 46px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 34px;color:#fff;
-  background:linear-gradient(180deg,rgba(225,29,46,0) 0%,rgba(225,29,46,.38) 40%,rgba(160,15,35,.78) 100%);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
-.dropg b{font:600 64px/1 var(--sans);letter-spacing:-.03em}
-.dropg span{font-size:20px;font-weight:600;margin-top:2px}
-.dropg small{font-size:14px;opacity:.9;margin-top:6px}
+.dropg{position:absolute;left:105px;top:205px;width:220px;height:188px;border-radius:24px;pointer-events:none;background:linear-gradient(160deg,rgba(255,92,92,.15) 0%,rgba(225,29,46,.55) 55%,rgba(190,12,40,.85) 100%);box-shadow:0 18px 40px -14px rgba(225,29,46,.55)}
 .ol{display:grid;gap:10px;margin-top:22px}
 .oi{display:flex;gap:16px;align-items:flex-start;padding:12px 16px;border-radius:16px;background:var(--soft)}
 .ot{flex:none;width:96px;text-align:center;font-size:12.5px;font-weight:600;color:#5b3cc4;padding:5px 0;border-radius:99px;background:linear-gradient(180deg,#f3edff,#e3d8fb);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #d6c9f4;margin-top:2px}
@@ -251,17 +248,17 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
     <div class="col" style="flex:1.15;justify-content:flex-start">
       <h2>Problem <em>statement</em></h2>
       <p class="lede ps">People sign up and reach Home. When it's time for the next step, a video consultation, <b>90% drop off</b>. They never continue the dating journey.</p>
-      <ul class="lc lb sm">
-        <li><b>Context</b>Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</li>
-        <li><b>Why it matters</b>No session, no letter. No letter, no matches.</li>
-        <li><b>Unknown</b>Why they leave. Price, trust, effort and clarity are all suspects.</li>
-        <li><b>Constraint</b>Member quality. The session is also the filter.</li>
-      </ul>
+      <div class="pbx">
+        <div class="pb"><span class="ot">Context</span><p>Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</p></div>
+        <div class="pb"><span class="ot">Why it matters</span><p>No session, no letter. No letter, no matches.</p></div>
+        <div class="pb"><span class="ot">Unknown</span><p>Why they leave. Price, trust, effort and clarity are all suspects.</p></div>
+        <div class="pb"><span class="ot">Constraint</span><p>Member quality. The session is also the filter.</p></div>
+      </div>
       <div class="take"><b>How might we</b>Improve conversion at this step, without lowering who we let in?</div>
     </div>
     <div class="dropv">
       <div class="dev" data-screen="home-now" style="--s:.62"></div>
-      <div class="dropg"><b>90%</b><span>drop off here</span><small>They don't book a first session</small></div>
+      <div class="dropg"></div>
     </div>
   </div>
 </div></div></section>
