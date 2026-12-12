@@ -232,8 +232,10 @@ ${sb}
         <button class="gc-go" data-pin="6" data-go="wingmate" aria-label="Get your letter ready"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <h3 class="hm-sh">Letters with successful relationships…</h3>
-    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env">${envSvg()}</div><div class="hm-cd"><p>“${x.q}”</p><small>— ${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
+    <div class="hm-lt">
+      <h3 class="hm-sh">see letters for yourself</h3>
+      <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env"><svg viewBox="0 0 380 325" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecd9"/><stop offset="1" stop-color="#ebe2cc"/></linearGradient><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f0df"/><stop offset="1" stop-color="#efe6d0"/></linearGradient><filter id="cs" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="380" height="325" rx="26" fill="url(#cg)"/><path d="M0 300L118 192M380 300L262 192" stroke="#e3d8bd" stroke-width="2" fill="none" opacity=".8"/><path d="M26 10H354L208 176Q190 192 172 176Z" fill="#6b5a30" opacity=".42" filter="url(#cs)"/><path d="M26 0H354Q384 0 374 24L208 172Q190 188 172 172L6 24Q-4 0 26 0Z" fill="url(#cf)" stroke="#e4d9be" stroke-width="1.5"/></svg></div></div>`).join('')}</div>
+    </div>
   </div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>

@@ -569,11 +569,14 @@ async function loop(){run=true;
   const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px`;
   const paper=(x,y,r,c)=>`<g transform="rotate(${r} ${x+95} ${y+75})"><rect x="${x}" y="${y}" width="190" height="150" rx="4" fill="${c}"/><g stroke="#b58f62" stroke-width="2" stroke-linecap="round"><path d="M${x+18} ${y+34}h110M${x+18} ${y+54}h140M${x+18} ${y+74}h100"/></g></g>`;
   fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl">${paper(80,40,5,'#d9bd92')}${paper(50,30,-4,'#e2c8a0')}</g>${W.env.F}</svg>`;
-  ph0.appendChild(fly);
+  const cr=card.cloneNode(true);cr.style.cssText=`position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;margin:0;z-index:42;transform-origin:0 0;translate:none;filter:none`;
+  ph0.appendChild(fly);ph0.appendChild(cr);
   const tx=p.x-FL,ty=p.y+p.h-FH*s0-FT,cx=(tx*.35)-70,cy=ty*.4,N=30,D=1500,kf=[];
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,x=u*u*tx+2*u*t*cx,y=u*u*ty+2*u*t*cy,sc=s0+(1-s0)*t;kf.push({transform:`translate(${x}px,${y}px) scale(${sc})`,offset:i/N})}
   card.style.visibility='hidden';
+  const cs=FW/p.w,kc=[];for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,sx=p.x,sy=p.y,ex=FL,ey=H0+6-p.h*cs,x=u*u*sx+2*u*t*(sx*.3-70+ex*.2)+t*t*ex,y=u*u*sy+2*u*t*(sy*.4)+t*t*ey;kc.push({transform:`translate(${x}px,${y}px) scale(${1+(cs-1)*t})`,opacity:t<.3?1:Math.max(0,1-(t-.3)/.3),offset:i/N})}
+  cr.animate(kc,{duration:D,easing:'linear',fill:'forwards'});fly.animate([{opacity:0},{opacity:0,offset:.2},{opacity:1,offset:.5},{opacity:1}],{duration:D,fill:'both'});
   const part=(q,from,to,t0,t1)=>fly.querySelector(q).animate([{transform:from},{transform:to}],{duration:D*(t1-t0),delay:D*t0,easing:E,fill:'both'});
   part('.fc','scaleY(1)','scaleY(0)',.2,.5);part('.fo','scaleY(0)','scaleY(1)',.4,.7);part('.fl','translateY(120px)','translateY(0px)',.3,1);
   await fly.animate(kf,{duration:D,easing:'linear',fill:'forwards'}).finished;
