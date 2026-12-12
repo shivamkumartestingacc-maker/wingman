@@ -58,7 +58,7 @@ h3{font:600 15px/1.2 var(--sans);margin:0 0 8px}
 .take b{display:block;font-size:14px;color:var(--grey);font-weight:600;margin-bottom:6px}
 ul.lc{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
 ul.lc li{font-size:18px;line-height:1.4;color:var(--grey)}
-ul.lc li b{color:var(--ink);font-weight:600}
+ul.lb{gap:14px!important;margin-top:22px!important}ul.lb li b{display:block;margin-bottom:2px}ul.lc li b{color:var(--ink);font-weight:600}
 .chip{display:inline-flex;font:600 11px/1 var(--sans);border-radius:99px;padding:8px 14px;background:var(--soft);color:var(--grey)}
 .chip.ok{background:#e7f5ee;color:var(--ok)}.chip.no{background:#fbe9ec;color:var(--no)}.chip.v{background:#efeafe;color:var(--plum)}
 table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.35}
@@ -189,16 +189,16 @@ td b{color:var(--ink)}
 
 <!-- 2 -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Problem statement</b></p>
+  <p class="k"><b>The problem</b></p>
   <div class="row" style="align-items:stretch;gap:64px">
     <div class="col" style="flex:1.25;justify-content:flex-start">
-      <h2>Context</h2>
-      <p class="lede" style="margin-top:12px">Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</p>
-      <ul class="lc" style="gap:12px;margin-top:24px">
-        <li><b>Problem:</b> 90% of people don't book a first session.</li>
-        <li><b>Why it matters:</b> No session, no letter. No letter, no matches.</li>
-        <li><b>Unknown:</b> Why they leave. Price, trust, effort and clarity are all suspects.</li>
-        <li><b>Constraint:</b> Member quality. The session is also the filter.</li>
+      <h2>Problem <em>statement</em></h2>
+      <p class="lede" style="margin-top:12px">90% of people don't book a first session.</p>
+      <ul class="lc lb">
+        <li><b>Context</b>Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</li>
+        <li><b>Why it matters</b>No session, no letter. No letter, no matches.</li>
+        <li><b>Unknown</b>Why they leave. Price, trust, effort and clarity are all suspects.</li>
+        <li><b>Constraint</b>Member quality. The session is also the filter.</li>
       </ul>
       <div class="take"><b>How might we</b>Reduce the drop-off between sign-up and a booked first session, without lowering who we let in?</div>
     </div>
