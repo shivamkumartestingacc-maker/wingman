@@ -99,7 +99,7 @@ td b{color:var(--ink)}
 .an li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.3;color:var(--grey)}
 .an li:before{counter-increment:a;content:counter(a);width:32px;height:32px;border-radius:50%;background:var(--magenta);color:#fff;font:700 10px/32px var(--sans);text-align:center}
 .an b{color:var(--ink);display:block;font-weight:600;font-size:16px}
-.pend{border:2px dashed #d6cfe8;border-radius:24px;padding:40px;color:var(--grey);text-align:center;background:var(--soft);font-size:18px;width:420px;height:640px;display:grid;place-items:center}
+.op{width:100%;border-collapse:collapse;margin-top:24px;font-size:17px}.op th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);padding:0 16px 10px;border-bottom:1px solid #e6e2f2}.op td{padding:11px 16px;border-bottom:1px solid #eeebf6;color:var(--grey)}.op td:last-child{color:var(--ink);font-weight:500}.pend{border:2px dashed #d6cfe8;border-radius:24px;padding:40px;color:var(--grey);text-align:center;background:var(--soft);font-size:18px;width:420px;height:640px;display:grid;place-items:center}
 .cta{display:inline-flex;align-items:center;margin-top:32px;min-height:64px;padding:0 32px;border-radius:99px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;text-decoration:none;font-weight:600;font-size:18px;box-shadow:0 14px 30px -12px rgba(107,79,216,.6);align-self:flex-start}
 .story{border-radius:24px;padding:26px;color:#fff;background:linear-gradient(165deg,#262566,#4a2c8f 60%,#8b3a8f);position:relative;overflow:hidden}
 .story:after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(244,171,69,.5),transparent 70%)}
@@ -150,8 +150,8 @@ td b{color:var(--ink)}
 #annsvg{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .note{position:absolute;width:350px;background:#ffd95e;border-radius:4px;padding:14px 20px 16px;font-size:16px;line-height:1.4;color:#2a2210;box-shadow:0 10px 24px -12px rgba(60,40,0,.45)}
 .note b{display:inline;font-size:17px;color:#17120a}
-.note b:after{content:"";display:block;height:4px}
-.note em{font-style:normal;display:inline-block;font-size:12px;font-weight:700;background:#17120a;color:#ffd95e;border-radius:99px;padding:3px 10px;margin:0 8px 0 0;vertical-align:1px}
+.note b:after{content:"";display:block;height:2px}
+.note em{font-style:normal;display:block;width:fit-content;font-size:12px;font-weight:700;background:#ffe9a0;color:#17120a;border:1px solid #17120a;border-radius:99px;padding:2px 10px;margin:4px 0 8px}
 
 .stat{flex:.9;background:var(--soft);border-radius:24px;padding:36px 36px 28px;display:flex;flex-direction:column;justify-content:center}
 .stat .big{font:600 150px/.9 var(--sans);letter-spacing:-.04em;color:var(--violet)}
@@ -242,23 +242,25 @@ td b{color:var(--ink)}
 <div class="ahd"><p class="k"><b>Home dissection</b> <span>·</span> current screen, recreated</p><h2>The Home screen, <em>element by element</em></h2></div>
 <div class="dev" id="annphone" data-screen="home-now" style="--s:.62"></div>
 <svg id="annsvg" width="1600" height="900"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#e11d2e" stroke-width="1.6"/></marker></defs></svg>
-<div class="note" data-n="8" data-side="L" style="left:140px;top:180px"><em>Redundancy</em><b>Stepper shown twice</b>"Before your first match" and "Step 1 of 4" are the same stepper, twice.</div><div class="note" data-n="1" data-side="L" style="left:140px;top:300px"><em>UX writing</em><b>"Know Yourself"</b>Not linked to matches. Could say what I get.</div><div class="note" data-n="5" data-side="L" style="left:140px;top:420px"><em>Content</em><b>Recorded audio</b>Robotic, no way to skim. Doesn't show what's in it for me.</div><div class="note" data-n="6" data-side="L" style="left:140px;top:540px"><em>Pricing</em><b>Bare ₹299</b>Just a number. What do I get? What if the call doesn't happen?</div><div class="note" data-n="7" data-side="L" style="left:140px;top:660px"><em>Hierarchy</em><b>"What is…?" link</b>The answer I need is a small link under the ask.</div><div class="note" data-n="3" data-side="R" style="left:1100px;top:230px"><em>UX writing</em><b>"We'd love to meet you"</b>About us, not what I get.</div><div class="note" data-n="4" data-side="R" style="left:1100px;top:405px"><em>Hierarchy</em><b>30-minute video</b>Time and being on camera come first. The benefit comes last.</div><div class="note" data-n="2" data-side="R" style="left:1100px;top:580px"><em>UX writing</em><b>"Wingmate"</b>Who is this? Never explained, right where I'm asked to pay.</div>
+<div class="note" data-n="8" data-side="L" style="left:140px;top:200px"><b>Stepper shown twice</b><em>Redundancy</em>"Before your first match" and "Step 1 of 4" are the same stepper, twice.</div><div class="note" data-n="1" data-side="R" style="left:1100px;top:360px"><b>"Know Yourself"</b><em>UX writing</em>Not linked to matches. Could say what I get.</div><div class="note" data-n="5" data-side="L" style="left:140px;top:360px"><b>Recorded audio</b><em>Content</em>Robotic, no way to skim. Doesn't show what's in it for me.</div><div class="note" data-n="6" data-side="L" style="left:140px;top:520px"><b>Bare ₹299</b><em>Pricing</em>Just a number. What do I get? What if the call doesn't happen?</div><div class="note" data-n="7" data-side="L" style="left:140px;top:680px"><b>"What is…?" link</b><em>Hierarchy</em>The answer I need is a small link under the ask.</div><div class="note" data-n="3" data-side="R" style="left:1100px;top:200px"><b>"We'd love to meet you"</b><em>UX writing</em>About us, not what I get.</div><div class="note" data-n="4" data-side="R" style="left:1100px;top:520px"><b>30-minute video</b><em>Hierarchy</em>Time and being on camera come first. The benefit comes last.</div><div class="note" data-n="2" data-side="R" style="left:1100px;top:680px"><b>"Wingmate"</b><em>UX writing</em>Who is this? Never explained, right where I'm asked to pay.</div>
 </div></div></div></section>
 
 <!-- 9 onboarding dissection -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Onboarding dissection</b></p>
-  <div class="row">
+  <p class="k"><b>Opportunities</b> · from the Home screen</p>
+  <div class="row" style="gap:48px;align-items:center">
+    <div class="dev" data-screen="home-now" style="--s:.5;flex:none"></div>
     <div class="col">
-      <h2>Onboarding lets the right people in. It doesn't <em>sell</em>.</h2>
-      <ul class="lc">
-        <li><b>Job today:</b> Introduce Wingmann and filter for intent. It does that.</li>
-        <li><b>To check:</b> Length, which questions earn their place, whether answers are reused.</li>
-        <li><b>Missed chance:</b> Answers vanish. They could brief the Wingmate.</li>
-        <li><b>Why secondary:</b> People finish onboarding. They leave one screen later.</li>
-      </ul>
+      <h2>Seven gaps on Home, each an <em>opportunity</em></h2>
+      <table class="op"><tr><th>Problem today</th><th>Opportunity</th></tr>
+      <tr><td>Ask comes before any value</td><td>Show what the session gives, before ₹299</td></tr>
+      <tr><td>Recorded audio, robotic</td><td>A real letter and a real story</td></tr>
+      <tr><td>Bare ₹299</td><td>Say what's included and the refund</td></tr>
+      <tr><td>"Wingmate" never explained</td><td>One line on who they are</td></tr>
+      <tr><td>Answer hidden in a small link</td><td>Put "what is this" next to the ask</td></tr>
+      <tr><td>Stepper shown twice</td><td>One stepper, one clear next step</td></tr>
+      <tr><td>Copy is about us</td><td>Copy about what I get</td></tr></table>
     </div>
-    <div class="pend">Current onboarding screens<br>to be added</div>
   </div>
 </div></div></section>
 
@@ -586,7 +588,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Storyboard','Drop-off','Home dissection','Onboarding dissection','Barriers','Insights','Psychology levers','Priority & scope','Benchmarking','Hypotheses','Run order','Prototype','Home copy','Home variations','Story module','Onboarding decisions','Slot & pay','Measurement','What\'s next','Thank you'];
+const T=['Title','Problem','Storyboard','Drop-off','Home dissection','Opportunities','Barriers','Insights','Psychology levers','Priority & scope','Benchmarking','Hypotheses','Run order','Prototype','Home copy','Home variations','Story module','Onboarding decisions','Slot & pay','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
