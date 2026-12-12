@@ -182,6 +182,11 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .hv .dev{transition:transform .25s}.hv:hover .dev,.hv:focus .dev{transform:translateY(-6px)}
 
 .hvt{display:flex;gap:8px;align-items:center}.hvt b{font-size:16px}.hvt .ot{width:auto;display:inline-block;padding:4px 10px}
+.hvimg{width:234px;height:auto;display:block}
+.pov{position:fixed;inset:0;z-index:99;background:rgba(14,10,30,.72);backdrop-filter:blur(6px);display:none;place-items:center}.pov.on{display:grid}
+.pov iframe{width:min(520px,94vw);height:94vh;border:0;border-radius:28px;background:#f4f3f8}
+.pov button{position:absolute;top:18px;right:22px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;font:600 15px var(--sans);cursor:pointer}
+button.cta{border:0;cursor:pointer;font-family:inherit}
 .hv>small{width:240px;text-align:center;font-size:10px;line-height:1.3;color:var(--grey)}
 .hv.pick .hvt b{color:#5b3cc4}
 .hl3{display:grid;gap:22px;margin-top:26px}.hl3 h3{margin:10px 0 6px;font-size:22px}.hl3 p{margin:0;font-size:16px;line-height:1.45;color:var(--grey)}
@@ -237,10 +242,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <body id="top">
 <div class="prog" id="prog"></div><div class="prog2" id="prog2"></div>
 <header class="bar">
-  <div class="seg" role="tablist" aria-label="View"><span class="on" aria-current="page">Documentation</span><a href="proto/index.html#view">UI &amp; Prototyping</a></div>
   <span class="sp"></span>
   <span class="ct" id="ct"><b>01</b> / 21</span>
-  <a class="pm" href="proto/index.html"><i></i>Prototype mode</a>
 </header>
 <main>
 <!-- 1 -->
@@ -290,6 +293,24 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   </div>
 </div></div></section>
 
+<!-- benchmarking (before UI) -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Research &amp; benchmarking</b> <span>·</span> real screens from Mobbin</p>
+  <h2>Where the apps sit, and where we <em>want to be</em></h2>
+  <p class="lede">Research done to set the tone for what we do and what we don't. We look at how other apps work, then decide where Wingmann should differ.</p>
+  <div class="bm">
+    <div class="mx"><i class="ax h"></i><i class="ax v"></i>
+      <u class="l t1">Casual</u><u class="l t2">Serious</u><u class="l t3">Paying</u><u class="l t4">Free</u>
+      <div class="bp" style="left:4%;top:6%"><img src="proto/bench/tinder.jpg" alt="Tinder"><b>Tinder</b><span>Swiping, built for speed and matches</span></div><div class="bp" style="left:4%;top:55%"><img src="proto/bench/badoo.jpg" alt="Badoo"><b>Badoo</b><span>Free browsing, small upsells</span></div><div class="bp" style="left:17%;top:55%"><img src="proto/bench/pof.jpg" alt="Plenty of Fish"><b>Plenty of Fish</b><span>Free messaging, paid add-ons</span></div><div class="bp" style="left:30%;top:55%"><img src="proto/bench/bumble.jpg" alt="Bumble"><b>Bumble</b><span>Free closed loop</span></div><div class="bp" style="left:56%;top:55%"><img src="proto/bench/hinge.jpg" alt="Hinge"><b>Hinge</b><span>Prompts first</span></div><div class="bp" style="left:69%;top:55%"><img src="proto/bench/cmb.jpg" alt="Coffee Meets Bagel"><b>Coffee Meets Bagel</b><span>A batch at noon</span></div><div class="bp me" style="left:76%;top:12%"><div class="dev" data-screen="home-new" style="--s:.2"></div><div><b>Wingmann</b><span>Pay once. No retention. Built to end in a date.</span></div></div>
+    </div>
+    <div class="vsc">
+      <div class="card"><h3>Other apps optimise for retention</h3><p>They want you to come back again and again. That only works for browsing, and browsing is their whole game.</p><ul><li>Their metrics are built for retention</li><li>So those metrics cannot be applied to us</li></ul></div>
+      <div class="card night"><h3>Wingmann is old-school dating</h3><p>We don't sell people on looks. We show personality.</p><ul><li>The letter is how two people first get to see each other</li><li>It all happens offline</li><li>Dating in real life is the goal, and only serious, intent-based dating</li></ul></div>
+    </div>
+    </div>
+  </div>
+</div></div></section>
+
 <!-- 3 -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Storyboard</b></p>
@@ -314,31 +335,14 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <div class="fp"><b>The question</b>How might we get more people from Home to a booked first call?</div>
 </div></div></section>
 
-<!-- benchmarking (before UI) -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Research &amp; benchmarking</b> <span>·</span> real screens from Mobbin</p>
-  <h2>Where the apps sit, and where we <em>want to be</em></h2>
-  <div class="bm">
-    <div class="mx"><i class="ax h"></i><i class="ax v"></i>
-      <u class="l t1">Casual</u><u class="l t2">Serious</u><u class="l t3">Paying</u><u class="l t4">Free</u>
-      <div class="bp" style="left:4%;top:6%"><img src="proto/bench/tinder.jpg" alt="Tinder"><b>Tinder</b><span>Swiping, built for speed and matches</span></div><div class="bp" style="left:4%;top:55%"><img src="proto/bench/badoo.jpg" alt="Badoo"><b>Badoo</b><span>Free browsing, small upsells</span></div><div class="bp" style="left:17%;top:55%"><img src="proto/bench/pof.jpg" alt="Plenty of Fish"><b>Plenty of Fish</b><span>Free messaging, paid add-ons</span></div><div class="bp" style="left:30%;top:55%"><img src="proto/bench/bumble.jpg" alt="Bumble"><b>Bumble</b><span>Free closed loop</span></div><div class="bp" style="left:56%;top:55%"><img src="proto/bench/hinge.jpg" alt="Hinge"><b>Hinge</b><span>Prompts first</span></div><div class="bp" style="left:69%;top:55%"><img src="proto/bench/cmb.jpg" alt="Coffee Meets Bagel"><b>Coffee Meets Bagel</b><span>A batch at noon</span></div><div class="bp me" style="left:76%;top:12%"><div class="dev" data-screen="home-new" style="--s:.2"></div><div><b>Wingmann</b><span>Pay once. No retention. Built to end in a date.</span></div></div>
-    </div>
-    <div class="vsc">
-      <div class="card"><h3>Other apps optimise for retention</h3><p>They want you to come back again and again. That only works for browsing, and browsing is their whole game.</p><ul><li>Their metrics are built for retention</li><li>So those metrics cannot be applied to us</li></ul></div>
-      <div class="card night"><h3>Wingmann is old-school dating</h3><p>We don't sell people on looks. We show personality.</p><ul><li>The letter is how two people first get to see each other</li><li>It all happens offline</li><li>Dating in real life is the goal, and only serious, intent-based dating</li></ul></div>
-    </div>
-    </div>
-  </div>
-</div></div></section>
-
 <!-- 6 scope -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Priority &amp; scope</b></p>
   <h2>Fix the screen where people <em>leave</em> first</h2>
   <div class="g g3">
-    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
+    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home screen, where 90% drop off</h3><p>Mostly content, order and copy.</p></div>
     <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Not-approved terms and refund shown before money.</p></div>
+    <div class="card"><span class="chip">P2</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Because of time constraints this is P2. It can be shifted further. P0 and P1 matter most right now.</p></div>
   </div>
   <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
 </div></div></section>
@@ -379,15 +383,16 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <!-- new home ui -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>The new Home</b></p>
-  <div class="row" style="gap:70px;align-items:center;margin-top:10px">
-    <div class="dev" data-screen="home-new" style="--s:.82;flex:none"></div>
+  <div class="row" style="gap:50px;align-items:center;margin-top:10px">
+    <div class="dev" data-screen="home-new" style="--s:.72;flex:none"></div>
+    <div class="dev" data-screen="journey" data-scroll="380" style="--s:.72;flex:none"></div>
     <div class="col">
-      <h2>Ask for a letter, <em>then the money</em></h2>
+      <h2>We don't ask for money. We get you <em>a match</em></h2>
       <div class="hl3">
-        <div><span class="ot">Prompt</span><h3>Draft your letter with your Wingmate</h3><p>The ask is the letter. The 30-minute call is how it gets written.</p></div>
-        <div><span class="ot">Price</span><h3>₹299, with everything it buys</h3><p>One time, lifetime access, a guided call, money back if the call doesn't happen.</p></div>
-        <div><span class="ot">Progress</span><h3>A few steps to your first date</h3><p>Your call, letter, match, first date. Shown first.</p></div>
-        <div><span class="ot">Proof</span><h3>Success letters, sealed</h3><p>Three envelopes with a short hook each. Tap one to open it.</p></div>
+        <div><span class="ot">Prompt</span><h3>Draft your letter with your Wingmate</h3><p>An expert writes a letter that is truly you. That letter is what gets you matched.</p></div>
+        <div><span class="ot">Price</span><h3>₹299, one time</h3><p>Not a subscription. It pays for expert relationship advice, and you keep access for life.</p></div>
+        <div><span class="ot">Progress</span><h3>A few steps to your first date</h3><p>You see where this ends before you pay: a real date.</p></div>
+        <div><span class="ot">Proof</span><h3>Success letters, sealed</h3><p>Tap "Met my soulmate here!" to open one and read the story.</p></div>
       </div>
     </div>
   </div>
@@ -395,7 +400,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 <!-- letters + journey -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>The letter opens</b> <span>·</span> scroll-led, illustrative stories</p>
+  <p class="k"><b>Prototype</b> <span>·</span> tap an illustrative story, scroll to read</p>
   <h2>Tap a sealed letter, <em>scroll the story out</em></h2>
   <div class="jauto">
     <div class="jplay"><div class="dev" id="autoP" style="--s:.7"></div><span class="ot live">Prototype · plays on its own</span></div>
@@ -407,18 +412,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   </div>
 </div></div></section>
 
-<!-- 13 prototype reveal -->
-<section class="s"><div class="fit"><div class="stg cover">
-  <p class="k"><b>Prototype</b></p>
-  <div class="row">
-    <div class="col">
-      <h2>From a process card to a screen that shows <em>what happens</em></h2>
-      <p class="lede">A story-led Home, the letters, then the Wingmate screen.</p>
-      <a class="cta" href="proto/index.html">Open prototype mode →</a>
-    </div>
-    <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" data-screen="home-new" style="--s:.6"></div><p class="cap">After</p></div></div>
-  </div>
-</div></div></section>
 <!-- levers on the new UI -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
 <div class="ahd"><p class="k"><b>Psychology levers</b></p><h2>What the new Home <em>leans on</em></h2><p class="reframe">The reframe: we are not selling a video call. We are asking an expert to draft the letter that gets you the match.</p></div>
@@ -432,16 +425,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Decisions</b> <span>·</span> Home</p>
   <h2>Variations of Home <em>we tried</em></h2>
-  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V2</span><b>Letter behind gradient</b><em class="chip v">Not shown</em></div><small>Taller card, the letter sits behind the gradient.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Letter image first</b><em class="chip v">Not shown</em></div><small>No envelope. The letter leads, quotes below.</small></div></div>
-</div></div></section>
-
-<!-- 18 slot & pay -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Decisions</b> <span>·</span> Eligibility</p>
-  <h2>Not approved? <em>Pointers, before any money</em></h2>
-  <div class="sp3" style="justify-content:center">
-    <div><div class="dev" data-screen="wingmate" style="--s:.62"></div><span class="ot">Not approved, before money</span><p>Pointers, and reapply in 90 days. Shown first, so nobody pays for a call that may not happen.</p></div>
-  </div>
+  <div class="hvr"><div class="hv" tabindex="0"><div class="dev" data-screen="home-v1" style="--s:.6"></div><div class="hvt"><span class="ot">V1</span><b>Steps, then the call</b><em class="chip v">Not shown</em></div><small>Avatar steps on top, a Draft your letter card with the price, then stories.</small></div><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V2</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Letter behind gradient</b><em class="chip v">Not shown</em></div><small>Taller card, the letter sits behind the gradient.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V4</span><b>Letter image first</b><em class="chip v">Not shown</em></div><small>No envelope. The letter leads, quotes below.</small></div></div>
 </div></div></section>
 
 <!-- 19 measurement -->
@@ -461,6 +445,18 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <div class="take"><b>Open question</b>Is reapplying after 90 days free, or another ₹299? It changes the not-approved copy.</div>
 </div></div></section>
 
+<!-- 13 prototype reveal -->
+<section class="s"><div class="fit"><div class="stg cover">
+  <p class="k"><b>Prototype</b></p>
+  <div class="row">
+    <div class="col">
+      <h2>From a process card to a screen that shows <em>what happens</em></h2>
+      <p class="lede">Tap the new Home, open a letter, and see the Wingmate screen. All in the phone.</p>
+      <button class="cta" id="tryP" type="button">Try the prototype yourself →</button>
+    </div>
+    <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" data-screen="home-new" style="--s:.6"></div><p class="cap">After</p></div></div>
+  </div>
+</div></div></section>
 <!-- 21 end -->
 <section class="s"><div class="fit"><div class="stg cover">
   <h1 style="margin-top:auto">Thank you.</h1>
@@ -468,6 +464,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <a class="cta" href="proto/index.html" style="margin-bottom:auto">Open prototype mode →</a>
 </div></div></section>
 </main>
+<div class="pov" id="pov"><button type="button" id="povx">Close ✕</button></div>
 
 <nav class="rl" id="rl" aria-label="Slides"></nav>
 <nav class="nx"><button id="pv" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button><button id="nxb" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></nav>
@@ -529,7 +526,9 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Priority & scope','Home dissection','Opportunities','Insights','New Home','Letter opens','Prototype','Psychology levers','Home decisions','Not approved','Measurement','What\'s next','Thank you'];
+const pov=$('pov');$('tryP').onclick=()=>{pov.insertAdjacentHTML('afterbegin','<iframe src="proto/play.html" title="Prototype"></iframe>');pov.classList.add('on')};
+const closeP=()=>{pov.classList.remove('on');pov.querySelector('iframe')?.remove()};$('povx').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});addEventListener('message',e=>{if(e.data==='close-proto')closeP()});
+const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','What\'s next','Try it','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));

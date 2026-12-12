@@ -68,11 +68,26 @@ const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke=
 const tile = svg => `<span class="pg-t">${svg}</span>`;
 const prog = (cur=0) => {
   const ic=[null,'ic-letter.png','ic-match.png','ic-date.png'],lb=['Onboarding','Letter drafting','Matching','Date'],at=1+Math.min(2,Math.max(0,cur-1));
-  const ob='<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect x="6" y="5" width="20" height="24" rx="4" fill="#f6f8fb" stroke="#8fa3b8" stroke-width="1.6"/><rect x="11" y="2.5" width="10" height="6" rx="2.4" fill="#a9bccf"/><path d="M10.5 15h11M10.5 19.5h6" stroke="#c0d0e0" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="24" r="6" fill="#8fa3b8"/><path d="M20 24l2.2 2.2 4-4.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ob='<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect x="6" y="5" width="20" height="24" rx="4" fill="#eef6fb" stroke="#7e9fc0" stroke-width="1.6"/><rect x="11" y="2.5" width="10" height="6" rx="2.4" fill="#a9c6e2"/><path d="M10.5 15h11M10.5 19.5h6" stroke="#bcd4ea" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="24" r="6" fill="#86a8cc"/><path d="M20 24l2.2 2.2 4-4.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return `<div class="hn-card sp pgb">
     <b class="pgb-t">You are just a few steps away from your date</b>
     <div class="pgb-trk"><i class="pgb-f" style="width:${(at+.5)*25+8}%"></i>${lb.map((l,n)=>`<span class="pgb-n ${n<at?'done':n===at?'cur':'todo'}">${ic[n]?`<img src="${AP}${ic[n]}" alt="">`:ob}</span>`).join('')}</div>
     <div class="pgb-l">${lb.map((l,n)=>`<small class="${n===at?'cur':n<at?'done':''}">${l}</small>`).join('')}</div>
+  </div>`};
+
+
+const progOld = (cur=0) => {
+  const st=[['ic-letter.png','Letter drafting'],['ic-match.png','Matching'],['ic-date.png','Date']],at=Math.min(2,Math.max(0,cur-1));
+  return `<div class="hn-card sp sp3">
+    <div class="sp-h"><b>You are just a few steps away from your date</b></div>
+    <div class="sp-g">${st.map(([i,l],n)=>`<div class="sp-c${n===at?' next':''}"><span class="sp-i"><img src="${AP}${i}" alt=""></span><b>${l}</b></div>`).join('')}</div>
+  </div>`};
+
+const progFirst = (cur=0) => {
+  const st=[[`<img src="${advImg}" alt="">`,'Your call'],[`<img src="${envImg}" alt="" class="ct">`,'Letter'],[ico.heart('#8a7fb0').replace(/16/g,'22'),'Match'],[cup.replace(/30/g,'24'),'First date']];
+  return `<div class="hn-card sp">
+    <div class="sp-h"><b>A few steps to your first date</b></div>
+    <div class="sp-g">${st.map(([i,l],n)=>`<div class="sp-c${n===cur?' on':''}${n===3?' gold':''}"><span class="sp-i">${i}</span><b>${l}</b></div>`).join('')}</div>
   </div>`};
 
 const onb = `
@@ -224,7 +239,7 @@ ${sb}
   <div class="top" data-pin="8"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
   <div class="hm-sc">
     <div class="hm-hi">Good afternoon, Shivam</div>
-    <div data-pin="5">${prog(0)}</div>
+    <div data-pin="5"><!--pg-->${prog(0)}<!--/pg--></div>
     <div class="hm-d gc">
       <div class="gc-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
       <h2 class="gc-t">Get your<br>letter<br>ready!</h2>
@@ -253,7 +268,7 @@ ${sb}
 const journey = homeNew + journeyOv;
 const hv=(hero)=>homeNew.replace(/<!--hero-->[\s\S]*?<!--\/hero-->/,hero).replace(/ data-pin="\d"/g,'');
 const homeV2=homeNew.replace('class="hm-d gc"','class="hm-d gc gcv2"').replace('Get your<br>letter<br>ready!','Get your letter ready!').replace(/ data-pin="\d"/g,'');
-const homeV3=homeNew.replace(/<div class="hm-env"><svg[\s\S]*?<\/svg>/g,`<div class="hm-env hm-img3"><img src="${AP}letter.png" alt="">`).replace(/ data-pin="\d"/g,'');
+const homeV3=homeNew.replace(/<!--pg-->[\s\S]*?<!--\/pg-->/,progFirst(0)).replace(/<div class="hm-env"><svg[\s\S]*?<\/svg>/g,`<div class="hm-env hm-img3"><img src="${AP}letter.png" alt="">`).replace(/ data-pin="\d"/g,'');
 const homeV4=hv(`<div class="hm-img v4">${shield.replace(/14/g,'34')}<b>Money back if the call doesn't happen</b></div>`);
 
 /* Placeholder: screen name, one-line intent, and the content blocks it must carry. */
@@ -275,6 +290,7 @@ window.W = {
     'onb':{name:'Onboarding · 4 taps',kind:'hn',html:onb,note:'One question per screen. Answers brief the Wingmate.'},
     'home-new':{name:'Home · proposed',kind:'hn',html:homeNew,
       note:'P0. Progress toward a date, a named expert, price and refund up front, letters as proof.'},
+    'home-v1':{name:'Home · V1 steps first',kind:'hn',html:`<img src="${AP}home-v1.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`,note:'Not chosen. Avatar steps, Draft your letter card, price box.'},
     'home-v2':{name:'Home · V2 letter behind gradient',kind:'hn',html:homeV2,note:'Not chosen. Taller card, letter behind the gradient.'},
     'home-v3':{name:'Home · V3 letter image first',kind:'hn',html:homeV3,note:'Not chosen. Letter image leads, quotes below.'},
     'home-v4':{name:'Home · V4 guarantee-first',kind:'hn',html:homeV4,note:'Not chosen. Kept as a line by the price.'},
