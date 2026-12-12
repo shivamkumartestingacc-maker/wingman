@@ -106,10 +106,12 @@ window.W = {
     current:{name:'Current flow',steps:['home-now']},
     proposed:{name:'Proposed flow',steps:['onb','home-new','story','wingmate','slot','pay','booked']}
   },
+  /* Phone shell around any screen markup. */
+  frame:inner=>`<div class="shell"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><div class="bz"><div class="vp"><div class="isl"></div>${inner}</div></div></div>`,
   /* Render one screen into a .dev element. opts: {ann:true} adds pins. */
   render(el,id,opts={}){
     const s=this.screens[id]; if(!s) return;
-    el.innerHTML=`<div class="isl"></div><div class="vp"><div class="ph ${s.kind}${opts.ann?' ann':''}">${s.html}</div></div>`;
+    el.innerHTML=this.frame(`<div class="ph ${s.kind}${opts.ann?' ann':''}">${s.html}</div>`);
   },
   mount(root=document){
     root.querySelectorAll('.dev[data-screen]').forEach(el=>this.render(el,el.dataset.screen,{ann:el.hasAttribute('data-ann')}));

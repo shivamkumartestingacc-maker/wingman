@@ -16,10 +16,19 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
 
-/* Device shell. Screens are designed at 390x844 and scaled by --s. */
-.dev{--s:.66;position:relative;width:calc(390px*var(--s) + 20px);height:calc(844px*var(--s) + 20px);
-  padding:10px;border-radius:calc(54px*var(--s) + 10px);background:#0f0e17;
-  box-shadow:0 1px 0 1px #2a2838 inset,0 30px 60px -24px rgba(38,37,102,.35),0 12px 24px -12px rgba(23,20,43,.25);flex:none}
-.dev .vp{width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(46px*var(--s));overflow:hidden;position:relative;background:#fff}
+/* Device shell (iPhone-style): metal frame, side buttons, black bezel, island.
+   Screens are designed at 390x844 and scaled by --s. --u = one unit of a 300-unit-wide phone. */
+.dev{--s:.66;--u:calc(var(--s)*1.4338px);position:relative;flex:none;
+  width:calc(390px*var(--s) + var(--u)*28);height:calc(844px*var(--s) + var(--u)*28)}
+.dev .shell{position:absolute;inset:0;border-radius:calc(var(--u)*52);padding:calc(var(--u)*4);
+  background:linear-gradient(145deg,#f4f5f7 0%,#c9ccd2 18%,#eef0f2 40%,#a9adb4 62%,#e7e9ec 82%,#bfc3c9 100%);
+  box-shadow:0 0 0 1px #9ea2a8 inset,0 40px 70px -26px rgba(23,20,43,.45),0 10px 24px -14px rgba(23,20,43,.3)}
+.dev .btn{position:absolute;width:calc(var(--u)*4);border-radius:2px;background:linear-gradient(90deg,#8d9197,#e2e4e7 60%,#a3a7ad)}
+.dev .b1{left:calc(var(--u)*-3);top:calc(var(--u)*112);height:calc(var(--u)*28)}
+.dev .b2{left:calc(var(--u)*-3);top:calc(var(--u)*160);height:calc(var(--u)*52)}
+.dev .b3{left:calc(var(--u)*-3);top:calc(var(--u)*224);height:calc(var(--u)*52)}
+.dev .b4{right:calc(var(--u)*-3);top:calc(var(--u)*178);height:calc(var(--u)*84)}
+.dev .bz{height:100%;border-radius:calc(var(--u)*48);background:#050505;padding:calc(var(--u)*10)}
+.dev .vp{position:relative;width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(var(--u)*38);overflow:hidden;background:#fff;isolation:isolate}
 .dev .ph{width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;position:absolute;inset:0}
-.dev .isl{position:absolute;top:calc(11px*var(--s) + 10px);left:50%;translate:-50% 0;width:calc(120px*var(--s));height:calc(34px*var(--s));background:#0f0e17;border-radius:99px;z-index:9}
+.dev .isl{position:absolute;top:calc(var(--u)*10);left:50%;transform:translateX(-50%);width:calc(var(--u)*88);height:calc(var(--u)*26);border-radius:calc(var(--u)*16);background:#000;z-index:9}

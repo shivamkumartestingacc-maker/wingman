@@ -119,7 +119,7 @@ const save=()=>{try{const{t,playing,...k}=st;localStorage.setItem('wm-proto',JSO
 
 const steps=()=>W.flows[st.flow].steps;
 const phHTML=(id,cls='')=>{const s=W.screens[id];return `<div class="ph ${s.kind}${st.ann?' ann':''} ${cls}">${s.html}</div>`};
-const shell=id=>`<div class="dev" style="--s:${st.s}"><div class="isl"></div><div class="vp">${phHTML(id)}</div></div>`;
+const shell=id=>`<div class="dev" style="--s:${st.s}">${W.frame(phHTML(id))}</div>`;
 
 function drawStage(){
   const g=$('stage');
@@ -150,7 +150,7 @@ function go(i,dir){
   const vp=document.querySelector('#stage .vp');
   st.i=i; drawSide(); save();
   if(!vp||st.mode!=='flow'||matchMedia('(prefers-reduced-motion:reduce)').matches){drawStage();return}
-  const old=vp.firstElementChild, back=dir<0?' back':'';
+  const old=vp.querySelector('.ph:not(.out)'), back=dir<0?' back':'';
   vp.insertAdjacentHTML('beforeend',phHTML(steps()[i],'in'+back));
   const nw=vp.lastElementChild;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('in');old.className+=' out'+back}));
