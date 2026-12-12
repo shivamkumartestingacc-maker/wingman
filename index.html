@@ -163,10 +163,31 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 /* annotated home (notes + leader lines) */
 .ann8{position:absolute;inset:0}
+.bm{display:grid;grid-template-columns:1fr 360px;gap:36px;margin-top:20px}
+.mx{position:relative;height:560px;border-radius:22px;background:var(--soft)}
+.ax{position:absolute;background:#d5d0e6}.ax.h{left:4%;right:4%;top:50%;height:2px}.ax.v{top:4%;bottom:4%;left:50%;width:2px}
+.mx .l{position:absolute;text-decoration:none;font-size:13px;font-weight:600;color:var(--grey)}
+.t1{left:14px;top:50%;translate:0 8px}.t2{right:14px;top:50%;translate:0 8px}.t3{left:50%;top:10px;translate:-50%}.t4{left:50%;bottom:10px;translate:-50%}
+.bp{position:absolute;width:190px;padding:8px 10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e6e1f3,0 10px 22px -14px rgba(60,40,120,.4);display:grid;gap:2px}
+.bp b{font-size:15px}.bp span{font-size:12.5px;line-height:1.3;color:var(--grey)}
+.bp img{width:100%;height:96px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:4px}
+.bp.me{background:#5b3cc4;box-shadow:0 12px 26px -12px rgba(91,60,196,.7)}.bp.me b,.bp.me span{color:#fff}
+.vsc{display:grid;gap:14px;align-content:start}.vsc .card{margin:0}
+.note.ok{background:linear-gradient(180deg,#fbf9ff,#efe8fe);color:#1a1038;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px #d9ccf6,0 12px 26px -14px rgba(60,40,120,.4)}
+.note.ok em{background:linear-gradient(180deg,#f3edff,#dccffa);color:#5b3cc4;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #cdbff2}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.oc{padding:16px 18px;border-radius:18px;background:var(--soft)}
+.oc h3{margin:10px 0 8px;font-size:21px;line-height:1.2}
+.oc ul{margin:0;padding-left:18px;display:grid;gap:4px}.oc li{font-size:15px;line-height:1.35;color:var(--grey)}
+.oc .ot{width:auto;display:inline-block;padding:5px 12px}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.ic2{padding:24px 26px;border-radius:22px;background:var(--soft)}
+.ic2 h3{margin:14px 0 8px;font-size:26px}.ic2 p{margin:0;font-size:17px;line-height:1.45;color:var(--grey)}
+.ic2 .ot{width:auto;display:inline-block;padding:5px 12px}
 .ahd{position:absolute;left:140px;top:96px;width:1300px}
 .ahd h2{font-size:34px}
 .ann8 .dev{position:absolute;left:50%;top:50%;translate:-50% -40%}
-#annsvg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.ann8>svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .note{position:absolute;width:350px;background:#ffd95e;border-radius:4px;padding:14px 20px 16px;font-size:16px;line-height:1.4;color:#2a2210;box-shadow:0 10px 24px -12px rgba(60,40,0,.45)}
 .note b{display:inline;font-size:17px;color:#17120a}
 .note br{display:block;content:"";margin-bottom:6px}
@@ -215,10 +236,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <p class="k"><b>Objective</b></p>
   <h2>Not retention. <em>Matches.</em></h2>
   <p class="lede">Wingmann is an intentional exit: success means you leave with someone. That changes what a good paywall screen is.</p>
-  <div class="vs">
-    <div class="card"><h3>Retention-first swipe apps</h3><p>Success means you keep swiping.</p><ul><li>Endless feed, free to browse</li><li>Pay to go faster or be seen more</li><li>Subscription, measured on time spent</li></ul></div>
-    <div class="card night"><h3>Wingmann: the intentional exit</h3><p>Success means you leave with someone.</p><ul><li>One 30-minute call writes your letter</li><li>Letters at 12:00 PM, then a date we organise</li><li>One payment of ₹299. No subscription.</li></ul></div>
-  </div>
 </div></div></section>
 
 <!-- 2 -->
@@ -267,6 +284,22 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <div class="fp"><b>The question</b>How might we improve conversion at this step, without lowering who we let in?</div>
 </div></div></section>
 
+<!-- benchmarking (before UI) -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Research &amp; benchmarking</b> <span>·</span> screens from Mobbin</p>
+  <h2>Where the apps sit, and where we <em>want to be</em></h2>
+  <div class="bm">
+    <div class="mx"><i class="ax h"></i><i class="ax v"></i>
+      <u class="l t1">Casual</u><u class="l t2">Serious</u><u class="l t3">Paying, retention</u><u class="l t4">Free, browsing</u>
+      <div class="bp " style="left:10%;top:16%"><img src="proto/bench/tinder.jpg" alt=""><b>Tinder</b><span>Swiping, optimised for speed and matches</span></div><div class="bp " style="left:8%;top:62%"><b>Badoo</b><span>Free browsing, small upsells</span></div><div class="bp " style="left:30%;top:80%"><b>Plenty of Fish</b><span>Free messaging, paid add-ons</span></div><div class="bp " style="left:30%;top:44%"><b>Bumble</b><span>Free closed loop. Paid sits on top</span></div><div class="bp " style="left:57%;top:60%"><b>Hinge</b><span>Prompts show personality first</span></div><div class="bp " style="left:56%;top:22%"><img src="proto/bench/cmb.jpg" alt=""><b>Coffee Meets Bagel</b><span>A small batch at noon</span></div><div class="bp me" style="left:78%;top:10%"><b>Wingmann</b><span>Pay once for a human session. Built to end in a date</span></div>
+    </div>
+    <div class="vsc">
+      <div class="card"><h3>Other apps optimise for retention</h3><p>Success means you keep coming back.</p><ul><li>Endless feed, free to browse</li><li>Pay to go faster or be seen</li><li>Measured on time spent</li></ul></div>
+      <div class="card night"><h3>Wingmann optimises for matches</h3><p>Success means you find your person.</p><ul><li>One call writes your letter</li><li>One payment of ₹299, no subscription</li><li>Measured on dates</li></ul></div>
+    </div>
+  </div>
+</div></div></section>
+
 <!-- 8 home dissection -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" id="ann8">
 <div class="ahd"><p class="k"><b>Home dissection</b></p><h2>Problems identified in the <em>current screen</em></h2></div>
@@ -278,41 +311,28 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <!-- 9 onboarding dissection -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Opportunities identified</b></p>
-  <div class="row" style="gap:56px;align-items:center">
+  <div class="row" style="gap:48px;align-items:center">
     <div class="dev" data-screen="home-now" style="--s:.55;flex:none"></div>
     <div class="col">
-      <h2>Seven gaps, seven <em>opportunities</em></h2>
-      <div class="ol"><div class="oi"><span class="ot">Pricing</span><div><small>Ask comes before any value</small><b>Show social proof and outcomes before any price tag</b></div></div><div class="oi"><span class="ot">Content</span><div><small>Recorded audio, robotic</small><b>Let people see a real letter and a real story</b></div></div><div class="oi"><span class="ot">Pricing</span><div><small>Bare ₹299</small><b>Show ₹299 as one-time, with what it gets me and what if the call doesn't happen</b></div></div><div class="oi"><span class="ot">UX writing</span><div><small>"Wingmate" never explained</small><b>Introduce who the Wingmate is before asking me to book</b></div></div><div class="oi"><span class="ot">Hierarchy</span><div><small>Answer hidden in a small link</small><b>Answer "what is this?" right where the ask is</b></div></div><div class="oi"><span class="ot">Redundancy</span><div><small>Stepper shown twice</small><b>Show progress once, with one clear next step</b></div></div><div class="oi"><span class="ot">UX writing</span><div><small>Copy is about us</small><b>Talk about what I get, not about us</b></div></div></div>
+      <h2>Four areas where we can <em>improve</em></h2>
+      <p class="lede" style="margin-top:12px">Many reasons to leave, no single winner. Each area is a question a visitor asks at the ask.</p>
+      <div class="og"><div class="oc"><span class="ot">Value &amp; price</span><h3>What do I actually get for ₹299?</h3><ul><li>No match, letter or outcome shown before the ask</li><li>A bare price, and free apps exist</li><li>Am I paying to be judged?</li></ul></div><div class="oc"><span class="ot">Trust &amp; proof</span><h3>Why should I believe this?</h3><ul><li>No couples and no letters to read</li><li>Who is the Wingmate? Does it work?</li><li>Is my video safe?</li></ul></div><div class="oc"><span class="ot">Effort &amp; exposure</span><h3>Is 30 minutes on camera worth it?</h3><ul><li>Fear of being judged by a stranger</li><li>Rejected after paying?</li><li>Payment friction</li></ul></div><div class="oc"><span class="ot">Clarity &amp; fit</span><h3>Is this for me, and what happens after?</h3><ul><li>Jargon and unexplained steps</li><li>Not ready yet, or just exploring</li><li>What comes after the call?</li></ul></div></div>
+      <p class="scp" style="margin-top:16px">Not on the table: who we let in. The session stays the quality filter.</p>
     </div>
   </div>
 </div></div></section>
 
-<!-- 10 barriers -->
+<!-- insights (merged) -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>9a</b> Possible barriers</p>
-  <h2>Many reasons to leave, no single <em>winner</em></h2>
-  <p class="lede" style="margin-top:16px">Grouped, with no single cause assumed.</p>
-  <div class="g g4" id="bar4" style="margin-top:30px"></div>
-</div></div></section>
-
-<!-- insights -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Insights</b> <span>·</span> from the dissection</p>
-  <h2>What the Home screen and flow point to</h2>
-  <div class="g g4" style="margin-top:34px">
-    <div class="card t"><h3>Ask before value</h3><p>No profile, match or letter is seen before ₹299.</p></div>
-    <div class="card t"><h3>Process, not outcome</h3><p>Home explains the steps. It never shows what happens at the end.</p></div>
-    <div class="card t"><h3>No proof</h3><p>The only evidence is a 46-second audio explainer. It can't be skimmed and shows no result.</p></div>
-    <div class="card t"><h3>Open questions at the button</h3><p>Who is the Wingmate? What if I'm not approved? What if the call never happens?</p></div>
+  <p class="k"><b>Insights</b></p>
+  <h2>What the Home screen <em>tells us</em></h2>
+  <div class="ig">
+    <div class="ic2"><span class="ot">Value &amp; price</span><h3>Ask before value</h3><p>No profile, match or letter is seen before ₹299. The price arrives bare, with nothing it buys.</p></div>
+    <div class="ic2"><span class="ot">Trust &amp; proof</span><h3>No proof</h3><p>No couples, no letters. The only evidence is a 46-second audio that can't be skimmed and shows no result.</p></div>
+    <div class="ic2"><span class="ot">Effort &amp; exposure</span><h3>Process, not outcome</h3><p>Home explains the steps: 30 minutes, on video. It never shows what happens at the end.</p></div>
+    <div class="ic2"><span class="ot">Clarity &amp; fit</span><h3>Open questions at the button</h3><p>Who is the Wingmate? What if I'm not approved? What if the call never happens?</p></div>
   </div>
-  <div class="take"><b>Next</b>Possible causes, grouped, then the levers we can pull.</div>
-</div></div></section>
-
-<!-- 5 levers -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Psychology levers</b></p>
-  <h2>Ten levers, each with a <em>place</em></h2>
-  <div class="g g5" id="lev" style="margin-top:44px"></div>
+  <div class="take"><b>No single cause</b>Price, trust, effort and clarity all play a part. We test them. We don't assume one.</div>
 </div></div></section>
 
 <!-- 6 scope -->
@@ -320,42 +340,11 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <p class="k"><b>Priority &amp; scope</b></p>
   <h2>Fix the screen where people <em>leave</em> first</h2>
   <div class="g g3">
-    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where the 90% drop happens. Mostly content, order and copy.</p></div>
+    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
     <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
     <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Slot &amp; pay</h3><p>Keeps the yes. Refund and not-approved terms shown first.</p></div>
   </div>
   <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
-</div></div></section>
-
-<!-- 7 bench -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Research &amp; benchmarking</b> <span>·</span> iOS flows on Mobbin</p>
-  <h2>Every app shows value <em>before</em> asking for money</h2>
-  <div class="g g3" id="bx"></div>
-  <p class="foot">The gap: none sell a paid human session before the first match. Next benchmark: paid consultation and coaching products.</p>
-</div></div></section>
-
-<!-- 11 hypotheses -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>9b</b> Hypotheses &amp; tests</p>
-  <h2>Diagnose first, then test one <em>belief</em> at a time</h2>
-  <div class="take" style="margin-top:24px"><b>Step 0 · Diagnose (week 1)</b>Track every Home element · exit prompt "What's holding you back?" · 5–8 calls with people who left · scroll depth.</div>
-  <table style="margin-top:20px"><thead><tr><th>#</th><th>We believe</th><th>We change</th><th>We watch</th></tr></thead><tbody id="hyp"></tbody></table>
-</div></div></section>
-
-<!-- 12 run order -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>9c</b> Run order</p>
-  <h2>Cheap tests first, <em>price last</em></h2>
-  <div class="steps3">
-    <div class="card"><b>1</b><h3>Copy &amp; clarity</h3><p>H3, H4, H5. Fast, low risk, no price change.</p></div>
-    <div class="card"><b>2</b><h3>Proof</h3><p>H2: story strip vs none. Needs placeholder stories first.</p></div>
-    <div class="card"><b>3</b><h3>2×2: price × proof</h3><p>₹299 vs ₹199, with and without stories. About 690 users per arm to detect 10% → 15% (80% power, 5% significance).</p></div>
-  </div>
-  <div class="g g2" style="margin-top:20px">
-    <div class="take" style="margin:0"><b>Price caveat</b>If ₹199 lifts bookings but show-ups or approval fall, it bought the wrong people.</div>
-    <div class="take" style="margin:0"><b>Disclosure tradeoff</b>Saying "you may not be approved" can lower bookings and raise trust.</div>
-  </div>
 </div></div></section>
 
 <!-- 13 prototype reveal -->
@@ -370,6 +359,14 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
     <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.6"></div><p class="cap">Before</p></div><div><div class="dev" data-screen="home-new" style="--s:.6"></div><p class="cap">After</p></div></div>
   </div>
 </div></div></section>
+<!-- levers on the new UI -->
+<section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
+<div class="ahd"><p class="k"><b>Psychology levers</b></p><h2>What the new Home <em>leans on</em></h2></div>
+<div class="dev" data-screen="home-new" style="--s:.62"></div>
+<svg width="1600" height="900"><defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
+<div class="note ok" data-n="7" data-side="L" style="left:140px;top:200px"><b>Leads with the result</b><em>Outcome framing</em><br>Reflects: a better life, not a process card.</div><div class="note ok" data-n="2" data-side="L" style="left:140px;top:420px"><b>A named expert</b><em>Authority</em><br>Reflects: credibility. Who it is, up front.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:640px"><b>Four steps to a date</b><em>Endowed progress</em><br>Reflects: momentum. Step 1 already in view.</div><div class="note ok" data-n="1" data-side="R" style="left:1100px;top:230px"><b>A real letter is the hero</b><em>Social proof</em><br>Reflects: trust. Evidence before the price.</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:430px"><b>₹299, with what it buys</b><em>Value framing</em><br>Reflects: fair price. One time, lifetime.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:640px"><b>Money back if no call</b><em>Risk reversal</em><br>Reflects: safety, right by the button.</div>
+</div></div></div></section>
+
 
 <!-- 14 home copy -->
 <section class="s"><div class="fit"><div class="stg">
@@ -490,44 +487,6 @@ fill('sbx',[
   ['She closes the app and doesn\'t return.','',1]
 ],([t,q,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><u>${i+1}</u>Illustration</div><div class="tx"><p>${t}</p>${q?`<q>"${q}"</q>`:'<q style="color:var(--magenta)">Drop-off</q>'}</div></div>`);
 
-fill('lev',[
-  ['Social proof','People like me did this','Story strip'],
-  ['Similarity','Her age, city, intent','Story choice'],
-  ['Specificity','Real details beat claims','Letter excerpts'],
-  ['Authority','A named expert','Wingmate block'],
-  ['Risk reversal','Money back if no call','Next to price'],
-  ['Risk disclosure','Say not-approved upfront','Wingmate sheet'],
-  ['Foot-in-the-door','Small yes first','Slot before pay'],
-  ['Endowed progress','Start partly done','Onboarding'],
-  ['Goal gradient','Effort rises near the end','Onboarding'],
-  ['Reflect-back','"We heard you"','After onboarding']
-],([a,b,c])=>`<div class="card t" style="padding:20px"><h3 style="font-size:18px">${a}</h3><p style="font-size:15px">${b}</p><p style="font-size:14px;color:var(--violet);margin-top:10px;font-weight:600">${c}</p></div>`);
-
-fill('bx',[
-  ['Hinge','Prompts and photos show personality before any upgrade.','Borrow: specific prompts.'],
-  ['Coffee Meets Bagel','A small curated batch arrives at noon.','Borrow: the daily ritual.'],
-  ['Bumble','Free core loop. Paid sits on top.','Borrow: pay after value.'],
-  ['Tinder','Free swiping. Pay for speed.','Avoid: payment as a boost.'],
-  ['Badoo','Free browsing, paid extras.','Avoid: many small upsells.'],
-  ['Plenty of Fish','Free messaging, paid add-ons.','Avoid: crowded upgrade screens.']
-],([a,b,c])=>`<div class="card"><h3>${a}</h3><p>${b}</p><p style="margin-top:10px;color:var(--ink)">${c}</p></div>`);
-
-fill('bar4',[
-  ['Value & price',['Unclear what ₹299 buys','No match seen yet','Free apps exist','Paying to be judged?']],
-  ['Trust & proof',['No couples, no letters','Is the Wingmate legit?','Does it work?','Is my video safe?']],
-  ['Effort & exposure',['30 minutes on camera','Fear of judgment','Rejected after paying','Payment friction']],
-  ['Clarity & fit',['Jargon','What after the call?','Not ready yet','Just exploring']]
-],([h,l])=>`<div class="card"><h3>${h}</h3><ul class="lc" style="gap:12px;margin-top:16px">${l.map(x=>`<li style="font-size:17px">${x}</li>`).join('')}</ul></div>`);
-
-fill('hyp',[
-  ['H1','Price is the barrier','₹199 vs ₹299','Bookings, show-up'],
-  ['H2','They need proof','Stories vs none','Bookings, story opens'],
-  ['H3','Jargon hides value','Plain copy','Click to slot'],
-  ['H4','30 minutes feels long','Outcome first, time later','Slot picks'],
-  ['H5','Fear of judgment','"No wrong answers"','Exit answers'],
-  ['H6','Fear of paying then rejection','Disclose upfront','Bookings, CSAT']
-],r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`);
-
 fill('hcopy',[
   ['Heading','They started with a letter. Now they\'re together.','Result first'],
   ['Title','Meet your Wingmate. Get your letter.','Person and output'],
@@ -585,22 +544,22 @@ fit();addEventListener('resize',fit);
 
 /* leader lines + red boxes for the annotated Home */
 function drawAnn(){
-  const box=$('ann8'),svg=$('annsvg'),k=parseFloat(getComputedStyle(root).getPropertyValue('--k'))||1,bb=box.getBoundingClientRect();
+  document.querySelectorAll('.ann8').forEach(box=>{
+  const svg=box.querySelector(':scope>svg'),phone=box.querySelector('.dev'),col=box.dataset.c||'#e11d2e',mk=svg.querySelector('marker').id,k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k'))||1,bb=box.getBoundingClientRect();
   svg.querySelectorAll('.g').forEach(x=>x.remove());
   const rel=r=>({l:(r.left-bb.left)/k,t:(r.top-bb.top)/k,r:(r.right-bb.left)/k,b:(r.bottom-bb.top)/k});
   const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','g');svg.appendChild(g);
   const add=(tag,at)=>{const e=document.createElementNS(ns,tag);for(const a in at)e.setAttribute(a,at[a]);g.appendChild(e)};
-  const ph=rel($('annphone').getBoundingClientRect());
+  const ph=rel(phone.getBoundingClientRect());
   box.querySelectorAll('.note').forEach(n=>{
-    $('annphone').querySelectorAll(`[data-pin="${n.dataset.n}"]`).forEach(el=>{
+    phone.querySelectorAll(`[data-pin="${n.dataset.n}"]`).forEach(el=>{
       const r=rel(el.getClientRects()[0]),p=5,left=n.dataset.side==='L';
-      add('rect',{x:r.l-p,y:r.t-p,width:r.r-r.l+2*p,height:r.b-r.t+2*p,fill:'none',stroke:'#e11d2e','stroke-width':2,rx:3});
-      const nx=left?n.offsetLeft+n.offsetWidth+6:n.offsetLeft-6,ny=n.offsetTop+n.offsetHeight/2,ex=left?r.l-p:r.r+p,ey=(r.t+r.b)/2;
-      const mx=left?ph.l-34:ph.r+34;
-      add('polyline',{points:`${ex},${ey} ${mx},${ey} ${nx},${ny}`,fill:'none',stroke:'#e11d2e','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round','stroke-linejoin':'round','marker-end':'url(#arr)'});
-      add('circle',{cx:ex,cy:ey,r:4,fill:'#e11d2e'});
+      add('rect',{x:r.l-p,y:r.t-p,width:r.r-r.l+2*p,height:r.b-r.t+2*p,fill:'none',stroke:col,'stroke-width':2,rx:3});
+      const nx=left?n.offsetLeft+n.offsetWidth+6:n.offsetLeft-6,ny=n.offsetTop+n.offsetHeight/2,ex=left?r.l-p:r.r+p,ey=(r.t+r.b)/2,mx=left?ph.l-34:ph.r+34;
+      add('polyline',{points:`${ex},${ey} ${mx},${ey} ${nx},${ny}`,fill:'none',stroke:col,'stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round','stroke-linejoin':'round','marker-end':`url(#${mk})`});
+      add('circle',{cx:ex,cy:ey,r:4,fill:col});
     });
-  });
+  });});
 }
 drawAnn();addEventListener('resize',()=>requestAnimationFrame(drawAnn));
 if(document.fonts)document.fonts.ready.then(drawAnn);
@@ -611,7 +570,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Objective','Problem','Storyboard','Drop-off','Home dissection','Opportunities','Barriers','Insights','Psychology levers','Priority & scope','Benchmarking','Hypotheses','Run order','Prototype','Home copy','Home variations','Story module','Onboarding decisions','Slot & pay','Measurement','What\'s next','Thank you'];
+const T=['Title','Objective','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','Prototype','Psychology levers','Home copy','Home variations','Story module','Onboarding decisions','Slot & pay','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));

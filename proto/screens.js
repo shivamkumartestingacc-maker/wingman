@@ -174,10 +174,10 @@ const homeNew = `
 ${sb}
 <div class="body hh">
   <div class="top"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
-  <h1 class="hh-h">A little help<br>in finding <span class="hh-l">love.</span></h1>
+  <h1 class="hh-h" data-pin="7">A little help<br>in finding <span class="hh-l">love.</span></h1>
   <p class="hh-s">Real letters. A Wingmate by your side.</p>
   <div class="hh-hero">
-    <div class="hh-sky">
+    <div class="hh-sky" data-pin="1">
       <i class="r1"></i><i class="r2"></i><i class="r3"></i>
       <img class="hh-env" src="${envImg}" alt="">
       <span class="fl f1"><img src="${advImg}" alt=""></span>
@@ -186,15 +186,15 @@ ${sb}
       <span class="fl f4 grn">${tick}</span>
       <span class="hh-ill">Illustrative</span>
     </div>
-    <div class="hh-ft"><b>Draft your letter with your Wingmate</b><small>A relationship expert · one 30-min call</small></div>
+    <div class="hh-ft" data-pin="2"><b>Draft your letter with your Wingmate</b><small>A relationship expert · one 30-min call</small></div>
   </div>
-  <div class="hh-pr">
+  <div class="hh-pr" data-pin="3">
     <div class="hh-p"><b>₹299</b><small>One-time, lifetime access</small></div>
     <ul><li>${tick}Matched with real people</li><li>${tick}30-min guided video call</li><li>${tick}Money-back if no call</li></ul>
   </div>
   <button class="hbtn hh-b">Find your Wingmate <span>›</span></button>
-  <div class="hh-r">${shield}<span>Call doesn’t happen? <u>Get your money back.</u></span></div>
-  <div class="hh-pgw">${prog(0)}</div>
+  <div class="hh-r" data-pin="4">${shield}<span>Call doesn’t happen? <u>Get your money back.</u></span></div>
+  <div class="hh-pgw" data-pin="5">${prog(0)}</div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
     <span>${ico.heart('#9a93ad')}Matches</span>
