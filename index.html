@@ -71,6 +71,25 @@ td b{color:var(--ink)}
 .fun{display:grid;gap:14px;margin-top:30px}
 .fun span{height:64px;border-radius:16px;background:linear-gradient(90deg,var(--indigo),var(--violet));display:flex;align-items:center;padding:0 22px;color:#fff;font-weight:600;font-size:18px;white-space:nowrap}
 .fun span.lo{background:linear-gradient(90deg,var(--magenta),var(--amber))}
+
+.ba{display:flex;gap:28px;flex:none;align-items:flex-start}
+.ba>div{display:flex;flex-direction:column;align-items:center;gap:16px}
+.bt{font-size:15px;font-weight:600;color:#5b3cc4;padding:7px 16px;border-radius:99px;background:linear-gradient(180deg,#f3edff,#e3d8fb);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #d6c9f4}
+.bt.af{color:#1f7a4d;background:linear-gradient(180deg,#eefaf3,#d7f1e2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #bfe3cf}
+.lede.ps{font-size:21px;line-height:1.4;color:var(--ink);margin-top:14px}
+.lede.ps b{color:#c0273f;font-weight:600}
+ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm{gap:10px!important;margin-top:18px!important}
+.dropv{position:relative;flex:none;display:flex;justify-content:center;width:430px}
+.dropg{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:301px;height:250px;border-radius:0 0 46px 46px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 34px;color:#fff;
+  background:linear-gradient(180deg,rgba(225,29,46,0) 0%,rgba(225,29,46,.38) 40%,rgba(160,15,35,.78) 100%);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+.dropg b{font:600 64px/1 var(--sans);letter-spacing:-.03em}
+.dropg span{font-size:20px;font-weight:600;margin-top:2px}
+.dropg small{font-size:14px;opacity:.9;margin-top:6px}
+.ol{display:grid;gap:10px;margin-top:22px}
+.oi{display:flex;gap:16px;align-items:flex-start;padding:12px 16px;border-radius:16px;background:var(--soft)}
+.ot{flex:none;width:96px;text-align:center;font-size:12.5px;font-weight:600;color:#5b3cc4;padding:5px 0;border-radius:99px;background:linear-gradient(180deg,#f3edff,#e3d8fb);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #d6c9f4;margin-top:2px}
+.oi small{display:block;font-size:13.5px;color:var(--mute);margin-bottom:3px}
+.oi b{font-size:17.5px;font-weight:500;line-height:1.3;color:var(--ink)}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;max-width:1100px}
 .vs .night{background:linear-gradient(160deg,#262566,#4a2c8f 60%,#7a3590);color:#fff;border:0;position:relative;overflow:hidden}
 .vs .night:after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(244,171,69,.55),transparent 70%)}
@@ -178,9 +197,24 @@ td b{color:var(--ink)}
 <main>
 <!-- 1 -->
 <section class="s"><div class="fit"><div class="stg cover">
-  <p class="k">Product design assignment <span>·</span> Wingmann</p>
-  <h1>Turning a 90% Paywall Drop-Off into <em>High-Intent</em> Conversion</h1>
-  <p class="lede">Designing an anti-retention onboarding and paywall flow for a serious-relationship dating product ("excited to lose customers to someone they love").</p>
+  <div class="row" style="gap:40px;align-items:center;height:100%">
+    <div class="col" style="flex:1.1;justify-content:center">
+      <p class="k">Product design assignment <span>·</span> Wingmann</p>
+      <h1>Designing the screen where <em>90%</em> drop off at the paywall</h1>
+      <p class="lede">Better conversion for a serious-relationship product, where the goal is not retention. The goal is matches.</p>
+    </div>
+    <div class="ba">
+      <div><span class="bt">Before</span><div class="dev" data-screen="home-now" style="--s:.62"></div></div>
+      <div><span class="bt af">After</span><div class="dev" data-screen="home-new" style="--s:.62"></div></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- 1b objective -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Objective</b></p>
+  <h2>Not retention. <em>Matches.</em></h2>
+  <p class="lede">Wingmann is an intentional exit: success means you leave with someone. That changes what a good paywall screen is.</p>
   <div class="vs">
     <div class="card"><h3>Retention-first swipe apps</h3><p>Success means you keep swiping.</p><ul><li>Endless feed, free to browse</li><li>Pay to go faster or be seen more</li><li>Subscription, measured on time spent</li></ul></div>
     <div class="card night"><h3>Wingmann: the intentional exit</h3><p>Success means you leave with someone.</p><ul><li>One 30-minute call writes your letter</li><li>Letters at 12:00 PM, then a date we organise</li><li>One payment of ₹299. No subscription.</li></ul></div>
@@ -191,33 +225,29 @@ td b{color:var(--ink)}
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>The problem</b></p>
   <div class="row" style="align-items:stretch;gap:64px">
-    <div class="col" style="flex:1.25;justify-content:flex-start">
+    <div class="col" style="flex:1.15;justify-content:flex-start">
       <h2>Problem <em>statement</em></h2>
-      <p class="lede" style="margin-top:12px">90% of people don't book a first session.</p>
-      <ul class="lc lb">
+      <p class="lede ps">People sign up and reach Home. When it's time for the next step, a video consultation, <b>90% drop off</b>. They never continue the dating journey.</p>
+      <ul class="lc lb sm">
         <li><b>Context</b>Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</li>
         <li><b>Why it matters</b>No session, no letter. No letter, no matches.</li>
         <li><b>Unknown</b>Why they leave. Price, trust, effort and clarity are all suspects.</li>
         <li><b>Constraint</b>Member quality. The session is also the filter.</li>
       </ul>
-      <div class="take"><b>How might we</b>Reduce the drop-off between sign-up and a booked first session, without lowering who we let in?</div>
+      <div class="take"><b>How might we</b>Improve conversion at this step, without lowering who we let in?</div>
     </div>
-    <div class="stat">
-      <div class="big">90%</div>
-      <p class="sl">of people don't book a first session</p>
-      <div class="pbar"><span class="no" style="width:90%">Don't book</span><span class="yes" style="width:10%"></span></div>
-      <div class="pleg"><i class="no"></i>Don't book · 90%<i class="yes"></i>Book · 10%</div>
-      <p class="scp">Scope: sign-up to a paid, booked session.</p>
+    <div class="dropv">
+      <div class="dev" data-screen="home-now" style="--s:.7"></div>
+      <div class="dropg"><b>90%</b><span>drop off here</span><small>They don't book a first session</small></div>
     </div>
   </div>
 </div></div></section>
 
 <!-- 3 -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Storyboard</b> <span>·</span> Riya, 28, Bengaluru · assumed persona</p>
-  <h2>She wanted something real, then left at the <em>first ask</em></h2>
+  <p class="k"><b>Storyboard</b></p>
+  <h2>The storyboard tells the <em>complete problem</em></h2>
   <div class="sb" id="sbx"></div>
-  <p class="foot">Illustrations pending. Frames are written as briefs.</p>
 </div></div></section>
 
 <!-- 4 -->
@@ -239,7 +269,7 @@ td b{color:var(--ink)}
 
 <!-- 8 home dissection -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" id="ann8">
-<div class="ahd"><p class="k"><b>Home dissection</b> <span>·</span> current screen, recreated</p><h2>The Home screen, <em>element by element</em></h2></div>
+<div class="ahd"><p class="k"><b>Home dissection</b></p><h2>Problems identified in the <em>current screen</em></h2></div>
 <div class="dev" id="annphone" data-screen="home-now" style="--s:.62"></div>
 <svg id="annsvg" width="1600" height="900"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#e11d2e" stroke-width="1.6"/></marker></defs></svg>
 <div class="note" data-n="8" data-side="L" style="left:140px;top:200px"><b>Stepper shown twice</b><em>Redundancy</em><br>"Before your first match" and "Step 1 of 4" are the same stepper, twice.</div><div class="note" data-n="1" data-side="R" style="left:1100px;top:360px"><b>"Know Yourself"</b><em>UX writing</em><br>Not linked to matches. Could say what I get.</div><div class="note" data-n="5" data-side="L" style="left:140px;top:360px"><b>Recorded audio</b><em>Content</em><br>Robotic, no way to skim. Doesn't show what's in it for me.</div><div class="note" data-n="6" data-side="L" style="left:140px;top:520px"><b>Bare ₹299</b><em>Pricing</em><br>Just a number. What do I get? What if the call doesn't happen?</div><div class="note" data-n="7" data-side="L" style="left:140px;top:680px"><b>"What is…?" link</b><em>Hierarchy</em><br>The answer I need is a small link under the ask.</div><div class="note" data-n="3" data-side="R" style="left:1100px;top:200px"><b>"We'd love to meet you"</b><em>UX writing</em><br>About us, not what I get.</div><div class="note" data-n="4" data-side="R" style="left:1100px;top:520px"><b>30-minute video</b><em>Hierarchy</em><br>Time and being on camera come first. The benefit comes last.</div><div class="note" data-n="2" data-side="R" style="left:1100px;top:680px"><b>"Wingmate"</b><em>UX writing</em><br>Who is this? Never explained, right where I'm asked to pay.</div>
@@ -247,19 +277,12 @@ td b{color:var(--ink)}
 
 <!-- 9 onboarding dissection -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Opportunities</b> · from the Home screen</p>
-  <div class="row" style="gap:48px;align-items:center">
-    <div class="dev" data-screen="home-now" style="--s:.5;flex:none"></div>
+  <p class="k"><b>Opportunities identified</b></p>
+  <div class="row" style="gap:56px;align-items:center">
+    <div class="dev" data-screen="home-now" style="--s:.55;flex:none"></div>
     <div class="col">
-      <h2>Seven gaps on Home, each an <em>opportunity</em></h2>
-      <table class="op"><tr><th>Problem today</th><th>Opportunity: we could…</th></tr>
-      <tr><td>Ask comes before any value</td><td>Show social proof and outcomes before any price tag</td></tr>
-      <tr><td>Recorded audio, robotic</td><td>Let people see a real letter and a real story instead</td></tr>
-      <tr><td>Bare ₹299</td><td>Show ₹299 as one-time, with what it gets me and what if the call doesn't happen</td></tr>
-      <tr><td>"Wingmate" never explained</td><td>Introduce who the Wingmate is before asking me to book</td></tr>
-      <tr><td>Answer hidden in a small link</td><td>Answer "what is this?" where the ask is, not in a small link</td></tr>
-      <tr><td>Stepper shown twice</td><td>Show progress once, with one clear next step</td></tr>
-      <tr><td>Copy is about us</td><td>Talk about what I get, not about us</td></tr></table>
+      <h2>Seven gaps, seven <em>opportunities</em></h2>
+      <div class="ol"><div class="oi"><span class="ot">Pricing</span><div><small>Ask comes before any value</small><b>Show social proof and outcomes before any price tag</b></div></div><div class="oi"><span class="ot">Content</span><div><small>Recorded audio, robotic</small><b>Let people see a real letter and a real story</b></div></div><div class="oi"><span class="ot">Pricing</span><div><small>Bare ₹299</small><b>Show ₹299 as one-time, with what it gets me and what if the call doesn't happen</b></div></div><div class="oi"><span class="ot">UX writing</span><div><small>"Wingmate" never explained</small><b>Introduce who the Wingmate is before asking me to book</b></div></div><div class="oi"><span class="ot">Hierarchy</span><div><small>Answer hidden in a small link</small><b>Answer "what is this?" right where the ask is</b></div></div><div class="oi"><span class="ot">Redundancy</span><div><small>Stepper shown twice</small><b>Show progress once, with one clear next step</b></div></div><div class="oi"><span class="ot">UX writing</span><div><small>Copy is about us</small><b>Talk about what I get, not about us</b></div></div></div>
     </div>
   </div>
 </div></div></section>
@@ -588,7 +611,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Storyboard','Drop-off','Home dissection','Opportunities','Barriers','Insights','Psychology levers','Priority & scope','Benchmarking','Hypotheses','Run order','Prototype','Home copy','Home variations','Story module','Onboarding decisions','Slot & pay','Measurement','What\'s next','Thank you'];
+const T=['Title','Objective','Problem','Storyboard','Drop-off','Home dissection','Opportunities','Barriers','Insights','Psychology levers','Priority & scope','Benchmarking','Hypotheses','Run order','Prototype','Home copy','Home variations','Story module','Onboarding decisions','Slot & pay','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
