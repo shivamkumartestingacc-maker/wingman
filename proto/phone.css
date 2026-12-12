@@ -308,3 +308,7 @@
 /* Tab bar: only selected tab colored */
 .hn .nav span:not(.on) svg{background:none;box-shadow:none;stroke:#9a95a6;fill:none;stroke-width:1.6}
 .hn .nav span:not(.on) svg *{stroke:#9a95a6}
+/* Current Home tab bar: only selected tab gets attention */
+.now .nav .mid{margin-top:0;height:auto;color:#9a93ad}
+.now .nav .mid u{width:auto;height:auto;background:none;border:0;box-shadow:none;border-radius:0;display:block}
+.now .nav .mid svg{stroke:#9a93ad;width:22px;height:22px}
