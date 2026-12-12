@@ -774,3 +774,15 @@
 .hn .ovc2 svg{position:absolute;inset:0;width:100%;height:100%}
 .hn .ovc2 .hm-q{position:absolute;left:14px;right:14px;top:52%;margin:0;text-align:center;font:400 16px/1.05 "Instrument Serif",serif;color:#6b4a1f;background:none;box-shadow:none;height:auto;padding:0;border-radius:0;transform:none}
 .hn .ovc2 .hm-n{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291}
+
+/* card = the same svg envelope as the journey */
+.hn .hm-lt .hm-env{aspect-ratio:360/300}
+.hn .hm-lt .hm-env>svg{position:absolute;inset:0;width:100%;height:100%}
+.hn .hm-lt .hm-q{top:38%;font-size:16px}
+.hn .hm-lt .hm-n{bottom:9%}
+.hn .jr-in{padding-bottom:250px}
+/* items surface out of the envelope, never drawn over it */
+.hn .jr{-webkit-mask-image:linear-gradient(#000 0,#000 56%,transparent 63%);mask-image:linear-gradient(#000 0,#000 56%,transparent 63%)}
+.hn .jr-in>.jt{margin-top:40px}
+.hn .jr-in>.stp,.hn .jdates{margin-top:22px;margin-bottom:6px}
+.hn .jr-who{background:linear-gradient(#000 84%,transparent);padding-bottom:30px;margin-bottom:-14px}

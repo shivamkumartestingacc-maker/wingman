@@ -558,27 +558,26 @@ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()}).observe
 async function loop(){run=true;
  while(on){
   sh('home-new');await wait(1200);
-  const sc=el.querySelector('.hm-sc');await glide(sc,sc.scrollHeight,1300);await wait(400);
+  const sc=el.querySelector('.hm-sc');sc.scrollTop=sc.scrollHeight;await wait(300);
   const card=el.querySelector('.hm-e .hm-env'),clue=await tap('.hm-e');
   const vp=el.querySelector('.vp'),p=pos(card),ph0=vp.querySelector('.ph'),W0=ph0.offsetWidth,H0=ph0.offsetHeight,sv=sc.scrollTop;
-  const ov=document.createElement('div');ov.className='ovl';ov.style.background='rgba(0,0,0,.9)';ph0.appendChild(ov);
+  const ov=document.createElement('div');ov.className='ovl';ov.style.background='rgba(0,0,0,.9)';ov.style.backdropFilter='blur(6px)';ph0.appendChild(ov);
   const E='cubic-bezier(.65,0,.35,1)';
-  ov.animate([{opacity:0},{opacity:1}],{duration:700,easing:E,fill:'forwards'});
+  ov.animate([{opacity:0},{opacity:1}],{duration:900,easing:E,fill:'forwards'});
   clue.remove();
   const FW=W0*1.12,FH=FW*300/360,FL=-W0*.06,FT=H0+6-FH,s0=p.w/FW;
-  const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px`;
+  const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px;transform-origin:0 0`;
   const paper=(x,y,r,c)=>`<g transform="rotate(${r} ${x+95} ${y+75})"><rect x="${x}" y="${y}" width="190" height="150" rx="4" fill="${c}"/><g stroke="#b58f62" stroke-width="2" stroke-linecap="round"><path d="M${x+18} ${y+34}h110M${x+18} ${y+54}h140M${x+18} ${y+74}h100"/></g></g>`;
-  fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl">${paper(80,40,5,'#d9bd92')}${paper(50,30,-4,'#e2c8a0')}</g>${W.env.F}</svg>`;
-  const cr=card.cloneNode(true);cr.classList.add('ovc2');cr.style.cssText=`position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;margin:0;z-index:42;transform-origin:0 0;translate:none;filter:none`;
-  ph0.appendChild(fly);ph0.appendChild(cr);
-  const tx=p.x-FL,ty=p.y+p.h-FH*s0-FT,cx=tx*.55,cy=Math.min(ty,0)-230,N=36,D=1900,kf=[];
+  const q=card.querySelector('.hm-q').textContent,nm=card.querySelector('.hm-n').innerHTML;
+  fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl"></g>${W.env.F}</svg><div class="fq" style="position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;transform:scale(${1/s0});transform-origin:0 0"><p style="position:absolute;left:14px;right:14px;top:38%;margin:0;text-align:center;font:400 16px/1.05 'Instrument Serif',serif;color:#6b4a1f">${q}</p><small style="position:absolute;left:0;right:0;bottom:9%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291">${nm}</small></div>`;
+  ph0.appendChild(fly);
+  const N=70,D=1500,kf=[],tx=p.x-FL,ty=p.y-FT,BX=W0*.28,BY=H0*.5;
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,x=u*u*tx+2*u*t*cx,y=u*u*ty+2*u*t*cy,sc=s0+(1-s0)*t;kf.push({transform:`translate(${x}px,${y}px) scale(${sc})`,offset:i/N})}
+  for(let i=0;i<=N;i++){const t=i/N,e=ez(t),u=4*e*(1-e);kf.push({transform:`translate(${tx*(1-e)+BX*u}px,${ty*(1-e)-BY*u}px) scale(${s0+(1-s0)*e})`,offset:t})}
   card.style.visibility='hidden';
-  const cs=FW/p.w,kc=[];for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,sx=p.x,sy=p.y,ex=FL,ey=H0+6-p.h*cs,x=u*u*sx+2*u*t*(sx*.55+ex*.45)+t*t*ex,y=u*u*sy+2*u*t*(Math.min(sy,ey)-230)+t*t*ey;kc.push({transform:`translate(${x}px,${y}px) scale(${1+(cs-1)*t})`,opacity:t<.3?1:Math.max(0,1-(t-.3)/.3),offset:i/N})}
-  cr.animate(kc,{duration:D,easing:'linear',fill:'forwards'});fly.animate([{opacity:0},{opacity:0,offset:.2},{opacity:1,offset:.5},{opacity:1}],{duration:D,fill:'both'});
+  fly.querySelector('.fq').animate([{opacity:1},{opacity:0}],{duration:D*.25,easing:'ease-out',fill:'forwards'});
   const part=(q,from,to,t0,t1)=>fly.querySelector(q).animate([{transform:from},{transform:to}],{duration:D*(t1-t0),delay:D*t0,easing:E,fill:'both'});
-  part('.fc','scaleY(1)','scaleY(0)',.2,.5);part('.fo','scaleY(0)','scaleY(1)',.4,.7);part('.fl','translateY(120px)','translateY(0px)',.3,1);
+  part('.fc','scaleY(1)','scaleY(0)',.3,.6);part('.fo','scaleY(0)','scaleY(1)',.5,.8);
   await fly.animate(kf,{duration:D,easing:'linear',fill:'forwards'}).finished;
   const ph=sh('journey');ph.querySelector('.jx').classList.add('pre');el.querySelector('.hm-sc').scrollTop=sv;await wait(3200);
   const jr=el.querySelector('.jr');
