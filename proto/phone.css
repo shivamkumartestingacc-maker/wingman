@@ -295,3 +295,13 @@
 .hn .top .ic:last-child svg{stroke:#b2640a}
 .hn .pg-c:nth-child(3) .pg-t{background:linear-gradient(160deg,#ffe9ee,#fab3c6)}
 .hn .pg-c:nth-child(3) .pg-t svg{stroke:#c2305a}
+
+/* Glossy tags */
+.hn .hh-tag,.hn .hn-h em{background:linear-gradient(180deg,#f3edff,#dccffa);color:#5b3cc4;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #cdbff2,0 3px 8px -4px rgba(91,60,196,.5)}
+.hn.sy .sy-chips span{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.12));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.hn .bk-n span{background:linear-gradient(180deg,#fff,#f1eef8);box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px #e1dcee,0 3px 8px -5px rgba(60,40,120,.3)}
+.hn .sl-g span,.hn .ob-opts span{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px #e1dcee,0 3px 8px -5px rgba(60,40,120,.2)}
+.hn .sl-g .on{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 2px #5b3cc4}.hn .ob-opts .sel{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 2px #5b3cc4}
+.hn .hn-ref{display:inline-flex;align-self:flex-start;padding:7px 12px;border-radius:99px;background:linear-gradient(180deg,#eefaf3,#d7f1e2);border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #bfe3cf}
+.hn .py-r{margin-left:22px}
+.hn .hh-r{padding:7px 12px;border-radius:99px;background:linear-gradient(180deg,#eefaf3,#d7f1e2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #bfe3cf;width:max-content;margin:10px auto 0}
