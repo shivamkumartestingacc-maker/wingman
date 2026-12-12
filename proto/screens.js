@@ -169,17 +169,25 @@ ${sb}
   <div class="foot"><button class="hbtn">Add to calendar</button><a class="lk">Back to home</a></div>
 </div>`;
 
+const cal = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b2640a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>`;
 const homeNew = `
 ${sb}
 <div class="body hh">
   <div class="top"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
   <h1 class="hh-h">A little help<br>in finding <span class="hh-l">love.</span></h1>
   <p class="hh-s">Real letters. A Wingmate by your side.</p>
-  <div class="hh-ltr">
-    <img src="${envImg}" alt="">
-    <div><span class="hh-tag">Illustrative letter</span><p>“The date was easy. She’s exactly who I wanted.”</p><small>Rohan, 28 · Bangalore</small></div>
+  <div class="hh-hero">
+    <div class="hh-sky">
+      <i class="r1"></i><i class="r2"></i><i class="r3"></i>
+      <img class="hh-env" src="${envImg}" alt="">
+      <span class="fl f1"><img src="${advImg}" alt=""></span>
+      <span class="fl f2 rose">${ico.heart('#c2305a')}</span>
+      <span class="fl f3 amb">${cal}</span>
+      <span class="fl f4 grn">${tick}</span>
+      <span class="hh-ill">Illustrative</span>
+    </div>
+    <div class="hh-ft"><b>Draft your letter with your Wingmate</b><small>A relationship expert · one 30-min call</small></div>
   </div>
-  <div class="hh-wm"><img src="${advImg}" alt=""><div><b>Meet your Wingmate</b><small>A relationship expert who helps you find better matches.</small></div><i>›</i></div>
   <div class="hh-pr">
     <div class="hh-p"><b>₹299</b><small>One-time, lifetime access</small></div>
     <ul><li>${tick}Matched with real people</li><li>${tick}30-min guided video call</li><li>${tick}Money-back if no call</li></ul>
