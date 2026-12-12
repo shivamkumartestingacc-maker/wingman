@@ -139,7 +139,7 @@ const jStory=(x,i)=>`<div class="jr">
     <h3 class="jt big">${x.end}</h3>
   </div>
 </div>`;
-const ENV_G=`<defs><linearGradient id="ev1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eddb"/><stop offset="1" stop-color="#e5dac0"/></linearGradient><linearGradient id="ev2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ccae"/><stop offset="1" stop-color="#cbbd9c"/></linearGradient></defs>`;
+const ENV_G=`<defs><linearGradient id="ev1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eddb"/><stop offset="1" stop-color="#e5dac0"/></linearGradient><linearGradient id="ev2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99d7d"/><stop offset="1" stop-color="#8d8265"/></linearGradient></defs>`;
 const ENV_B=`<rect y="90" width="360" height="210" rx="8" fill="url(#ev2)"/><path class="fo" d="M0 90Q0 86 6 83L174 6q6-3 12 0L354 83q6 3 6 7z" fill="#e8dec5" stroke="#d6caa9" stroke-width="1.5"/>`;
 const ENV_F=`<path d="M0 90L180 196L360 90V292Q360 300 352 300H8Q0 300 0 292Z" fill="url(#ev1)"/><path d="M0 300L130 190M360 300L230 190" stroke="#d6caa9" stroke-width="2" fill="none"/><path class="fc" d="M0 90H360L194 198Q180 206 166 198Z" fill="#f7f1e1" stroke="#dcd1b4" stroke-width="1.5" stroke-linejoin="round"/>`;
 const envSvg=(mid='')=>`<svg viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_B}${mid}${ENV_F}</svg>`;
@@ -234,7 +234,7 @@ ${sb}
     </div>
     <div class="hm-lt">
       <h3 class="hm-sh">see letters for yourself</h3>
-      <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env">${envSvg()}<p class="hm-q">“${x.q}”</p><small class="hm-n">${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
+      <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env"><svg viewBox="0 0 360 372" aria-hidden="true">${ENV_G}${ENV_B.replace('<path class="fo"','<path class="fo" ')}<path d="M0 292H360V364Q360 372 352 372H8Q0 372 0 364Z" fill="#e5dac0"/>${ENV_F}<defs><filter id="cbl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter></defs><ellipse cx="180" cy="262" rx="132" ry="46" fill="#f4ecd8" filter="url(#cbl)"/></svg><p class="hm-q">“${x.q}”</p><small class="hm-n">${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
     </div>
   </div>
   <nav class="nav">
