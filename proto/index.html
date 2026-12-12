@@ -4,183 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wingmann prototype mode</title>
-<meta name="claude:search" content="Prototype mode for a dating app redesign: one phone on a soft glowing stage that plays the current and proposed flows screen by screen with motion. Controls let you pick a flow, step, autoplay, change speed, show annotations and compare before and after. A viewer mode hides the controls.">
+<meta name="claude:search" content="A Figma-style pannable and zoomable canvas for a dating app redesign. Each flow is a row of phone screens left to right, new flows stack downward, and an animated prototype player sits at the top. Text on placeholder screens can be edited and the edits carry into the case study deck. A viewer mode hides the controls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="phone.css">
 <style>
-html,body{height:100%}
-body{display:grid;grid-template-columns:300px minmax(0,1fr) 300px;background:#fff}
-aside{padding:20px;border-right:1px solid var(--line);overflow:auto}
-aside.r{border-right:0;border-left:1px solid var(--line)}
-.back{font-size:14px;color:var(--grey);text-decoration:none}
-h1{font:400 30px/1.05 var(--serif);margin:14px 0 20px}
-h2{font:600 13px/1 var(--sans);color:var(--grey);margin:22px 0 10px}
-.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px}
-.seg button{flex:1;min-height:40px;border:0;background:none;border-radius:99px;cursor:pointer;font-size:14px;font-weight:600;color:var(--grey)}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(23,20,43,.08)}
-ol.st{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-ol.st button{width:100%;text-align:left;min-height:44px;border:0;background:none;border-radius:12px;padding:8px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:14px}
-ol.st button span{width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--grey);flex:none}
-ol.st button[aria-current=true]{background:#f1ecff}
-ol.st button[aria-current=true] span{background:var(--violet);color:#fff}
-ol.st em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mute)}
-.ctl{display:flex;gap:8px}
-.ctl button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
-.ctl button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-label.tg{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;cursor:pointer}
-label.tg input{width:20px;height:20px;accent-color:var(--violet)}
-select,input[type=range]{width:100%;font-size:16px}
-select{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 10px;background:#fff}
-.stage{position:relative;display:grid;place-items:center;overflow:hidden;background:
-  radial-gradient(40% 45% at 72% 22%,rgba(244,171,69,.30),transparent 70%),
-  radial-gradient(55% 55% at 15% 85%,rgba(216,70,127,.14),transparent 70%),
-  radial-gradient(60% 60% at 10% 5%,#ffeadd,transparent 65%),
-  radial-gradient(60% 60% at 100% 100%,#ece4ff,transparent 70%),#fdfbff}
-.row{display:flex;gap:clamp(20px,4vw,56px);align-items:flex-end}
-.row .cap{text-align:center;font-size:13px;color:var(--grey);margin-top:12px}
-.dev{--s:.78}
+html,body{height:100%;overflow:hidden;background:#f4f3f8}
+.tb{position:fixed;top:14px;left:14px;right:14px;z-index:10;display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+.tb>*{pointer-events:auto}
+.bt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px -8px rgba(23,20,43,.2)}
+.bt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bt.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tb .sp{flex:1}
+.zl{min-width:54px;text-align:center;font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+#cv{position:fixed;inset:0;cursor:grab;touch-action:none;background-image:radial-gradient(#cfcbe0 1.2px,transparent 1.2px);background-size:24px 24px}
+#cv.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;gap:150px;padding:140px 120px 160px;width:max-content}
+.fl h2{font:600 22px/1 var(--sans);margin:0 0 6px}
+.fl .sub{font-size:15px;color:var(--grey);margin:0 0 28px}
+.rw{display:flex;align-items:flex-start}
+.rw figure{margin:0;flex:none;display:flex;flex-direction:column;align-items:center}
+.rw figcaption{margin-top:16px;font-size:14px;font-weight:600;text-align:center}
+.rw figcaption small{display:block;font-weight:400;color:var(--grey);margin-top:2px}
+.ar{flex:none;width:70px;align-self:flex-start;margin-top:calc(var(--h)/2);display:grid;place-items:center;color:#a8a3c0}
+.dev{--s:.62}
+.pl{display:flex;gap:56px;align-items:center}
+.pc{display:grid;gap:12px;width:260px}
+.pc .bt{justify-content:center;width:100%}
+.pc .row{display:flex;gap:8px}.pc .row .bt{flex:1}
+.pc ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.pc ol button{width:100%;text-align:left;min-height:38px;border:0;background:none;border-radius:10px;padding:6px 10px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:14px}
+.pc ol button span{width:22px;height:22px;border-radius:50%;background:#e9e6f4;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--grey);flex:none}
+.pc ol button[aria-current=true]{background:#ece6ff}.pc ol button[aria-current=true] span{background:var(--violet);color:#fff}
 .dev .vp .ph{transition:translate .5s var(--ease),opacity .5s var(--ease)}
-.dev .vp .ph.in{translate:60px 0;opacity:0}
-.dev .vp .ph.out{translate:-40px 0;opacity:0}
-.dev .vp .ph.back.in{translate:-60px 0}
-.dev .vp .ph.back.out{translate:40px 0}
-.hint{position:absolute;bottom:16px;left:50%;translate:-50% 0;font-size:13px;color:var(--grey);background:rgba(255,255,255,.8);border-radius:99px;padding:6px 14px;white-space:nowrap}
-.r h3{font:400 26px/1.1 var(--serif);margin:6px 0 10px}
-.r p{color:var(--grey);font-size:15px;margin:0}
-.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:5px 10px;background:#f1ecff;color:var(--plum)}
-.badge.g{background:var(--soft);color:var(--grey)}
-.mo{margin-top:20px;border:1.5px dashed #d6cfe8;border-radius:16px;padding:14px;font-size:14px;color:var(--grey)}
-body.view{grid-template-columns:minmax(0,1fr)}
-body.view aside{display:none}
-.exitv{position:fixed;top:14px;right:14px;z-index:5;display:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:13px}
-body.view .exitv{display:block}
-@media(max-width:1000px){body{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;height:auto}html,body{height:auto}aside{border:0;border-bottom:1px solid var(--line)}.stage{min-height:760px;order:-1}aside.r{order:2}}
-@media(max-width:600px){.dev{--s:.62}.row .dev{--s:.4}.stage{min-height:620px}}
+.dev .vp .ph.in{translate:60px 0;opacity:0}.dev .vp .ph.out{translate:-40px 0;opacity:0}
+.dev .vp .ph.back.in{translate:-60px 0}.dev .vp .ph.back.out{translate:40px 0}
+body.edit [contenteditable=true]{outline:1.5px dashed var(--violet);outline-offset:2px;cursor:text;border-radius:4px}
+body.view .tb>:not(.vw){display:none}
+.vw{display:none}body.view .vw{display:inline-flex}
+.hint{position:fixed;left:50%;bottom:14px;translate:-50% 0;font-size:13px;color:var(--grey);background:rgba(255,255,255,.9);border-radius:99px;padding:6px 14px;z-index:10;pointer-events:none}
+body.view .hint{display:none}
 @media(prefers-reduced-motion:reduce){.dev .vp .ph{transition:none}}
 </style>
 </head>
 <body>
-<aside>
-  <a class="back" href="../index.html">← Back to deck</a>
-  <h1>Prototype mode</h1>
-
-  <h2>View</h2>
-  <div class="seg" role="group" aria-label="View">
-    <button id="m-flow" aria-pressed="true">Flow</button>
-    <button id="m-cmp" aria-pressed="false">Before / after</button>
-  </div>
-
-  <h2>Flow</h2>
-  <div class="seg" role="group" aria-label="Flow" id="flows"></div>
-
-  <h2>Screens</h2>
-  <ol class="st" id="steps"></ol>
-
-  <h2>Playback</h2>
-  <div class="ctl">
-    <button id="prev" aria-label="Previous screen">←</button>
-    <button id="play" class="pri">Play</button>
-    <button id="next" aria-label="Next screen">→</button>
-  </div>
-  <label class="tg" for="spd">Seconds per screen <output id="spdv">3</output></label>
-  <input type="range" id="spd" min="1.5" max="6" step=".5" value="3">
-
-  <h2>Overlays</h2>
-  <label class="tg" for="ann">Show annotations <input type="checkbox" id="ann"></label>
-  <label class="tg" for="sz">Phone size
-    <select id="sz" style="width:auto"><option value=".62">Small</option><option value=".78" selected>Medium</option><option value=".9">Large</option></select></label>
-
-  <h2>Share</h2>
-  <div class="ctl"><button id="view">Viewer mode</button></div>
-</aside>
-
-<main class="stage" id="stage"></main>
-
-<aside class="r">
-  <span class="badge" id="nb">Live</span>
-  <h3 id="nt"></h3>
-  <p id="nn"></p>
-  <div class="mo"><b style="color:var(--ink)">Motion</b><br>Screen change: slide 60px + fade, 500ms, ease-out. Detailed motion direction pending.</div>
-  <p class="note" style="margin-top:20px;font-size:13px;color:var(--mute)">Screens come from one shared file, so anything changed here shows in the deck too.</p>
-</aside>
-
-<button class="exitv" id="exitv">Show controls</button>
+<header class="tb">
+  <a class="bt" href="../index.html">← Deck</a>
+  <button class="bt" id="zo" aria-label="Zoom out">−</button><span class="zl" id="zl">100%</span><button class="bt" id="zi" aria-label="Zoom in">+</button><button class="bt" id="fit">Fit</button>
+  <span class="sp"></span>
+  <button class="bt" id="ann" aria-pressed="false">Annotations</button>
+  <button class="bt" id="edit" aria-pressed="false">Edit text</button>
+  <button class="bt" id="reset">Reset edits</button>
+  <button class="bt dk" id="view">Viewer mode</button>
+  <button class="bt dk vw" id="exitv">Show controls</button>
+</header>
+<main id="cv"><div id="world"></div></main>
+<p class="hint">Drag to pan · pinch or Ctrl + scroll to zoom · edits show in the deck</p>
 
 <script src="screens.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const st={mode:'flow',flow:'proposed',i:0,ann:false,s:.78,playing:false,t:null,spd:3};
-try{Object.assign(st,JSON.parse(localStorage.getItem('wm-proto')||'{}'),{playing:false,t:null})}catch(e){}
-const save=()=>{try{const{t,playing,...k}=st;localStorage.setItem('wm-proto',JSON.stringify(k))}catch(e){}};
+const cv=$('cv'),world=$('world');
+const st={x:0,y:0,z:1,i:0,playing:false,t:null,ann:false,edit:false};
+const PS=W.flows.proposed.steps;
 
-const steps=()=>W.flows[st.flow].steps;
-const phHTML=(id,cls='')=>{const s=W.screens[id];return `<div class="ph ${s.kind}${st.ann?' ann':''} ${cls}">${s.html}</div>`};
-const shell=id=>`<div class="dev" style="--s:${st.s}">${W.frame(phHTML(id))}</div>`;
+const cap=id=>{const s=W.screens[id];return `<figcaption>${s.name}<small>${s.kind==='ghost'?'Placeholder':'Live'}</small></figcaption>`};
+const fig=(id,i,n)=>`<figure data-id="${id}"><div class="dev" data-screen="${id}"></div>${cap(id)}</figure>${i<n-1?'<div class="ar"><svg width="44" height="14" viewBox="0 0 44 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h38M34 2l6 5-6 5"/></svg></div>':''}`;
 
-function drawStage(){
-  const g=$('stage');
-  if(st.mode==='cmp'){
-    g.innerHTML=`<div class="row"><div>${shell('home-now')}<p class="cap">Before · current</p></div><div>${shell('home-new')}<p class="cap">After · proposed</p></div></div>`;
-  } else {
-    g.innerHTML=`${shell(steps()[st.i])}<span class="hint">Tap the phone or use ← → </span>`;
-    g.querySelector('.dev').onclick=()=>step(1);
-  }
+function build(){
+  world.innerHTML=`
+  <section class="fl"><h2>Animated prototype</h2><p class="sub">Proposed flow · plays screen to screen</p>
+    <div class="pl"><div id="player"></div>
+      <div class="pc"><div class="row"><button class="bt" id="pp" aria-label="Previous">←</button><button class="bt dk" id="pl">Play</button><button class="bt" id="pn" aria-label="Next">→</button></div>
+      <ol id="pst"></ol></div></div></section>
+  ${['current','proposed'].map(k=>{const f=W.flows[k];return `<section class="fl"><h2>${f.name}</h2><p class="sub">${f.steps.length} screen${f.steps.length>1?'s':''}, left to right</p><div class="rw" data-flow="${k}">${f.steps.map((id,i)=>fig(id,i,f.steps.length)).join('')}</div></section>`}).join('')}`;
+  W.mount(world);
+  world.querySelectorAll('.rw .dev').forEach(d=>d.style.setProperty('--s','.62'));
+  world.querySelectorAll('.ar').forEach(a=>a.style.setProperty('--h',(844*.62)+'px'));
+  drawPlayer(true);applyToggles();
 }
-function drawSide(){
-  $('flows').innerHTML=Object.entries(W.flows).map(([k,f])=>`<button data-f="${k}" aria-pressed="${k===st.flow}">${f.name}</button>`).join('');
-  $('steps').innerHTML=steps().map((id,i)=>`<li><button data-i="${i}" aria-current="${i===st.i}"><span>${i+1}</span>${W.screens[id].name}<em>${W.screens[id].kind==='ghost'?'placeholder':'live'}</em></button></li>`).join('');
-  const s=W.screens[st.mode==='cmp'?'home-new':steps()[st.i]];
-  $('nt').textContent=st.mode==='cmp'?'Home · before and after':s.name;
-  $('nn').textContent=st.mode==='cmp'?'Left: the live screen. Right: the proposed story-led Home, content locked, UI pending.':s.note;
-  $('nb').textContent=s.kind==='ghost'&&st.mode!=='cmp'?'Placeholder':'Live';
-  $('nb').className='badge'+(s.kind==='ghost'&&st.mode!=='cmp'?' g':'');
-  $('m-flow').setAttribute('aria-pressed',st.mode==='flow');$('m-cmp').setAttribute('aria-pressed',st.mode==='cmp');
-  $('play').textContent=st.playing?'Pause':'Play';
-  $('ann').checked=st.ann;$('sz').value=String(st.s);$('spd').value=st.spd;$('spdv').textContent=st.spd;
-}
-const draw=()=>{drawStage();drawSide();save()};
 
-/* animated screen change inside the same device */
+/* player */
+const shell=id=>`<div class="dev" style="--s:.78">${W.frame(ph(id))}</div>`;
+const ph=(id,c='')=>{const s=W.screens[id];return `<div class="ph ${s.kind}${st.ann?' ann':''} ${c}">${s.html}</div>`};
+function drawPlayer(full){
+  if(full)$('player').innerHTML=shell(PS[st.i]);
+  $('pst').innerHTML=PS.map((id,i)=>`<li><button data-i="${i}" aria-current="${i===st.i}"><span>${i+1}</span>${W.screens[id].name}</button></li>`).join('');
+  $('pl').textContent=st.playing?'Pause':'Play';
+}
 function go(i,dir){
-  const n=steps().length; i=(i+n)%n; if(i===st.i&&dir!==0)return;
-  const vp=document.querySelector('#stage .vp');
-  st.i=i; drawSide(); save();
-  if(!vp||st.mode!=='flow'||matchMedia('(prefers-reduced-motion:reduce)').matches){drawStage();return}
-  const old=vp.querySelector('.ph:not(.out)'), back=dir<0?' back':'';
-  vp.insertAdjacentHTML('beforeend',phHTML(steps()[i],'in'+back));
+  const n=PS.length;i=(i+n)%n;if(i===st.i)return;
+  const vp=$('player').querySelector('.vp');st.i=i;drawPlayer(false);
+  if(!vp||matchMedia('(prefers-reduced-motion:reduce)').matches){drawPlayer(true);return}
+  const old=vp.querySelector('.ph:not(.out)'),back=dir<0?' back':'';
+  vp.insertAdjacentHTML('beforeend',ph(PS[i],'in'+back));
   const nw=vp.lastElementChild;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('in');old.className+=' out'+back}));
   setTimeout(()=>old.remove(),520);
 }
 const step=d=>go(st.i+d,d);
-function play(on){
-  st.playing=on; clearInterval(st.t);
-  if(on){if(st.mode!=='flow'){st.mode='flow';draw()} st.t=setInterval(()=>step(1),st.spd*1000)}
-  drawSide();
-}
+function play(on){st.playing=on;clearInterval(st.t);if(on)st.t=setInterval(()=>step(1),3000);$('pl').textContent=on?'Pause':'Play'}
+world.addEventListener('click',e=>{
+  if(e.target.closest('#pl'))return play(!st.playing);
+  if(e.target.closest('#pn'))return step(1);
+  if(e.target.closest('#pp'))return step(-1);
+  const b=e.target.closest('#pst [data-i]');if(b)go(+b.dataset.i,+b.dataset.i>st.i?1:-1);
+});
 
-$('flows').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;st.flow=b.dataset.f;st.i=0;st.mode='flow';draw()};
-$('steps').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(st.mode!=='flow'){st.mode='flow';st.i=+b.dataset.i;draw()}else go(+b.dataset.i,+b.dataset.i>st.i?1:-1)};
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('play').onclick=()=>play(!st.playing);
-$('spd').oninput=e=>{st.spd=+e.target.value;$('spdv').textContent=st.spd;if(st.playing)play(true);save()};
-$('ann').onchange=e=>{st.ann=e.target.checked;draw()};
-$('sz').onchange=e=>{st.s=+e.target.value;draw()};
-$('m-flow').onclick=()=>{st.mode='flow';draw()};
-$('m-cmp').onclick=()=>{play(false);st.mode='cmp';draw()};
+/* toggles: annotations + inline text editing (saved, shared with the deck) */
+function applyToggles(){
+  world.querySelectorAll('.rw .ph').forEach(p=>p.classList.toggle('ann',st.ann));
+  world.querySelectorAll('.rw .ph.ghost').forEach(p=>p.querySelectorAll('h3,p,li,.cta,.ctab,.tag,.lk').forEach(el=>{st.edit?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable')}));
+  $('ann').setAttribute('aria-pressed',st.ann);$('edit').setAttribute('aria-pressed',st.edit);document.body.classList.toggle('edit',st.edit);
+}
+function saveEdit(figEl){
+  const id=figEl.dataset.id,p=figEl.querySelector('.ph.ghost');if(!p)return;
+  const c=p.cloneNode(true);c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.classList.remove('ann');
+  W.screens[id].html=c.innerHTML;
+  try{const e=JSON.parse(localStorage.getItem('wm-edits')||'{}');e[id]=c.innerHTML;localStorage.setItem('wm-edits',JSON.stringify(e))}catch(_){}
+  if(PS[st.i]===id)drawPlayer(true);
+}
+world.addEventListener('input',e=>{const f=e.target.closest('figure[data-id]');if(f)saveEdit(f)});
+$('ann').onclick=()=>{st.ann=!st.ann;applyToggles();drawPlayer(true)};
+$('edit').onclick=()=>{st.edit=!st.edit;applyToggles()};
+$('reset').onclick=()=>{try{localStorage.removeItem('wm-edits')}catch(_){}location.reload()};
+
+/* pan / zoom canvas */
+function paint(){
+  world.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.z})`;
+  cv.style.backgroundPosition=`${st.x}px ${st.y}px`;cv.style.backgroundSize=`${24*st.z}px ${24*st.z}px`;
+  $('zl').textContent=Math.round(st.z*100)+'%';
+}
+function zoomAt(f,cx,cy){const z=Math.max(.15,Math.min(2,st.z*f)),k=z/st.z;st.x=cx-(cx-st.x)*k;st.y=cy-(cy-st.y)*k;st.z=z;paint()}
+function fitView(){
+  const w=world.offsetWidth,h=world.offsetHeight,vw=innerWidth,vh=innerHeight;
+  st.z=Math.min(1,Math.max(.15,Math.min(vw/w,vh/h)*.98));
+  st.x=Math.max(0,(vw-w*st.z)/2);st.y=Math.max(0,(vh-h*st.z)/2);paint();
+}
+cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),e.clientX,e.clientY);else{st.x-=e.deltaX;st.y-=e.deltaY;paint()}},{passive:false});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(e.target.closest('[contenteditable=true],button,input,select,a'))return;drag={x:e.clientX-st.x,y:e.clientY-st.y};cv.classList.add('drag');cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;st.x=e.clientX-drag.x;st.y=e.clientY-drag.y;paint()});
+const end=()=>{drag=null;cv.classList.remove('drag')};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('zi').onclick=()=>zoomAt(1.25,innerWidth/2,innerHeight/2);
+$('zo').onclick=()=>zoomAt(.8,innerWidth/2,innerHeight/2);
+$('fit').onclick=fitView;
 const setView=v=>{document.body.classList.toggle('view',v);if(v)location.hash='view';else history.replaceState(null,'',location.pathname)};
 $('view').onclick=()=>setView(true);$('exitv').onclick=()=>setView(false);
 addEventListener('hashchange',()=>document.body.classList.toggle('view',location.hash==='#view'));
-addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key===' '){e.preventDefault();play(!st.playing)}});
-
-if(!W.flows[st.flow])st.flow='proposed';
-if(st.i>=steps().length)st.i=0;
 document.body.classList.toggle('view',location.hash==='#view');
-draw();
+addEventListener('keydown',e=>{if(e.target.closest('[contenteditable=true],input,select'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+build();
+/* start zoomed to the top: prototype player + first rows readable */
+st.z=Math.min(.9,innerWidth/2400);st.x=40;st.y=10;paint();
 }
 </script>
 </body>

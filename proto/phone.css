@@ -61,4 +61,4 @@
 .ghost ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .ghost li{background:rgba(255,255,255,.75);border:1px dashed #d8d1ea;border-radius:16px;padding:12px 14px;font:13.5px/1.4 var(--sans);color:#3a3450}
 .ghost li b{display:block;font:600 11.5px/1.2 var(--sans);color:#9a93ad;margin-bottom:3px}
-.ghost .cta{position:absolute;left:24px;right:24px;bottom:34px;height:56px;border-radius:99px;border:1.5px dashed #b9aee0;display:grid;place-items:center;font:600 15px/1 var(--sans);color:#4a2c8f;background:rgba(255,255,255,.6)}
+.ghost .ctab{position:absolute;left:24px;right:24px;bottom:34px;height:56px;border-radius:99px;border:1.5px dashed #b9aee0;display:grid;place-items:center;font:600 15px/1 var(--sans);color:#4a2c8f;background:rgba(255,255,255,.6)}
