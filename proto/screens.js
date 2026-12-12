@@ -61,16 +61,120 @@ ${sb}
 const dots = [0,1,2,3].map(i=>`<span class="hn-st${i===0?' on':''}"><i></i><i></i><i></i><i></i><i></i><i></i>${i===0?'':''}</span>`).join('');
 const tick = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>`;
 const shield = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>`;
+/* ---------- Proposed flow screens (designed) ---------- */
+const back = `<span class="ic">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2a1a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>'}</span>`;
+const lock = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#a39cb5" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a4a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>`;
+const tile = svg => `<span class="pg-t">${svg}</span>`;
+const prog = (cur=0) => `
+  <div class="hn-card pg">
+    <div class="pg-h"><b>A few steps to your first date</b></div>
+    <div class="pg-g">
+      <div class="pg-c${cur>0?' done':''}${cur===0?' on':''}">${`<span class="pg-t pgi"><img src="${advImg}" alt=""></span>`}<i>${cur>0?'✓':'1'}</i><b>${cur>0?'Call booked':'Your call'}</b></div>
+      <div class="pg-c">${`<span class="pg-t pgi"><img src="${envImg}" alt="" style="object-fit:contain;mix-blend-mode:multiply;background:#fff"></span>`}<i>${lock}</i><b>Letter</b></div>
+      <div class="pg-c">${tile(ico.heart('#8a7fb0').replace(/16/g,'26'))}<i>${lock}</i><b>Match</b></div>
+      <div class="pg-c pg-d"><span class="pg-t gd">${cup}</span><i>${lock}</i><b>First date</b></div>
+    </div>
+  </div>`;
+
+const onb = `
+${sb}
+<div class="body">
+  <div class="ob-top">${back}<div class="ob-bar"><i class="on"></i><i></i><i></i><i></i></div><small>1/4</small></div>
+  <h2 class="xl">What are you looking for?</h2>
+  <p class="sub">Your Wingmate reads this before your call.</p>
+  <div class="ob-opts">
+    <span class="sel"><b>A long-term partner</b>${tick}</span>
+    <span><b>Marriage, in a year or two</b></span>
+    <span><b>Someone to grow with</b></span>
+    <span><b>Not sure yet</b></span>
+  </div>
+  <div class="foot"><button class="hbtn">Continue</button></div>
+</div>`;
+
+const story = `
+${sb}
+<div class="body">
+  <div class="sy-seg"><i class="d"></i><i class="on"></i><i></i><i></i></div>
+  <div class="sy-who"><span class="sy-av">M<span>K</span></span><div><b>Meera &amp; Karan</b><small>Pune · Illustrative</small></div><span class="sy-x">✕</span></div>
+  <div class="sy-ltr">
+    <img src="${envImg}" alt="">
+    <small>From Meera's letter</small>
+    <p>Warm, direct, slow to trust. Wants someone who stays calm in a disagreement.</p>
+  </div>
+  <h2 class="sy-q">"Karan read it and said, that's exactly me."</h2>
+  <div class="sy-chips"><span>Matched in 9 days</span><span>Together 8 months</span></div>
+  <div class="foot"><small class="sy-tap">Tap to see how they met</small><button class="hbtn lt">Get my letter</button></div>
+</div>`;
+
+const wingmate = `
+${sb}
+<div class="body">
+  <div class="wm-dim">${prog(0)}</div>
+  <div class="sheet">
+    <i class="grab"></i>
+    <div class="wm-hd"><img src="${advImg}" alt=""><div><b>Your Wingmate</b><small>Relationship expert · human behaviour &amp; emotion</small></div></div>
+    <ol class="wm-steps">
+      <li><i>1</i><div><b>You talk, they listen</b><small>30 min · on video · no wrong answers</small></div></li>
+      <li><i>2</i><div><b>They write your letter</b><small>In your words, not a bio</small></div></li>
+      <li><i>3</i><div><b>Matches arrive at 12:00 PM</b><small>Each one sent with your letter</small></div></li>
+    </ol>
+    <p class="wm-fit">Not the right fit yet? You get personal pointers and can reapply in 90 days.</p>
+    <button class="hbtn">Pick a time</button>
+  </div>
+</div>`;
+
+const days = [['Today','12'],['Fri','13'],['Sat','14'],['Sun','15'],['Mon','16']];
+const slot = `
+${sb}
+<div class="body">
+  <div class="pg-top">${back}<b>Pick a time</b><span></span></div>
+  <div class="sl-days">${days.map(([d,n],i)=>`<span class="${i===2?'on':''}${i===0?' off':''}"><small>${d}</small><b>${n}</b></span>`).join('')}</div>
+  <div class="sl-g"><small>Morning</small><div><span>10:00</span><span class="off">11:30</span><span>12:00</span></div></div>
+  <div class="sl-g"><small>Evening</small><div><span>5:00</span><span class="on">6:30</span><span>8:00</span></div></div>
+  <div class="sl-note">${tick}<span>Nothing is charged yet</span></div>
+  <div class="foot"><button class="hbtn">Hold Sat, 6:30 PM</button></div>
+</div>`;
+
+const pay = `
+${sb}
+<div class="body">
+  <div class="pg-top">${back}<b>Confirm</b><span></span></div>
+  <div class="hn-card py-s">
+    <img src="${advImg}" alt="">
+    <div><b>Your call with your Wingmate</b><small>Sat, 14 Dec · 6:30 PM · 30 min</small></div>
+  </div>
+  <div class="hn-card py-i">
+    <small>Included</small>
+    <ul class="hn-get">
+      <li>${tick}<span>Your letter</span></li>
+      <li>${tick}<span>Matches at 12:00 PM</span></li>
+      <li>${tick}<span>Lifetime access</span></li>
+    </ul>
+    <div class="py-t"><span>One time</span><b>₹299</b></div>
+  </div>
+  <div class="hn-ref py-r">${shield} Call doesn't happen? Full refund.</div>
+  <div class="foot"><small class="py-h">Slot held for 10:00</small><button class="hbtn">Pay ₹299 with UPI</button></div>
+</div>`;
+
+const booked = `
+${sb}
+<div class="body">
+  <div class="bk-ok"><span><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></div>
+  <h2 class="xl c">You're booked.</h2>
+  <p class="sub c">See you Saturday.</p>
+  <div class="hn-card bk-d"><img src="${advImg}" alt=""><div><b>Sat, 14 Dec · 6:30 PM</b><small>30 min video · link sent on WhatsApp</small></div></div>
+  ${prog(1)}
+  <div class="bk-n"><b>Before the call</b><span>Find a quiet spot</span><span>Come as you are</span></div>
+  <div class="foot"><button class="hbtn">Add to calendar</button><a class="lk">Back to home</a></div>
+</div>`;
+
 const homeNew = `
 ${sb}
 <div class="body">
   <div class="top"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
-  <div class="hi">Good afternoon, Shivam</div>
-  <div class="hn-card hn-prog">
-    <div class="hn-h"><b>4 steps to your first date</b><em>Step 1 of 4</em></div>
-    <div class="hn-trk">${dots}</div>
-    <div class="hn-lb"><span class="on">Your call</span><span>Your letter</span><span>Your match</span><span>First date</span></div>
-  </div>
+  
+  ${prog(0)}
   <div class="hn-card hn-call">
     <h3>A letter that finds your match.</h3>
     <div class="hn-w"><img src="${advImg}" alt=""><div><b>Your Wingmate</b><small>Relationship expert · human behaviour &amp; emotion</small></div></div>
@@ -101,41 +205,21 @@ ${sb}
   <h3>${title}</h3>
   <p>${intent}</p>
   <ol>${blocks.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ol>
-  ${cta?`<div class="ctab">${cta}</div>`:''}
+  ${cta?`<div class="hbtnb">${cta}</div>`:''}
 </div>`;
 
 window.W = {
   screens:{
     'home-now':{name:'Home · current',kind:'now',html:homeNow,
       note:'Recreated from the live app. This is where 9 in 10 people stop.'},
-    'onb':{name:'Onboarding · 4 taps',kind:'ghost',html:ghost('Placeholder · UI pending','Tell us what you\'re building.','Four tap questions. Each answer is reflected back and becomes your Wingmate\'s briefing.',[
-      ['Q1','What are you here to build?'],['Q2','How do you like to move in a new relationship?'],['Q3','When there\'s a disagreement, you usually…'],['Q4','What does a good Sunday look like?']],'Continue'),
-      note:'Goal gradient + endowed progress. No religion or caste questions here.'},
+    'onb':{name:'Onboarding · 4 taps',kind:'hn',html:onb,note:'One question per screen. Answers brief the Wingmate.'},
     'home-new':{name:'Home · proposed',kind:'hn',html:homeNew,
       note:'P0. Progress toward a date, a named expert, price and refund up front, letters as proof.'},
-    'story':{name:'Story · tap-through',kind:'ghost',html:ghost('Placeholder · UI pending','Meera & Karan, Pune','Five beats, tap to move. Skimmable in 30 seconds.',[
-      ['1 · Before','Two years of apps. Lots of chat, no plans.'],['2 · The call','30 minutes with her Wingmate.'],
-      ['3 · Her letter','"Warm, direct, slow to trust. Wants a partner who is calm in disagreement…"'],
-      ['4 · The match','Karan\'s letter arrived at 12:00 PM.'],['5 · Now','Café in Pune. Together 8 months.']],'Shared with permission · illustrative'),
-      note:'Illustrative placeholder story. Replace with real, consented stories before launch.'},
-    'wingmate':{name:'Wingmate · sheet',kind:'ghost',html:ghost('Placeholder · UI pending','Meet your Wingmate.','One person who listens, then writes your letter.',[
-      ['Who','A relationship expert with expertise in human behaviour and emotion.'],
-      ['The call','30 minutes, one-on-one, on video. No wrong answers.'],
-      ['After','Your letter goes to people who fit what you want to build.'],
-      ['Not the right fit yet?','You get personal pointers and can reapply in 90 days.']],'Pick a time'),
-      note:'Expectation + not-approved disclosure before any payment.'},
-    'slot':{name:'Pick a time',kind:'ghost',html:ghost('Placeholder · UI pending','Pick a time that works.','Slot first. Nothing is charged yet.',[
-      ['Days','Next 7 days, horizontal'],['Times','Morning · Afternoon · Evening groups'],
-      ['Reassure','Pick a time first. You pay only to confirm it.']],'Hold this slot'),
-      note:'Commitment before cost (foot-in-the-door).'},
-    'pay':{name:'Confirm · ₹299',kind:'ghost',html:ghost('Placeholder · UI pending','Confirm your session.','Your slot is held for 10 minutes.',[
-      ['Session','Sat, 14 Dec · 6:30 PM · 30 min video'],['Includes','Your letter, daily curated matches, lifetime access'],
-      ['If it doesn\'t happen','Your ₹299 goes back to you.']],'Pay ₹299 and confirm'),
-      note:'Risk reversal next to the button, not in FAQ.'},
-    'booked':{name:'Booked',kind:'ghost',html:ghost('Placeholder · UI pending','You\'re all set.','We\'ll see you Saturday at 6:30 PM.',[
-      ['Next','Add to calendar · we\'ll remind you an hour before'],['Prepare','Nothing to prepare. Come as you are.'],
-      ['Meanwhile','Read how Aditi & Rohan met']],'Add to calendar'),
-      note:'Peak moment. Motion direction pending.'}
+    'story':{name:'Story · tap-through',kind:'hn sy',html:story,note:'Illustrative story. Replace with real, consented stories.'},
+    'wingmate':{name:'Wingmate · sheet',kind:'hn',html:wingmate,note:'Who, how the call goes, and the not-approved case, before any payment.'},
+    'slot':{name:'Pick a time',kind:'hn',html:slot,note:'Commitment before cost.'},
+    'pay':{name:'Confirm · ₹299',kind:'hn',html:pay,note:'Risk reversal next to the button.'},
+    'booked':{name:'Booked',kind:'hn',html:booked,note:'Peak moment.'}
   },
   flows:{
     current:{name:'Current flow',steps:['home-now']},
