@@ -1146,3 +1146,13 @@
 .hn .mx-sf:after{content:"";position:absolute;left:0;right:0;height:2px;background:#5b3cc4;opacity:.5;top:0;animation:osc2 3s ease-in-out infinite alternate}
 @keyframes osc2{from{top:12%}to{top:88%}}
 .hn .mx-sn{margin:18px 22px 0;text-align:center;font:13px/1.4 var(--sans);color:#8a82a3}
+
+/* logo */
+.hn .wl-st{height:370px}
+.hn .wl-lg{top:330px;display:grid;justify-items:center;gap:4px;padding-bottom:0}
+.hn .wl-lg svg{display:block}
+.hn .wl-lg b{font:400 38px/1 var(--serif);color:#2a1a5e;margin-top:6px}
+.hn .wl-lg em{font:italic 400 17px/1 var(--serif);color:#b8892a}
+.hn .wl-tx{top:462px}
+.hn .wd-lm{position:absolute;left:22px;top:72px;z-index:6}
+.hn .w3-lm{position:absolute;left:20px;top:22px;z-index:6;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);line-height:0}
