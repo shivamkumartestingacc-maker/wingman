@@ -55,15 +55,19 @@ ${sb}
 </div>`;
 
 /* Placeholder: screen name, one-line intent, and the content blocks it must carry. */
-const ghost = (tag,title,intent,blocks,cta) => `
+const ghost = (tag,title,intent,blocks,cta) => {
+  const w=title.split(' '), k=Math.min(2,w.length-1);
+  return `
 ${sb}
 <div class="body">
-  <span class="tag">${tag}</span>
-  <h3>${title}</h3>
-  <p>${intent}</p>
-  <ol>${blocks.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ol>
-  ${cta?`<div class="cta">${cta}</div>`:''}
-</div>`;
+  <div class="hero">
+    <h3>${w.slice(0,-k).join(' ')} <span>${w.slice(-k).join(' ')}</span></h3>
+    <span class="tag">${tag}</span>
+    <p>${intent}</p>
+    <ol>${blocks.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ol>
+  </div>
+  ${cta?`<div class="ctab">${cta}</div><div class="lk">I'll explore later</div>`:''}
+</div>`};
 
 window.W = {
   screens:{

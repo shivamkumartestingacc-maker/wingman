@@ -52,13 +52,19 @@
 /* inline text pins sit after the words instead of on top of them */
 .ann span[data-pin]:after,.ann b[data-pin]:after{position:relative;display:inline-block;right:auto;top:-2px;left:auto;margin-left:6px;width:20px;height:20px;font-size:11px;line-height:20px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
 
-/* ---------- Placeholder screens (UI direction pending) ---------- */
-.ph.ghost{background:radial-gradient(120% 60% at 20% 0%,#ffe6d6 0%,rgba(255,230,214,0) 60%),radial-gradient(90% 50% at 100% 30%,#efe4ff 0%,rgba(239,228,255,0) 60%),#fdfbff}
-.ghost .body{padding:22px 24px}
-.ghost .tag{display:inline-block;font:600 12px/1 var(--sans);color:#6d6a80;background:#fff;border:1px dashed #cfc8e3;border-radius:99px;padding:8px 12px}
-.ghost h3{margin:18px 0 6px;font:400 34px/1.05 var(--serif);color:#1d1730}
-.ghost p{margin:0 0 18px;font:15px/1.45 var(--sans);color:#6d6a80}
-.ghost ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.ghost li{background:rgba(255,255,255,.75);border:1px dashed #d8d1ea;border-radius:16px;padding:12px 14px;font:13.5px/1.4 var(--sans);color:#3a3450}
-.ghost li b{display:block;font:600 11.5px/1.2 var(--sans);color:#9a93ad;margin-bottom:3px}
-.ghost .cta{position:absolute;left:24px;right:24px;bottom:34px;height:56px;border-radius:99px;border:1.5px dashed #b9aee0;display:grid;place-items:center;font:600 15px/1 var(--sans);color:#4a2c8f;background:rgba(255,255,255,.6)}
+/* ---------- Placeholder screens: soft purple gradient hero, gradient headline, dark pill CTA ---------- */
+.ph.ghost{background:#fff}
+.ghost .body{padding:10px 16px 0;display:flex;flex-direction:column}
+.ghost .hero{flex:1;margin-bottom:14px;border-radius:30px;padding:26px 22px 20px;display:flex;flex-direction:column;
+  background:radial-gradient(90% 55% at 50% 62%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#f4effe 0%,#d9ccfb 32%,#a98bf0 62%,#df8fcd 100%)}
+.ghost h3{margin:0;text-align:center;font:500 29px/1.12 var(--sans);letter-spacing:-.02em;color:#17142b}
+.ghost h3 span{background:linear-gradient(90deg,#7a52e0,#d8467f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ghost .sub{margin:10px auto 0;font:600 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8a85a3;text-align:center}
+.ghost .tag{align-self:center;margin-top:14px;display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--sans);color:#4a2c8f;background:rgba(255,255,255,.65);border-radius:99px;padding:7px 12px}
+.ghost .tag:before{content:"";width:6px;height:6px;border-radius:50%;background:#7a52e0}
+.ghost p{margin:12px 4px 12px;font:13.5px/1.4 var(--sans);color:#3a3560;text-align:center}
+.ghost ol{margin:auto 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ghost li{background:rgba(255,255,255,.62);backdrop-filter:blur(6px);border-radius:16px;padding:10px 13px;font:13px/1.35 var(--sans);color:#2a2448}
+.ghost li b{display:block;font:600 10.5px/1.2 var(--sans);color:#7a52e0;margin-bottom:2px}
+.ghost .ctab{height:56px;margin:0 0 6px;border-radius:99px;display:grid;place-items:center;font:600 16px/1 var(--sans);color:#fff;background:linear-gradient(180deg,#3a3550,#17142b);box-shadow:0 10px 24px -10px rgba(23,20,43,.5)}
+.ghost .lk{text-align:center;font:500 12px/1 var(--sans);color:#6d6a80;text-decoration:underline;text-underline-offset:3px;margin:8px 0 14px}
