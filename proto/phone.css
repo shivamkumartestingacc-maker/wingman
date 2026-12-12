@@ -700,3 +700,18 @@
 .hn .gc-lt{width:270px;right:-44px;top:-4px}
 .hn .gc-l li{font-size:10.5px}.hn .gc-bt{gap:8px;padding:0 12px 18px 16px}.hn .gc-p{padding-right:8px}
 .hn .gc-t{font-size:42px;width:160px}
+/* Gradient card v2: reference proportions (952x610) */
+.hn .hm-d.gc{height:auto;aspect-ratio:952/610;border-radius:20px;background:linear-gradient(180deg,#8c71d6 0%,#bfa8f2 22%,#ffd38c 38%,#ffb072 47%,#8b6bcc 64%,#594389 100%)}
+.hn .gc-bg i{filter:blur(18px)}
+.hn .gc-bg .b1{width:170px;height:80px;left:-30px;top:62px}
+.hn .gc-bg .b2{width:150px;height:80px;right:-30px;top:6px}
+.hn .gc-bg .b3{width:200px;height:60px;left:60px;top:84px}
+.hn .gc-t{left:20px;top:16px;width:150px;font-size:38px;line-height:.96}
+.hn .gc-lt{left:auto;right:6px;top:14px;width:172px;filter:drop-shadow(0 8px 10px rgba(50,20,120,.35));-webkit-mask-image:linear-gradient(#000 60%,transparent 92%);mask-image:linear-gradient(#000 60%,transparent 92%)}
+.hn .gc-bt{gap:9px;padding:0 14px 15px 20px}
+.hn .gc-p{padding-right:9px}
+.hn .gc-p b{font-size:25px}.hn .gc-p s{font-size:12px}
+.hn .gc-p small{font-size:10px;margin-top:4px}
+.hn .gc-l{gap:4px}.hn .gc-l li{font-size:10px;gap:5px}.hn .gc-l li svg{width:12px;height:12px}
+.hn .gc-go{width:40px;height:40px}.hn .gc-go svg{width:19px;height:19px}
+.hn .gc-t{width:116px;font-size:41px}
