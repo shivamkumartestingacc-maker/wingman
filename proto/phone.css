@@ -439,7 +439,7 @@
 .jp .jst{position:absolute;right:12px;top:12px;width:30px;height:36px;display:grid;place-items:center;font-style:normal;font-size:15px;color:#7a5cf0;border:1.5px dashed #b9a8f0}
 
 /* ===== Letter opens (journey) ===== */
-.ph.jxk{background:#140b33}
+.ph.jxk{background:#fff;position:relative}
 .jxk .stb{color:#fff}.jxk .stb svg{fill:#fff;stroke:#fff}
 .hn .body.jx{position:relative;overflow:hidden;background:linear-gradient(180deg,#120a2e 0%,#24175a 45%,#4b2fa6 100%)}
 .hn .jx-x{position:absolute;right:16px;top:6px;z-index:5;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:14px;cursor:pointer}
@@ -522,7 +522,7 @@
 .hn .jr-in>.st{transform:rotate(2deg)}
 .hn .jdates{display:grid;justify-items:center}
 .hn .jdates .st{grid-area:1/1;width:210px;transform:rotate(calc(-4deg + var(--k)*5deg)) translateX(calc(var(--k)*14px))}
-.ph.jxk .hn,.hn .body.jx{background:linear-gradient(180deg,#120a2e 0%,#24175a 55%,#3a2680 100%)}
+
 
 /* Home v5: muted future steps, white price card */
 .hn .sp-i{width:34px;height:34px}.hn .sp-g:before{top:17px}
@@ -555,3 +555,21 @@
 .ovc{position:absolute;z-index:41;overflow:hidden;border-radius:14px;background:#efeaff;transform-origin:0 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .hn .hm-sc{padding-bottom:150px}
 .hn .hm-ev.ovc{position:absolute;margin:0;z-index:41}.hn .hm-ev.ovc .hm-q{font-size:16px}
+
+/* Journey v5: black 68% overlay over Home, easing, tighter sequence */
+.hn .body.jx{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.68);animation:none}
+.hn .jx-row{top:50px}.hn .jx-x{top:54px}
+.hn .jn1{margin-top:-4px}
+.hn .jl1{animation:jOut 1.3s .9s cubic-bezier(.65,0,.35,1) both}
+.hn .jr-in>.jn1{animation:jIn .7s 1.6s cubic-bezier(.65,0,.35,1) both !important;animation-timeline:auto !important}
+.hn .jn1 path{animation:jDraw .8s 2s cubic-bezier(.65,0,.35,1) both}
+.hn .jx-back .fo{animation:fOpen .5s .45s cubic-bezier(.65,0,.35,1) both}
+.hn .jx-env .fc{animation:fClose .4s .15s cubic-bezier(.65,0,.35,1) both}
+@supports (animation-timeline:view()){
+ .hn .jr-in>*:not(.jl1){animation:jUp cubic-bezier(.45,0,.25,1) both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ .hn .jr-in>.jn1{animation:jIn .7s 1.6s cubic-bezier(.65,0,.35,1) both !important;animation-timeline:auto !important}
+ .hn .jr-in>.jn2{animation:jUp cubic-bezier(.45,0,.25,1) both;animation-timeline:scroll(nearest);animation-range:10px 130px}
+ .hn .jr-in>.jl2{animation:jUp cubic-bezier(.45,0,.25,1) both;animation-timeline:scroll(nearest);animation-range:40px 260px}
+ .hn .jn2 path{animation:jDraw cubic-bezier(.45,0,.25,1) both;animation-timeline:scroll(nearest);animation-range:60px 180px}
+}
+.hn .body.jx{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}

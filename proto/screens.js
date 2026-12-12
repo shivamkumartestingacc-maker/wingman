@@ -141,8 +141,7 @@ const jStory=(x,i)=>`<div class="jr">
 </div>`;
 const envBack=`<svg class="jx-back" viewBox="0 0 360 320" aria-hidden="true"><rect y="130" width="360" height="190" rx="10" fill="#1e1347"/><path class="fo" d="M0 130L180 18L360 130z" fill="#3a2680"/></svg>`;
 const envFront=`<div class="jx-env"><svg viewBox="0 0 360 320" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3cc4"/><stop offset="1" stop-color="#9a7cff"/></linearGradient><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2fa6"/><stop offset="1" stop-color="#6a4ae0"/></linearGradient></defs><path d="M0 130L180 236L360 130V320H0z" fill="url(#eg)"/><path d="M0 320L150 214M360 320L210 214" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><g class="fc"><path d="M0 130L180 236L360 130z" fill="url(#ef)"/><circle cx="180" cy="222" r="15" fill="#fff"/><path d="M180 229c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10z" fill="#5b3cc4"/></g></svg><button class="hbtn jx-b2" data-go="wingmate">Get my letter drafted</button></div>`;
-const journey = `
-${sb}
+const journeyOv = `
 <div class="body jx">
   <span class="jx-x" data-go="home-new">✕</span>
   ${envBack}
@@ -238,6 +237,7 @@ ${sb}
 </div>`;
 
 
+const journey = homeNew + journeyOv;
 const hv=(hero)=>homeNew.replace(/<!--hero-->[\s\S]*?<!--\/hero-->/,hero).replace(/ data-pin="\d"/g,'');
 const homeV2=hv(`<div class="hm-img v2"><div class="jp"><small>A LETTER</small><h4>About Meera</h4><p>Warm and direct, slow to trust. Wants someone who stays calm in a disagreement.</p></div></div>`);
 const homeV3=hv(`<div class="hm-img v3"><img src="${advImg}" alt=""><b>Meet your Wingmate</b></div>`);
