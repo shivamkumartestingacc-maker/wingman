@@ -124,7 +124,7 @@ ${sb}
 </div>`;
 
 const DATE=['dinner.jpg'];
-const stamp=(f,k=0)=>`<div class="st" style="--k:${k}"><img src="${AP}${f}" alt=""></div>`;
+const stamp=(f,k=0)=>`<div class="stp" style="--k:${k}"><img src="${AP}${f}" alt=""></div>`;
 const jStory=(x,i)=>`<div class="jr">
   <div class="jr-who"><div class="jx-dots">${[0,1,2].map(n=>`<i${n===i?' class="on"':''}></i>`).join('')}</div><b>${x.a} &amp; ${x.b}</b><small>${x.c} · illustrative</small></div>
   <div class="jr-in">
