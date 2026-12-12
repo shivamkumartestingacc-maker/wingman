@@ -136,6 +136,15 @@ td b{color:var(--ink)}
 .after em{font-style:normal;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--grey)}
 .fp{margin-top:16px;background:#f3ecff;border-radius:18px;padding:20px 26px;font-size:17px;line-height:1.5;color:#3a3650}
 .fp b{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
+
+/* annotated home (notes + leader lines) */
+.ann8{position:absolute;inset:0}
+.ahd{position:absolute;left:150px;top:92px;width:480px}
+.ahd h2{font-size:34px}
+.ann8 .dev{position:absolute;left:50%;top:50%;translate:-50% -46%}
+#annsvg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.note{position:absolute;width:340px;background:#ffd95e;border-radius:4px;padding:14px 20px 16px;font-size:16px;line-height:1.4;color:#2a2210;box-shadow:0 10px 24px -12px rgba(60,40,0,.45)}
+.note b{display:block;font-size:17px;margin-bottom:4px;color:#17120a}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -233,25 +242,12 @@ td b{color:var(--ink)}
 </div></div></section>
 
 <!-- 8 home dissection -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Home dissection</b> <span>·</span> current screen, recreated</p>
-  <div class="row">
-    <div class="col" style="flex:1">
-      <h2>The screen sells the <em>process</em>, not the result.</h2>
-      <ol class="an">
-        <li><div><b>"Know Yourself"</b>Reads as self-help. Not linked to matches.</div></li>
-        <li><div><b>"Wingmate"</b>Undefined, at the moment money is asked.</div></li>
-        <li><div><b>"We'd love to meet you first"</b>About us, not her. No outcome.</div></li>
-        <li><div><b>30-minute video</b>Leads with time and exposure.</div></li>
-        <li><div><b>Audio, 0:46</b>Explainer, not proof. Can't skim.</div></li>
-        <li><div><b>Bare ₹299</b>No inclusions, no refund terms.</div></li>
-        <li><div><b>"What is…?" link</b>The key answer, buried small.</div></li>
-        <li><div><b>Four steps</b>Shows distance, not payoff. No person, no result.</div></li>
-      </ol>
-    </div>
-    <div><div class="dev" data-screen="home-now" data-ann style="--s:.76"></div></div>
-  </div>
-</div></div></section>
+<section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" id="ann8">
+<div class="ahd"><p class="k"><b>Home dissection</b> <span>·</span> current screen, recreated</p><h2>The screen sells the <em>process</em>, not the result</h2></div>
+<div class="dev" id="annphone" data-screen="home-now" style="--s:.72"></div>
+<svg id="annsvg" width="1600" height="900"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#e11d2e" stroke-width="1.6"/></marker></defs></svg>
+<div class="note" data-n="8" data-side="L" style="left:150px;top:232px"><b>Four steps</b>Shows distance, not payoff. No person, no result.</div><div class="note" data-n="1" data-side="L" style="left:150px;top:354px"><b>"Know Yourself"</b>Reads as self-help. Not linked to matches.</div><div class="note" data-n="5" data-side="L" style="left:150px;top:476px"><b>Audio, 0:46</b>Explainer, not proof. Can't skim, easy to skip.</div><div class="note" data-n="6" data-side="L" style="left:150px;top:598px"><b>Bare ₹299</b>No inclusions, no lifetime access, no refund terms.</div><div class="note" data-n="7" data-side="L" style="left:150px;top:720px"><b>"What is…?" link</b>The main answer is buried as a small link.</div><div class="note" data-n="3" data-side="R" style="left:1110px;top:240px"><b>"We'd love to meet you first"</b>About us, not her. No outcome promised.</div><div class="note" data-n="4" data-side="R" style="left:1110px;top:410px"><b>30-minute video</b>Leads with time and exposure, before any benefit.</div><div class="note" data-n="2" data-side="R" style="left:1110px;top:580px"><b>"Wingmate"</b>Undefined, at the moment money is asked.</div>
+</div></div></div></section>
 
 <!-- 9 onboarding dissection -->
 <section class="s"><div class="fit"><div class="stg">
@@ -524,6 +520,28 @@ W.mount();
 const root=document.documentElement;
 const fit=()=>root.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900));
 fit();addEventListener('resize',fit);
+
+
+/* leader lines + red boxes for the annotated Home */
+function drawAnn(){
+  const box=$('ann8'),svg=$('annsvg'),k=parseFloat(getComputedStyle(root).getPropertyValue('--k'))||1,bb=box.getBoundingClientRect();
+  svg.querySelectorAll('.g').forEach(x=>x.remove());
+  const rel=r=>({l:(r.left-bb.left)/k,t:(r.top-bb.top)/k,r:(r.right-bb.left)/k,b:(r.bottom-bb.top)/k});
+  const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','g');svg.appendChild(g);
+  const add=(tag,at)=>{const e=document.createElementNS(ns,tag);for(const a in at)e.setAttribute(a,at[a]);g.appendChild(e)};
+  const ph=rel($('annphone').getBoundingClientRect());
+  add('rect',{x:ph.l-8,y:ph.t-8,width:ph.r-ph.l+16,height:ph.b-ph.t+16,fill:'none',stroke:'#e11d2e','stroke-width':2});
+  box.querySelectorAll('.note').forEach(n=>{
+    const el=$('annphone').querySelector(`[data-pin="${n.dataset.n}"]`);if(!el)return;
+    const r=rel(el.getClientRects()[0]),p=5,left=n.dataset.side==='L';
+    add('rect',{x:r.l-p,y:r.t-p,width:r.r-r.l+2*p,height:r.b-r.t+2*p,fill:'none',stroke:'#e11d2e','stroke-width':2,rx:3});
+    const nx=left?n.offsetLeft+n.offsetWidth+6:n.offsetLeft-6,ny=n.offsetTop+n.offsetHeight/2,ex=left?r.l-p:r.r+p,ey=(r.t+r.b)/2;
+    const mx=left?ph.l-34:ph.r+34;add('polyline',{points:`${ex},${ey} ${mx},${ey} ${nx},${ny}`,fill:'none',stroke:'#e11d2e','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round','stroke-linejoin':'round','marker-end':'url(#arr)'});
+    add('circle',{cx:ex,cy:ey,r:4,fill:'#e11d2e'});
+  });
+}
+drawAnn();addEventListener('resize',()=>requestAnimationFrame(drawAnn));
+if(document.fonts)document.fonts.ready.then(drawAnn);
 
 /* nav */
 const S=[...document.querySelectorAll('.s')], n=S.length;
