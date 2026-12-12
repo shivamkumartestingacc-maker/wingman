@@ -425,6 +425,20 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
   <div class="hvr"><div class="hv" tabindex="0"><div class="dev" data-screen="home-v1" style="--s:.6"></div><div class="hvt"><span class="ot">V1</span><b>Steps, then the call</b><em class="chip v">Not shown</em></div><small>Avatar steps on top, a Draft your letter card with the price, then stories.</small></div><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V2</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Letter behind gradient</b><em class="chip v">Not shown</em></div><small>Taller card, the letter sits behind the gradient.</small></div><div class="hv" tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V4</span><b>Letter image first</b><em class="chip v">Not shown</em></div><small>No envelope. The letter leads, quotes below.</small></div></div>
 </div></div></section>
 
+<!-- onboarding animation variations -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Decisions</b> <span>·</span> Onboarding welcome</p>
+  <h2>Variations of the welcome <em>animation</em></h2>
+  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="ow-welcome" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Letters rise from the logo</b></div><small>Letters float up out of the wordmark. Two meet, a heart appears, and "love" drifts up.</small></div></div>
+</div></div></section>
+
+<!-- onboarding screens -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Onboarding</b></p>
+  <h2>Six short screens, <em>no photos</em></h2>
+  <div class="hvr"><div class="hv"><div class="dev" data-screen="ow-welcome" style="--s:.5"></div><div class="hvt"><b>Welcome</b></div></div><div class="hv"><div class="dev" data-screen="ow-phone" style="--s:.5"></div><div class="hvt"><b>Phone</b></div></div><div class="hv"><div class="dev" data-screen="ow-otp" style="--s:.5"></div><div class="hvt"><b>Code</b></div></div><div class="hv"><div class="dev" data-screen="ow-about" style="--s:.5"></div><div class="hvt"><b>About you</b></div></div><div class="hv"><div class="dev" data-screen="ow-intent" style="--s:.5"></div><div class="hvt"><b>Looking for</b></div></div><div class="hv"><div class="dev" data-screen="ow-selfie" style="--s:.5"></div><div class="hvt"><b>Selfie</b></div></div></div>
+</div></div></section>
+
 <!-- 19 measurement -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
 <div class="ahd"><p class="k"><b>Measurement</b></p><h2>What we track, <em>and where</em></h2></div>
@@ -505,7 +519,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','Try it','Thank you'];
+const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Onboarding motion','Onboarding','Measurement','Try it','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));

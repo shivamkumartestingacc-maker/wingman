@@ -105,6 +105,51 @@ ${sb}
   <div class="foot"><button class="hbtn">Continue</button></div>
 </div>`;
 
+/* ---------- Onboarding ---------- */
+const owBack=`<span class="ic">${back}</span>`;
+const owTop=(n)=>`<div class="ob-top">${back}<div class="ob-bar">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div><small>${n}/4</small></div>`;
+const heartP=(c='#7a52e0')=>`<svg viewBox="0 0 24 24"><defs><linearGradient id="lhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7bf0"/><stop offset="1" stop-color="#5b3cc4"/></linearGradient></defs><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="${c==='g'?'url(#lhg)':c}"/></svg>`;
+const lcard=(cls,who,sty='')=>`<div class="lc ${cls}" style="${sty}"><b>${who}</b><i></i><i></i><i></i><i></i></div>`;
+const owWelcome=`${sb}
+<div class="wl">
+  <div class="wl-st">
+    ${lcard('s1 ck','About Karan')}${lcard('s2 cm','About Meera')}${lcard('s3 ck','Dear you,')}
+    ${lcard('pl ck','About Karan')}${lcard('pr cm','About Meera')}
+    <div class="lh">${heartP('g')}</div>
+    <span class="lw a">${heartP()}love</span><span class="lw b">${heartP()}love</span><span class="lw c">${heartP()}love</span>
+  </div>
+  <div class="wl-lg">Wingmann</div>
+  <div class="wl-tx"><h2>Meet through a letter, not a photo</h2><p>A relationship expert helps you write it. Then you meet in real life.</p></div>
+  <div class="wl-bt"><button class="ow-go">Continue with phone number</button><p class="ow-t">By continuing you accept the <u>Terms</u> and <u>Privacy Policy</u></p></div>
+</div>`;
+const owPhone=`${sb}${owTop(1)}
+<div class="ow-b"><h2 class="ow-h">What is your number?</h2><p class="ow-s">We will send a one-time code. Nothing else, ever.</p>
+<div class="ow-f on" style="margin-top:28px"><span class="cc">+91</span><div><small>Phone number</small><b>98765 43210<i class="cr"></i></b></div></div>
+<p class="ow-note">Your number is never shown to anyone you match with.</p>
+<button class="ow-go">Send code</button></div><div class="ow-kp"><span>1</span><span>2<small>ABC</small></span><span>3<small>DEF</small></span><span>4<small>GHI</small></span><span>5<small>JKL</small></span><span>6<small>MNO</small></span><span>7<small>PQRS</small></span><span>8<small>TUV</small></span><span>9<small>WXYZ</small></span><span></span><span>0</span><span>⌫</span></div>`;
+const owOtp=`${sb}${owTop(1)}
+<div class="ow-b"><h2 class="ow-h">Enter the code</h2><p class="ow-s">Sent to +91 98765 43210. <b style="color:#5b3cc4;font-weight:600">Change</b></p>
+<div class="ow-otp"><span>4</span><span>8</span><span>2</span><span>9</span><span class="on"><i class="cr" style="display:inline-block;width:2px;height:24px;background:#5b3cc4;animation:owCr 1s steps(1) infinite"></i></span><span></span></div>
+<div class="ow-rs"><span>Resend code in 0:24</span><u>Use a call instead</u></div>
+<button class="ow-go">Verify</button></div><div class="ow-kp"><span>1</span><span>2<small>ABC</small></span><span>3<small>DEF</small></span><span>4<small>GHI</small></span><span>5<small>JKL</small></span><span>6<small>MNO</small></span><span>7<small>PQRS</small></span><span>8<small>TUV</small></span><span>9<small>WXYZ</small></span><span></span><span>0</span><span>⌫</span></div>`;
+const owAbout=`${sb}${owTop(2)}
+<div class="ow-b"><h2 class="ow-h">Tell us about you</h2><p class="ow-s">Your Wingmate will use this to prepare for your call.</p>
+<div class="ow-stack">
+<div class="ow-f"><div><small>First name</small><b>Shivam</b></div></div>
+<div><div class="ow-dob"><div class="ow-f"><div><small>Day</small><b>14</b></div></div><div class="ow-f"><div><small>Month</small><b>03</b></div></div><div class="ow-f"><div><small>Year</small><b>1996</b></div></div></div><p class="ow-note" style="margin-top:8px">You must be 18 or older.</p></div>
+<div class="ow-f"><div style="flex:1"><small>City</small><b>Pune</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b3cc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+<p class="ow-note" style="margin-top:-2px">We match people who can meet in person.</p>
+</div>
+<button class="ow-go">Continue</button></div>`;
+const owIntent=`${sb}${owTop(3)}
+<div class="ow-b"><h2 class="ow-h">What are you looking for?</h2><p class="ow-s">Your Wingmate reads this before your call.</p>
+<div class="ob-opts" style="padding:24px 0 0"><span class="sel"><b>A long-term partner</b>${tick}</span><span><b>Marriage, in a year or two</b></span><span><b>Someone to grow with</b></span><span><b>Not sure yet</b></span></div>
+<button class="ow-go">Continue</button></div>`;
+const owSelfie=`${sb}${owTop(4)}
+<div class="ow-b"><h2 class="ow-h">One quick selfie</h2><p class="ow-s">Only to confirm you are real. No one will ever see it. Wingmann is about who you are, not how you look.</p>
+<div class="ow-ring"><svg width="120" height="130" viewBox="0 0 120 130" fill="none" stroke="#8d72e8" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="46" r="26"/><path d="M14 126c4-30 24-40 46-40s42 10 46 40"/></svg><em>Face the light, look straight</em></div>
+<button class="ow-go">Take selfie</button></div>`;
+
 const story = `
 ${sb}
 <div class="body">
@@ -287,6 +332,12 @@ window.W = {
   screens:{
     'home-now':{name:'Home · current',kind:'now',html:homeNow,
       note:'Recreated from the live app. This is where 9 in 10 people stop.'},
+    'ow-welcome':{name:'Welcome · V1 letters rise',kind:'hn',html:owWelcome,note:'Letters rise out of the wordmark. Two meet and a heart appears.'},
+    'ow-phone':{name:'Phone number',kind:'hn',html:owPhone,note:'Step 1 of 4.'},
+    'ow-otp':{name:'Verify code',kind:'hn',html:owOtp,note:'Step 1 of 4.'},
+    'ow-about':{name:'About you',kind:'hn',html:owAbout,note:'Step 2 of 4. Name, age, city.'},
+    'ow-intent':{name:'What you are looking for',kind:'hn',html:owIntent,note:'Step 3 of 4. Briefs the Wingmate.'},
+    'ow-selfie':{name:'Selfie, verification only',kind:'hn',html:owSelfie,note:'Step 4 of 4. Never shown to matches.'},
     'onb':{name:'Onboarding · 4 taps',kind:'hn',html:onb,note:'One question per screen. Answers brief the Wingmate.'},
     'home-new':{name:'Home · proposed',kind:'hn',html:homeNew,
       note:'P0. Progress toward a date, a named expert, price and refund up front, letters as proof.'},
