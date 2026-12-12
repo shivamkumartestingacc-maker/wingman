@@ -117,4 +117,7 @@ window.W = {
     root.querySelectorAll('.dev[data-screen]').forEach(el=>this.render(el,el.dataset.screen,{ann:el.hasAttribute('data-ann')}));
   }
 };
+
+/* Edits made in prototype mode (stored in this browser) override the placeholder screens, in the deck too. */
+try{const e=JSON.parse(localStorage.getItem('wm-edits')||'{}');for(const k in e)if(W.screens[k]&&W.screens[k].kind==='ghost')W.screens[k].html=e[k]}catch(_){}
 }
