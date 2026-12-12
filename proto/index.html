@@ -42,8 +42,9 @@ html,body{height:100%;overflow:hidden;background:#f4f3f8}
 .dev .vp .ph.in{translate:60px 0;opacity:0}.dev .vp .ph.out{translate:-40px 0;opacity:0}
 .dev .vp .ph.back.in{translate:-60px 0}.dev .vp .ph.back.out{translate:40px 0}
 body.edit [contenteditable=true]{outline:1.5px dashed var(--violet);outline-offset:2px;cursor:text;border-radius:4px}
-body.view .tb>:not(.vw){display:none}
-.vw{display:none}body.view .vw{display:inline-flex}
+body.view .tb>:not(.vw):not(.vseg){display:none}
+.vw,.vseg{display:none}body.view .vw{display:inline-flex}body.view .vseg{display:inline-flex}body.view .tb .vseg{display:inline-flex}
+.seg{background:#fff;border-radius:99px;padding:4px;border:1px solid var(--line)}.seg>*{min-height:36px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;color:var(--grey)}.seg .on{background:var(--ink);color:#fff}
 .hint{position:fixed;left:50%;bottom:14px;translate:-50% 0;font-size:13px;color:var(--grey);background:rgba(255,255,255,.9);border-radius:99px;padding:6px 14px;z-index:10;pointer-events:none}
 body.view .hint{display:none}
 @media(prefers-reduced-motion:reduce){.dev .vp .ph{transition:none}}
@@ -58,6 +59,7 @@ body.view .hint{display:none}
   <button class="bt" id="edit" aria-pressed="false">Edit text</button>
   <button class="bt" id="reset">Reset edits</button>
   <button class="bt dk" id="view">Viewer mode</button>
+  <div class="seg vseg"><a href="../index.html">Documentation</a><span class="on">UI &amp; Prototyping</span></div>
   <button class="bt dk vw" id="exitv">Show controls</button>
 </header>
 <main id="cv"><div id="world"></div></main>
