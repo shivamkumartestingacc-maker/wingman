@@ -104,9 +104,9 @@
 .hn .hn-sec small{font:500 11px/1 var(--sans);color:#9a93ad}
 .hn .hn-row{display:flex;gap:10px;padding:8px 18px 0;overflow:hidden}
 .hn .hn-s{flex:none;width:158px;background:#fff;border-radius:22px;padding:10px 12px 12px;box-shadow:0 10px 24px -14px rgba(60,40,120,.3)}
-.hn .hn-e{display:grid;place-items:center;height:80px;border-radius:14px;background:#f1edf8}
-.hn .hn-s p{margin:8px 0 0;font:12.5px/1.35 var(--sans);color:#2a2240}
-.hn .hn-s small{display:block;margin-top:6px;font:500 11px/1 var(--sans);color:#7a7290}
+.hn .hn-e{height:72px;display:grid;place-items:center;border-radius:14px;background:#f6f3ee;overflow:hidden}.hn .hn-e img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.hn .hn-s p{margin:10px 0 0;font:400 17px/1.15 var(--serif);color:#1e1440}
+.hn .hn-s small{display:block;margin-top:8px;font:500 10.5px/1.2 var(--sans);color:#8c84a3}
 
 /* Proposed Home tab bar: simple, flat, no raised button */
 .hn .nav{height:84px;border-top:0;box-shadow:0 -1px 0 #ece8f6;padding:12px 6px 0;background:#fff}
