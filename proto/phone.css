@@ -715,3 +715,26 @@
 .hn .gc-l{gap:4px}.hn .gc-l li{font-size:10px;gap:5px}.hn .gc-l li svg{width:12px;height:12px}
 .hn .gc-go{width:40px;height:40px}.hn .gc-go svg{width:19px;height:19px}
 .hn .gc-t{width:116px;font-size:41px}
+
+/* Gradient card v3: measured from reference (958x618 -> 361 wide) */
+.hn .hm-d.gc{aspect-ratio:958/618;border-radius:11px;color:#fff;
+ background:linear-gradient(180deg,rgba(90,70,144,0) 44%,rgba(176,150,232,.92) 63%,#5f4994 100%),linear-gradient(165deg,#fdf6cf 0%,#fbf0c0 30%,#ffd58f 52%,#ffb27a 74%,#ff9a6a 100%)}
+.hn .gc-bg i{filter:blur(16px);opacity:.55}
+.hn .gc-bg .b1{background:#fff4b8;width:150px;height:70px;left:-20px;top:40px}
+.hn .gc-bg .b2{background:#ffc98a;width:140px;height:70px;right:-20px;top:20px}
+.hn .gc-bg .b3{background:#c9b4f5;width:200px;height:60px;left:30px;top:120px}
+.hn .gc-t{left:17px;top:8px;width:160px;font-size:40px;line-height:.95;color:#4b3c88;text-shadow:none}
+.hn .gc-ltr{position:absolute;left:196px;top:16px;width:160px;height:auto;right:auto;z-index:1;filter:drop-shadow(0 6px 8px rgba(70,40,130,.25));-webkit-mask-image:linear-gradient(#000 52%,transparent 90%);mask-image:linear-gradient(#000 52%,transparent 90%);animation:gcF 6s ease-in-out infinite alternate}
+.hn .gc-pen{position:absolute;left:190px;top:59px;width:53px;height:auto;z-index:2;filter:drop-shadow(0 6px 6px rgba(40,20,90,.35));-webkit-mask-image:linear-gradient(#000 60%,transparent 96%);mask-image:linear-gradient(#000 60%,transparent 96%)}
+.hn .gc-bt{left:0;right:0;bottom:0;gap:0;padding:0 11px 15px 17px;align-items:flex-end}
+.hn .gc-p{padding:0 14px 0 0;border-right:1px solid rgba(255,255,255,.35);height:44px;display:flex;flex-direction:column;justify-content:space-between}
+.hn .gc-p b{font:400 24px/1 "Instrument Serif",serif;color:#fff}
+.hn .gc-p s{font:400 13px/1 "Instrument Serif",serif;color:#f0dfae;margin-left:4px}
+.hn .gc-p small{font:11px/1 var(--sans);margin:0;color:#fff}
+.hn .gc-l{margin:0 0 0 14px;gap:0;height:44px;justify-content:space-between}
+.hn .gc-l li{font:10.5px/1 var(--sans);gap:6px}.hn .gc-l li svg{width:10px;height:10px}
+.hn .gc-go{width:41px;height:41px;margin-bottom:2px}
+
+.hn .hm-d.gc{background:linear-gradient(180deg,rgba(90,70,144,0) 46%,rgba(176,150,232,.92) 66%,#5f4994 100%),linear-gradient(165deg,#fdf6cf 0%,#fbf0c0 24%,#ffd58f 42%,#ffb27a 58%,#ff9a6a 100%)}
+.hn .gc-t{width:128px;font:400 43px/.9 "DM Serif Display","Instrument Serif",Georgia,serif;letter-spacing:-.01em;top:10px}
+.hn .gc-t{width:180px;font-size:40px;line-height:.93;top:9px;left:17px}

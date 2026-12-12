@@ -224,8 +224,8 @@ ${sb}
     <div data-pin="5">${prog(0)}</div>
     <div class="hm-d gc">
       <div class="gc-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-      <h2 class="gc-t">Get your letter ready!</h2>
-      <!--hero--><img class="gc-lt" data-pin="1" src="${AP}letterpen.png" alt=""><!--/hero-->
+      <h2 class="gc-t">Get your<br>letter<br>ready!</h2>
+      <!--hero--><img class="gc-ltr" data-pin="1" src="${AP}letter.png" alt=""><img class="gc-pen" src="${AP}pen.png" alt=""><!--/hero-->
       <div class="gc-bt" data-pin="3">
         <div class="gc-p"><b>₹299 <s>₹500</s></b><small>1 time payment</small></div>
         <ul class="gc-l"><li data-pin="2"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>30 min video call with expert</li><li data-pin="4"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Personalized letter crafted</li><li><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Compatible matches search</li></ul>
