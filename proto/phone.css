@@ -647,3 +647,17 @@
 .hn .sp3 .sp-c b{font:600 12.5px/1.1 var(--sans);color:#1e1440!important}
 .hn .sp3 .sp-c:not(.next) b{color:#6b6480!important}
 .hn .sp3 .sp-c small{font:10.5px/1.2 var(--sans);color:#9a93ad;text-align:center}
+
+/* Steps v6: compact, current stage only */
+.hn .sp3{padding:11px 14px 10px;background:#fff;box-shadow:0 0 0 1px #ece8f6}
+.hn .sp3 .sp-h b{font-size:13px;max-width:none;text-align:left;margin:0}
+.hn .sp3 .sp-g{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr)}
+.hn .sp3 .sp-g:before{display:none}
+.hn .sp3 .sp-c{flex-direction:row;gap:7px;justify-content:center}
+.hn .sp3 .sp-i{width:34px;height:34px;box-shadow:none!important;background:#f4f4f7!important}
+.hn .sp3 .sp-i img{width:22px;opacity:.5;filter:grayscale(.4)}
+.hn .sp3 .sp-i em,.hn .sp3 .sp-c small{display:none}
+.hn .sp3 .sp-c b{font:600 11px/1.15 var(--sans);color:#a39cb5!important;text-align:left}
+.hn .sp3 .sp-c.next .sp-i{box-shadow:none!important;background:#ece6ff!important}
+.hn .sp3 .sp-c.next .sp-i img{opacity:1;filter:none}
+.hn .sp3 .sp-c.next b{color:#1e1440!important}

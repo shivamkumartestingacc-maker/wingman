@@ -67,10 +67,10 @@ const lock = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke
 const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a4a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>`;
 const tile = svg => `<span class="pg-t">${svg}</span>`;
 const prog = (cur=0) => {
-  const st=[['ic-letter.png','Letter drafting','After your call'],['ic-match.png','Matching','Every day, 12:00 PM'],['ic-date.png','Date','After a 2-day chat']];
+  const st=[['ic-letter.png','Letter drafting'],['ic-match.png','Matching'],['ic-date.png','Date']],at=Math.min(2,Math.max(0,cur-1));
   return `<div class="hn-card sp sp3">
-    <div class="sp-h"><b>You are just a <u>few steps</u> away from your date</b></div>
-    <div class="sp-g">${st.map(([i,l,d],n)=>`<div class="sp-c${n===0?' next':''}"><span class="sp-i"><img src="${AP}${i}" alt=""><em>${n+1}</em></span><b>${l}</b><small>${d}</small></div>`).join('')}</div>
+    <div class="sp-h"><b>You are just a few steps away from your date</b></div>
+    <div class="sp-g">${st.map(([i,l],n)=>`<div class="sp-c${n===at?' next':''}"><span class="sp-i"><img src="${AP}${i}" alt=""></span><b>${l}</b></div>`).join('')}</div>
   </div>`};
 
 const onb = `
