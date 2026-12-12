@@ -674,3 +674,29 @@
 .hn .jx-b2{background:linear-gradient(90deg,#4b2fa6,#7a5cf0);color:#fff;bottom:30px}
 .hn .body.jx{z-index:40}
 .hn .jx.pre .jx-back .fo{animation:none;transform:scaleY(1)}
+
+/* Gradient letter card */
+.hn .hm-d.gc{position:relative;overflow:hidden;margin:12px 16px 0;padding:0;height:318px;border-radius:24px;background:linear-gradient(180deg,#8d72d8 0%,#c4adf3 24%,#ffd89a 46%,#ffb07a 54%,#7d5fc4 74%,#4f3a8a 100%);box-shadow:0 18px 30px -18px rgba(60,30,160,.55);color:#fff}
+.hn .gc-bg{position:absolute;inset:0;overflow:hidden}
+.hn .gc-bg i{position:absolute;border-radius:50%;filter:blur(26px);opacity:.85;will-change:transform}
+.hn .gc-bg .b1{width:230px;height:150px;left:-50px;top:70px;background:#ffcf86;animation:gcA 9s ease-in-out infinite alternate}
+.hn .gc-bg .b2{width:220px;height:140px;right:-60px;top:20px;background:#d3bcff;animation:gcB 11s ease-in-out infinite alternate}
+.hn .gc-bg .b3{width:260px;height:120px;left:20px;top:128px;background:#ff9d6a;animation:gcC 10s ease-in-out infinite alternate}
+@keyframes gcA{to{transform:translate(70px,-20px) scale(1.15)}}
+@keyframes gcB{to{transform:translate(-60px,40px) scale(1.1)}}
+@keyframes gcC{to{transform:translate(50px,-30px) scale(.9)}}
+.hn .gc-t{position:absolute;left:20px;top:16px;margin:0;width:170px;font:400 40px/.95 "Instrument Serif",serif;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 14px rgba(80,40,160,.35);z-index:2}
+.hn .gc-lt{position:absolute;right:-16px;top:8px;width:218px;z-index:1;filter:drop-shadow(0 16px 18px rgba(50,20,120,.4));-webkit-mask-image:linear-gradient(#000 62%,transparent 90%);mask-image:linear-gradient(#000 62%,transparent 90%);animation:gcF 6s ease-in-out infinite alternate}
+@keyframes gcF{from{transform:translateY(0) rotate(0)}to{transform:translateY(-5px) rotate(.8deg)}}
+.hn .gc-bt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 14px 18px 18px;z-index:2}
+.hn .gc-p{flex:none;padding-right:10px;border-right:1px solid rgba(255,255,255,.28)}
+.hn .gc-p b{display:block;font:400 30px/1 "Instrument Serif",serif;color:#fff;white-space:nowrap}
+.hn .gc-p s{font:400 14px/1 "Instrument Serif",serif;color:#ffd9a8;margin-left:2px}
+.hn .gc-p small{display:block;margin-top:5px;font:11px/1 var(--sans);color:#e9e2ff}
+.hn .gc-l{flex:1;margin:0;padding:0;list-style:none;display:grid;gap:6px;min-width:0}
+.hn .gc-l li{display:flex;gap:6px;align-items:center;font:11px/1.15 var(--sans);color:#fff}.hn .gc-l li svg{flex:none}
+.hn .gc-go{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffb86b,#ff8a3d);box-shadow:0 8px 16px -6px rgba(255,120,40,.7);cursor:pointer;transition:transform .2s}
+.hn .gc-go:hover{transform:scale(1.06)}
+.hn .gc-lt{width:270px;right:-44px;top:-4px}
+.hn .gc-l li{font-size:10.5px}.hn .gc-bt{gap:8px;padding:0 12px 18px 16px}.hn .gc-p{padding-right:8px}
+.hn .gc-t{font-size:42px;width:160px}
