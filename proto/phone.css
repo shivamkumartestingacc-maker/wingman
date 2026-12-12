@@ -1166,8 +1166,8 @@
 .hn .w4-o{position:absolute;left:calc(var(--r)/-2);top:calc(var(--r)/-2);width:var(--r);height:var(--r);border-radius:50%;box-shadow:0 0 0 1px rgba(120,90,210,.35);animation:w4r var(--t) linear infinite,w4o 9s cubic-bezier(.23,1,.32,1) infinite both}
 @keyframes w4r{to{rotate:360deg}}
 @keyframes w4o{0%,10%{opacity:0;scale:.7}22%,92%{opacity:1;scale:1}98%,100%{opacity:0;scale:1}}
-.hn .w4-e{position:absolute;left:50%;top:50%;width:24px;height:18px;margin:-9px 0 0 -12px;transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1));opacity:0;animation:w4e 9s ease infinite both;animation-delay:var(--d)}
-.hn .w4-e svg{width:100%;height:100%;fill:#fff;stroke:#3a2370;stroke-width:1.1;stroke-linejoin:round;display:block}
+.hn .w4-e{position:absolute;left:50%;top:50%;width:92px;height:116px;margin:-58px 0 0 -46px;transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1));opacity:0;animation:w4e 9s ease infinite both;animation-delay:var(--d)}
+
 @keyframes w4e{0%,16%{opacity:0;scale:.4}26%,92%{opacity:1;scale:1}98%,100%{opacity:0;scale:1}}
 .hn .w4-gl{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,110,255,.7),rgba(255,160,200,.3) 60%,transparent);filter:blur(10px);animation:w4g 9s ease infinite both}
 @keyframes w4g{0%{opacity:0;scale:.4}8%{opacity:1;scale:1.1}20%,92%{opacity:.35;scale:1}98%,100%{opacity:0}}
@@ -1180,3 +1180,5 @@
 @keyframes w4t{0%,22%{opacity:0;translate:0 12px}34%,92%{opacity:1;translate:0}98%,100%{opacity:0}}
 .hn .w4-b{position:absolute;left:20px;right:20px;bottom:30px;border:0;border-radius:99px;background:#1e1440;color:#fff;font:600 16px/1 var(--sans);padding:18px;animation:w4t 9s cubic-bezier(.23,1,.32,1) infinite both;animation-delay:.25s}
 @media (prefers-reduced-motion:reduce){.hn .w4-o,.hn .w4-e,.hn .w4-gl,.hn .w4-lg,.hn .w4-tx,.hn .w4-b{animation:none;opacity:1}.hn .w4-gl{opacity:.35}}
+
+.hn .w4-e .mc{scale:.46;box-shadow:0 10px 18px -8px rgba(60,30,130,.5),0 0 0 1px rgba(91,60,196,.18)}
