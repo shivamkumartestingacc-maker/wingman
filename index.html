@@ -98,6 +98,10 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .vs ul{margin:12px 0 0;padding-left:22px;display:grid;gap:6px}
 /* storyboard */
 .sb{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.sc .tx small{display:block;font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#8a85a0}
+.sc .tx b{margin:8px 0 6px!important;font:600 18px/1.25 var(--sans)!important;color:var(--ink)}.sc .tx p{font-size:13.5px!important;color:var(--grey)!important}
+.sc.drop{border-color:#f5b8c2!important;background:#fff5f6}.sc.drop .tx small,.sc.drop .tx b{color:#e11d2e}
+.sdp{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:99px;background:#e11d2e;color:#fff;font:600 12px/1 var(--sans)}
 .sb#sbx{grid-template-columns:repeat(5,1fr)!important;gap:18px!important;margin-top:30px}
 .sc .im{overflow:hidden}.sc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.sc .tx b{display:block;font-size:16px;margin-bottom:4px}
 .sc{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -474,12 +478,12 @@ const $=id=>document.getElementById(id);
 const fill=(id,rows,f)=>{$(id).innerHTML=rows.map(f).join('')};
 
 fill('sbx',[
-  ['Hears about Wingmann','A friend says it\'s for people done with apps.','Something serious?'],
-  ['Tries it','She downloads it and signs up.','Let\'s see.'],
-  ['Onboarding','Questions about what she wants. She feels understood.','This feels different.'],
-  ['Home asks for ₹299','Before any match: a 30-min video call, paid.','Pay for what, exactly?'],
-  ['Drops off','She puts the phone down and doesn\'t come back.','',1]
-],([h,t,q,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><img src="proto/sb/${i+1}.jpg" alt=""><u>${i+1}</u></div><div class="tx"><b>${h}</b><p>${t}</p>${q?`<q>"${q}"</q>`:'<q style="color:var(--magenta)">90% stop here</q>'}</div></div>`);
+  ['Discover','Finally, an app for something serious.','A friend recommends Wingmann.'],
+  ['Sign up','Let me try it.','She downloads it and signs up.'],
+  ['Onboarding','They actually get me.','She answers what she is looking for.'],
+  ['The ask','₹299 before I\'ve seen anyone?','Home asks for a paid 30-min video call.'],
+  ['Drop-off','Maybe later.','She closes the app and never returns.',1]
+],([s,q,t,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><img src="proto/sb/${i+1}.jpg" alt=""></div><div class="tx"><small>0${i+1} · ${s}</small><b>"${q}"</b><p>${t}</p>${d?'<span class="sdp">90% stop here</span>':''}</div></div>`);
 fill('nx4',[
   ['1 · Diagnose','Instrument Home, add the exit prompt, run 5–8 calls.'],
   ['2 · Ship Home','Story-led Home with plain copy, behind a 50/50 flag.'],
