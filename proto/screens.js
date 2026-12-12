@@ -105,9 +105,9 @@ ${sb}
 
 const AP=(typeof location!=='undefined'&&location.pathname.includes('/proto/'))?'lt/':'proto/lt/';
 const STO=[
- {a:'Meera',b:'Karan',c:'Pune',cap:'Matched on the first letter',t1:'Meera is warm and direct, and slow to trust. She plans Sundays around family and wants someone who stays calm in a disagreement.',t2:'Karan is steady and funny. He says what he means, cooks on Sundays and wants a home that feels easy.',end:'Together 8 months.'},
- {a:'Aditi',b:'Rohan',c:'Bengaluru',cap:'From a letter to coffee',t1:'Aditi is curious and driven. She needs someone who cheers for her work and is happy to travel without a plan.',t2:'Rohan is patient and ambitious. He likes slow mornings, long walks and a partner with big plans.',end:'Together 5 months.'},
- {a:'Neha',b:'Vikram',c:'Jaipur',cap:'Same values, first try',t1:'Neha values stability. She wants a family soon and a partner who shows up, every time.',t2:'Vikram is calm and dependable. He is ready to settle down and wants someone who knows what she wants.',end:'Together 10 months.'}];
+ {a:'Meera',q:'I met Karan for coffee. We talked for four hours.',b:'Karan',c:'Pune',cap:'Matched on the first letter',t1:'Meera is warm and direct, and slow to trust. She plans Sundays around family and wants someone who stays calm in a disagreement.',t2:'Karan is steady and funny. He says what he means, cooks on Sundays and wants a home that feels easy.',end:'Together 8 months.'},
+ {a:'Aditi',q:'He read my letter and said, that is exactly me.',b:'Rohan',c:'Bengaluru',cap:'From a letter to coffee',t1:'Aditi is curious and driven. She needs someone who cheers for her work and is happy to travel without a plan.',t2:'Rohan is patient and ambitious. He likes slow mornings, long walks and a partner with big plans.',end:'Together 5 months.'},
+ {a:'Neha',q:'We both wanted family first. It just worked.',b:'Vikram',c:'Jaipur',cap:'Same values, first try',t1:'Neha values stability. She wants a family soon and a partner who shows up, every time.',t2:'Vikram is calm and dependable. He is ready to settle down and wants someone who knows what she wants.',end:'Together 10 months.'}];
 const lt=(n,k,t,tags)=>`<div class="lt-c"><div class="lt-w"><span class="lt-a">${n[0]}</span><div><b>${n}'s letter</b><small>${k}</small></div></div><p>${t}</p><div class="lt-t">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
 const letters = `
 ${sb}
@@ -216,13 +216,13 @@ ${sb}
   <div class="hm-sc">
     <div data-pin="5">${prog(0)}</div>
     <div class="hm-d">
-      <div class="hm-dh"><h2>Draft your letter</h2><small data-pin="2">with your Wingmate, a relationship expert</small></div>
-      <!--hero--><div class="hm-img" data-pin="1"><img src="${AP}draft.png" alt=""></div><!--/hero-->
-      <div class="hm-pr" data-pin="3"><div class="hm-p"><b>₹299</b><small>one time</small></div><ul><li>${tick}30-min video call</li><li>${tick}Your letter, written for you</li><li>${tick}Matches at 12:00 PM</li><li data-pin="4">${shield}Money back if no call</li></ul></div>
-      <button class="hbtn hm-b" data-pin="6" data-go="wingmate">Draft my letter · ₹299</button>
+      <div class="hm-dh"><div><h2>Draft your letter</h2><small data-pin="2">A relationship expert writes it with you, in your words.</small></div><img class="hm-av" data-pin="4" src="${advImg}" alt="Your Wingmate"></div>
+      <!--hero--><div class="hm-img" data-pin="1"><svg viewBox="0 0 240 160" aria-hidden="true"><g transform="rotate(-9 80 84)"><rect x="22" y="16" width="118" height="136" rx="6" fill="#fff" stroke="#e4ddf7"/><text x="34" y="40" font-family="Caveat,cursive" font-size="17" fill="#4b2fa6">About Meera,</text><g fill="none" stroke="#7a5cf0" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M34 56c10-3 18 3 28 0s18 3 28 0 16 2 34 0"/><path d="M34 72c12-3 20 3 30 0s16 3 26 0 14 2 32 0"/><path d="M34 88c10-3 20 3 30 0s18 3 30 0"/><path d="M34 104c12-3 18 3 28 0s18 3 32 0 12 2 20 0"/></g><text x="34" y="136" font-family="Caveat,cursive" font-size="15" fill="#5b3cc4">Her Wingmate</text></g><g transform="rotate(6 160 84)"><rect x="98" y="12" width="122" height="140" rx="6" fill="#fdfcff" stroke="#d9d0ff"/><text x="110" y="36" font-family="Caveat,cursive" font-size="17" fill="#b9a8f0">About you,</text><g stroke="#ece8f6" stroke-width="1.4"><path d="M110 54h98M110 70h98M110 86h98M110 102h98M110 118h70"/></g></g><g transform="translate(186 108) rotate(38)"><rect x="-4" y="-34" width="8" height="40" rx="2" fill="#5b3cc4"/><path d="M-4 6h8l-4 9z" fill="#2a1d55"/></g></svg></div><!--/hero-->
+      <div class="hm-pr" data-pin="3"><div class="hm-p"><s>₹500</s><b>₹299</b><small>one time</small></div><ul><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30-minute video call</li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Your letter, drafted for you</li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Compatible matches sent</li></ul></div>
+      <button class="hbtn hm-b" data-pin="6" data-go="wingmate">Draft my letter</button>
     </div>
-    <h3 class="hm-sh">Success letters and stories</h3>
-    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><img src="${envImg}" alt=""><span>${x.cap}</span></div>`).join('')}</div>
+    <h3 class="hm-sh">Success letters and stories<small>Illustrative</small></h3>
+    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-ev"><p class="hm-q">"${x.q}"</p><svg viewBox="0 0 150 70" aria-hidden="true"><path d="M0 0l75 38L150 0v70H0z" fill="#5b3cc4"/><path d="M0 70l58-30M150 70L92 40" stroke="#4b2fa6" stroke-width="1.5"/><circle cx="75" cy="38" r="9" fill="#fff" opacity=".9"/><path d="M75 43c-4-3-6-5-6-7a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2-2 4-6 7z" fill="#5b3cc4"/></svg></div><b>${x.a} &amp; ${x.b}</b><span>${x.cap}</span></div>`).join('')}</div>
   </div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
