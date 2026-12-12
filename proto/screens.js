@@ -34,7 +34,7 @@ ${sb}
     </div>
   </div>
   <div class="card">
-    <small>Step 1 of 4</small>
+    <small data-pin="8">Step 1 of 4</small>
     <h3><span data-pin="1">Know Yourself</span></h3>
     <p><span data-pin="3">We'd love to meet you first.</span></p>
     <p style="margin-top:6px"><span data-pin="4">Start with a 30-minute video session</span> with your <span data-pin="2">Wingmate</span>.</p>

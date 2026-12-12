@@ -144,12 +144,14 @@ td b{color:var(--ink)}
 
 /* annotated home (notes + leader lines) */
 .ann8{position:absolute;inset:0}
-.ahd{position:absolute;left:150px;top:92px;width:480px}
+.ahd{position:absolute;left:140px;top:96px;width:1300px}
 .ahd h2{font-size:34px}
-.ann8 .dev{position:absolute;left:50%;top:50%;translate:-50% -46%}
+.ann8 .dev{position:absolute;left:50%;top:50%;translate:-50% -40%}
 #annsvg{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.note{position:absolute;width:340px;background:#ffd95e;border-radius:4px;padding:14px 20px 16px;font-size:16px;line-height:1.4;color:#2a2210;box-shadow:0 10px 24px -12px rgba(60,40,0,.45)}
-.note b{display:block;font-size:17px;margin-bottom:4px;color:#17120a}
+.note{position:absolute;width:350px;background:#ffd95e;border-radius:4px;padding:14px 20px 16px;font-size:16px;line-height:1.4;color:#2a2210;box-shadow:0 10px 24px -12px rgba(60,40,0,.45)}
+.note b{display:inline;font-size:17px;color:#17120a}
+.note b:after{content:"";display:block;height:4px}
+.note em{font-style:normal;display:inline-block;font-size:12px;font-weight:700;background:#17120a;color:#ffd95e;border-radius:99px;padding:3px 10px;margin:0 8px 0 0;vertical-align:1px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -223,9 +225,9 @@ td b{color:var(--ink)}
 <!-- 8 home dissection -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" id="ann8">
 <div class="ahd"><p class="k"><b>Home dissection</b> <span>·</span> current screen, recreated</p><h2>The Home screen, <em>element by element</em></h2></div>
-<div class="dev" id="annphone" data-screen="home-now" style="--s:.72"></div>
+<div class="dev" id="annphone" data-screen="home-now" style="--s:.62"></div>
 <svg id="annsvg" width="1600" height="900"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#e11d2e" stroke-width="1.6"/></marker></defs></svg>
-<div class="note" data-n="8" data-side="L" style="left:150px;top:232px"><b>Four steps</b>Shows distance, not payoff. No person, no result.</div><div class="note" data-n="1" data-side="L" style="left:150px;top:354px"><b>"Know Yourself"</b>Reads as self-help. Not linked to matches.</div><div class="note" data-n="5" data-side="L" style="left:150px;top:476px"><b>Audio, 0:46</b>Explainer, not proof. Can't skim, easy to skip.</div><div class="note" data-n="6" data-side="L" style="left:150px;top:598px"><b>Bare ₹299</b>No inclusions, no lifetime access, no refund terms.</div><div class="note" data-n="7" data-side="L" style="left:150px;top:720px"><b>"What is…?" link</b>The main answer is buried as a small link.</div><div class="note" data-n="3" data-side="R" style="left:1110px;top:240px"><b>"We'd love to meet you first"</b>About us, not her. No outcome promised.</div><div class="note" data-n="4" data-side="R" style="left:1110px;top:410px"><b>30-minute video</b>Leads with time and exposure, before any benefit.</div><div class="note" data-n="2" data-side="R" style="left:1110px;top:580px"><b>"Wingmate"</b>Undefined, at the moment money is asked.</div>
+<div class="note" data-n="8" data-side="L" style="left:140px;top:180px"><em>Redundancy</em><b>Stepper shown twice</b>"Before your first match" and "Step 1 of 4" are the same stepper, twice.</div><div class="note" data-n="1" data-side="L" style="left:140px;top:300px"><em>UX writing</em><b>"Know Yourself"</b>Not linked to matches. Could say what I get.</div><div class="note" data-n="5" data-side="L" style="left:140px;top:420px"><em>Content</em><b>Recorded audio</b>Robotic, no way to skim. Doesn't show what's in it for me.</div><div class="note" data-n="6" data-side="L" style="left:140px;top:540px"><em>Pricing</em><b>Bare ₹299</b>Just a number. What do I get? What if the call doesn't happen?</div><div class="note" data-n="7" data-side="L" style="left:140px;top:660px"><em>Hierarchy</em><b>"What is…?" link</b>The answer I need is a small link under the ask.</div><div class="note" data-n="3" data-side="R" style="left:1100px;top:230px"><em>UX writing</em><b>"We'd love to meet you"</b>About us, not what I get.</div><div class="note" data-n="4" data-side="R" style="left:1100px;top:405px"><em>Hierarchy</em><b>30-minute video</b>Time and being on camera come first. The benefit comes last.</div><div class="note" data-n="2" data-side="R" style="left:1100px;top:580px"><em>UX writing</em><b>"Wingmate"</b>Who is this? Never explained, right where I'm asked to pay.</div>
 </div></div></div></section>
 
 <!-- 9 onboarding dissection -->
@@ -549,14 +551,15 @@ function drawAnn(){
   const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','g');svg.appendChild(g);
   const add=(tag,at)=>{const e=document.createElementNS(ns,tag);for(const a in at)e.setAttribute(a,at[a]);g.appendChild(e)};
   const ph=rel($('annphone').getBoundingClientRect());
-  add('rect',{x:ph.l-8,y:ph.t-8,width:ph.r-ph.l+16,height:ph.b-ph.t+16,fill:'none',stroke:'#e11d2e','stroke-width':2});
   box.querySelectorAll('.note').forEach(n=>{
-    const el=$('annphone').querySelector(`[data-pin="${n.dataset.n}"]`);if(!el)return;
-    const r=rel(el.getClientRects()[0]),p=5,left=n.dataset.side==='L';
-    add('rect',{x:r.l-p,y:r.t-p,width:r.r-r.l+2*p,height:r.b-r.t+2*p,fill:'none',stroke:'#e11d2e','stroke-width':2,rx:3});
-    const nx=left?n.offsetLeft+n.offsetWidth+6:n.offsetLeft-6,ny=n.offsetTop+n.offsetHeight/2,ex=left?r.l-p:r.r+p,ey=(r.t+r.b)/2;
-    const mx=left?ph.l-34:ph.r+34;add('polyline',{points:`${ex},${ey} ${mx},${ey} ${nx},${ny}`,fill:'none',stroke:'#e11d2e','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round','stroke-linejoin':'round','marker-end':'url(#arr)'});
-    add('circle',{cx:ex,cy:ey,r:4,fill:'#e11d2e'});
+    $('annphone').querySelectorAll(`[data-pin="${n.dataset.n}"]`).forEach(el=>{
+      const r=rel(el.getClientRects()[0]),p=5,left=n.dataset.side==='L';
+      add('rect',{x:r.l-p,y:r.t-p,width:r.r-r.l+2*p,height:r.b-r.t+2*p,fill:'none',stroke:'#e11d2e','stroke-width':2,rx:3});
+      const nx=left?n.offsetLeft+n.offsetWidth+6:n.offsetLeft-6,ny=n.offsetTop+n.offsetHeight/2,ex=left?r.l-p:r.r+p,ey=(r.t+r.b)/2;
+      const mx=left?ph.l-34:ph.r+34;
+      add('polyline',{points:`${ex},${ey} ${mx},${ey} ${nx},${ny}`,fill:'none',stroke:'#e11d2e','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round','stroke-linejoin':'round','marker-end':'url(#arr)'});
+      add('circle',{cx:ex,cy:ey,r:4,fill:'#e11d2e'});
+    });
   });
 }
 drawAnn();addEventListener('resize',()=>requestAnimationFrame(drawAnn));
