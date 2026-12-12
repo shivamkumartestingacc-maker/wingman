@@ -331,6 +331,18 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   </div>
 </div></div></section>
 
+<!-- 6 scope -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Priority &amp; scope</b></p>
+  <h2>Fix the screen where people <em>leave</em> first</h2>
+  <div class="g g3">
+    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
+    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
+    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Not-approved terms and refund shown before money.</p></div>
+  </div>
+  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
+</div></div></section>
+
 <!-- 8 home dissection -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" id="ann8">
 <div class="ahd"><p class="k"><b>Home dissection</b></p><h2>Problems identified in the <em>current screen</em></h2></div>
@@ -362,18 +374,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
     <div class="ic2"><span class="ot">Effort &amp; exposure</span><h3>Process, not outcome</h3><p>Home explains the steps: 30 minutes, on video. It never shows what happens at the end.</p></div>
     <div class="ic2"><span class="ot">Clarity &amp; fit</span><h3>Open questions at the button</h3><p>Who is the Wingmate? What if I'm not approved? What if the call never happens?</p></div>
   </div>
-</div></div></section>
-
-<!-- 6 scope -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Priority &amp; scope</b></p>
-  <h2>Fix the screen where people <em>leave</em> first</h2>
-  <div class="g g3">
-    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Not-approved terms and refund shown before money.</p></div>
-  </div>
-  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
 </div></div></section>
 
 <!-- new home ui -->
@@ -529,7 +529,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','New Home','Letter opens','Prototype','Psychology levers','Home decisions','Not approved','Measurement','What\'s next','Thank you'];
+const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Priority & scope','Home dissection','Opportunities','Insights','New Home','Letter opens','Prototype','Psychology levers','Home decisions','Not approved','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
