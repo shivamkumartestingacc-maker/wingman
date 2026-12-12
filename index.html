@@ -229,7 +229,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .pleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .pleg i.no{background:var(--magenta)}.pleg i.yes{background:var(--violet);margin-left:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.tapr{position:absolute;z-index:50;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(91,60,196,.28);box-shadow:0 0 0 2px rgba(255,255,255,.8);pointer-events:none;animation:tapr .6s ease-out forwards}@keyframes tapr{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+.tapr{position:absolute;z-index:50;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(91,60,196,.28);box-shadow:0 0 0 2px rgba(255,255,255,.8);pointer-events:none;}
 </style>
 </head>
 <body id="top">
@@ -543,23 +543,38 @@ $('ct').innerHTML=`<b>01</b> / ${n}`;
 /* Auto-playing prototype on the letter slide */
 (()=>{const el=document.getElementById('autoP');if(!el)return;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const show=id=>{W.render(el,id);const ph=el.querySelector('.ph');ph.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});};
+const sh=id=>{const s=W.screens[id],vp=el.querySelector('.vp');vp.innerHTML=`<div class="isl"></div><div class="ph ${s.kind}">${s.html}</div>`;return vp.querySelector('.ph')};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const glide=(sc,to,ms)=>new Promise(r=>{const f=sc.scrollTop,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);sc.scrollTop=f+(to-f)*ease(k);k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
-const tap=async sel=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');if(!t||!vp)return;const k=vp.getBoundingClientRect().width/vp.offsetWidth,a=t.getBoundingClientRect(),b=vp.getBoundingClientRect();const d=document.createElement('i');d.className='tapr';d.style.left=((a.left+a.width/2-b.left)/k)+'px';d.style.top=((a.top+a.height/2-b.top)/k)+'px';vp.appendChild(d);t.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:500});await wait(650)};
+const K=()=>{const vp=el.querySelector('.vp');return vp.getBoundingClientRect().width/vp.offsetWidth};
+const pos=(t)=>{const vp=el.querySelector('.vp'),a=t.getBoundingClientRect(),b=vp.getBoundingClientRect(),k=K();return{x:(a.left-b.left)/k,y:(a.top-b.top)/k,w:a.width/k,h:a.height/k}};
+const tap=async(sel,keep)=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');const p=pos(t);const d=document.createElement('i');d.className='tapr';d.style.left=p.x+p.w/2+'px';d.style.top=p.y+p.h/2+'px';vp.appendChild(d);d.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:260,fill:'forwards'});await wait(450);return d};
+const to=(sc,t,off)=>{const k=K();return sc.scrollTop+(t.getBoundingClientRect().top-sc.getBoundingClientRect().top)/k-off};
 let on=false,run=false;
+W.render(el,'home-new');
 new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()}).observe(el);
 async function loop(){run=true;
  while(on){
-  show('home-new');await wait(1400);
-  const sc=el.querySelector('.hm-sc');await glide(sc,sc.scrollHeight,1600);await wait(500);
-  await tap('.hm-e');
-  show('journey');await wait(2600);
-  const jr=el.querySelector('.jr');await glide(jr,jr.scrollHeight-jr.clientHeight,9000);await wait(1400);
-  await tap('.jx-env');
-  show('slot');await wait(1800);await tap('.hbtn');
-  show('pay');await wait(1800);await tap('.hbtn');
-  show('booked');await wait(2400);
+  sh('home-new');await wait(1200);
+  const sc=el.querySelector('.hm-sc');await glide(sc,sc.scrollHeight,1300);await wait(400);
+  const card=el.querySelector('.hm-e .hm-ev'),clue=await tap('.hm-e');
+  const vp=el.querySelector('.vp'),p=pos(card),W0=vp.offsetWidth,H0=vp.offsetHeight;
+  const ov=document.createElement('div');ov.className='ovl';vp.querySelector('.ph').appendChild(ov);
+  ov.animate([{opacity:0},{opacity:1}],{duration:380,fill:'forwards'});
+  clue.remove();
+  const c=card.cloneNode(true);c.className='hm-ev ovc';c.style.cssText=`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`;vp.querySelector('.ph').appendChild(c);
+  const sc2=Math.min(2.1,(W0*.82)/p.w),nx=(W0-p.w*sc2)/2,ny=(H0-p.h*sc2)/2;
+  await c.animate([{transform:'none'},{transform:`translate(${nx-p.x}px,${ny-p.y}px) scale(${sc2})`}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;
+  await wait(500);
+  const ph=sh('journey');ph.animate([{opacity:0},{opacity:1}],{duration:300});
+  await wait(4200);
+  const jr=el.querySelector('.jr');
+  await glide(jr,to(jr,jr.querySelector('.jl2'),90),2600);await wait(1800);
+  const j2=jr.querySelectorAll('.jt')[0];await glide(jr,to(jr,j2,100),2400);await wait(1200);
+  await glide(jr,to(jr,jr.querySelector('.jdates'),90),2400);await wait(1200);
+  await glide(jr,jr.scrollHeight-jr.clientHeight,2600);await wait(900);
+  const b=await tap('.jx-b2');await wait(700);
+  el.querySelector('.ph').animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'});await wait(450);
  }run=false}
 })();
 </script>
