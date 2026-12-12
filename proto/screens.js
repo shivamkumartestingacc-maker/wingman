@@ -66,16 +66,12 @@ const back = `<span class="ic">${'<svg width="18" height="18" viewBox="0 0 24 24
 const lock = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#a39cb5" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a4a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>`;
 const tile = svg => `<span class="pg-t">${svg}</span>`;
-const prog = (cur=0) => `
-  <div class="hn-card pg">
-    <div class="pg-h"><b>A few steps to your first date</b></div>
-    <div class="pg-g">
-      <div class="pg-c${cur>0?' done':''}${cur===0?' on':''}">${`<span class="pg-t pgi"><img src="${advImg}" alt=""></span>`}<i>${cur>0?'✓':'1'}</i><b>${cur>0?'Call booked':'Your call'}</b></div>
-      <div class="pg-c">${`<span class="pg-t pgi"><img src="${envImg}" alt="" style="object-fit:contain;mix-blend-mode:multiply;background:#fff"></span>`}<i>${lock}</i><b>Letter</b></div>
-      <div class="pg-c">${tile(ico.heart('#8a7fb0').replace(/16/g,'26'))}<i>${lock}</i><b>Match</b></div>
-      <div class="pg-c pg-d"><span class="pg-t gd">${cup}</span><i>${lock}</i><b>First date</b></div>
-    </div>
-  </div>`;
+const prog = (cur=0) => {
+  const st=[[`<img src="${advImg}" alt="">`,cur>0?'Call booked':'Your call'],[`<img src="${envImg}" alt="" class="ct">`,'Letter'],[ico.heart('#8a7fb0').replace(/16/g,'22'),'Match'],[cup.replace(/30/g,'24'),'First date']];
+  return `<div class="hn-card sp">
+    <div class="sp-h"><b>A few steps to your first date</b><small>${cur>0?'1 done':'Step 1 of 4'}</small></div>
+    <div class="sp-g">${st.map(([i,l],n)=>`<div class="sp-c${n===cur?' on':''}${n<cur?' done':''}${n===3?' gold':''}"><span class="sp-i">${i}${n<cur?'<em>✓</em>':''}</span><b>${l}</b></div>`).join('')}</div>
+  </div>`};
 
 const onb = `
 ${sb}
@@ -105,6 +101,46 @@ ${sb}
   <h2 class="sy-q">"Karan read it and said, that's exactly me."</h2>
   <div class="sy-chips"><span>Matched in 9 days</span><span>Together 8 months</span></div>
   <div class="foot"><small class="sy-tap">Tap to see how they met</small><button class="hbtn lt">Get my letter</button></div>
+</div>`;
+
+const lt=(n,k,t,tags)=>`<div class="lt-c"><div class="lt-w"><span class="lt-a">${n[0]}</span><div><b>${n}'s letter</b><small>${k}</small></div></div><p>${t}</p><div class="lt-t">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+const letters = `
+${sb}
+<div class="body">
+  <div class="pg-top">${back}<b>Sample letters</b><span></span></div>
+  <p class="sub c" style="margin-top:6px">What your Wingmate writes after the call.<br><em class="lt-il">Illustrative samples</em></p>
+  <div class="lt-row">
+    ${lt('Meera','Pune · 29','Warm, direct, slow to trust. She wants someone who stays calm in a disagreement and still laughs at 11 PM.',['Calm','Direct','Family-minded'])}
+    ${lt('Karan','Mumbai · 31','Steady and funny. He says what he means, cooks on Sundays and wants a home that feels easy.',['Steady','Funny','Homebody'])}
+    ${lt('Aditi','Delhi · 28','Curious and ambitious. She needs someone who cheers for her work and travels without a plan.',['Curious','Driven','Spontaneous'])}
+  </div>
+  <div class="lt-dots"><i class="on"></i><i></i><i></i></div>
+  <div class="foot"><button class="hbtn">Write mine · ₹299</button></div>
+</div>`;
+
+const journey = `
+${sb}
+<div class="body jr">
+  <div class="sy-seg"><i class="d"></i><i class="d"></i><i class="on"></i><i></i></div>
+  <div class="jr-s jr-1">
+    <div class="jr-env"><img src="${envImg}" alt=""><i class="jr-fl"></i></div>
+    <div class="jr-l"><small>From Meera's letter</small><p>Warm, direct, slow to trust. She wants someone who stays calm in a disagreement.</p></div>
+    <small class="jr-hint">Scroll</small>
+  </div>
+  <div class="jr-s jr-2">
+    <h3>Matched with Karan's letter</h3>
+    <div class="jr-pair"><div class="jr-p a"><small>Meera</small>Calm in a disagreement</div><span class="jr-h">${ico.heart('#c2305a')}</span><div class="jr-p b"><small>Karan</small>Says what he means</div></div>
+    <div class="sy-chips"><span>Calm</span><span>Family first</span><span>Slow Sundays</span><span>Honest</span></div>
+    <p class="jr-c">Vibes in common</p>
+  </div>
+  <div class="jr-s jr-3">
+    <ol class="jr-tl"><li><i></i><b>Letters swap at 12:00 PM</b></li><li><i></i><b>2 days of private chat</b></li><li><i></i><b>They meet for a coffee</b></li></ol>
+    <div class="jr-cf"><span class="jr-av">M</span>${cup.replace(/30/g,'34')}<span class="jr-av k">K</span><em>Illustrative</em></div>
+  </div>
+  <div class="jr-s jr-4">
+    <h2 class="sy-q">"That's exactly me." Together 8 months.</h2>
+    <button class="hbtn">Get my letter</button>
+  </div>
 </div>`;
 
 const wingmate = `
@@ -204,6 +240,12 @@ ${sb}
   </nav>
 </div>`;
 
+
+const hv=(hero)=>homeNew.replace(/<div class="hh-hero">[\s\S]*?(?=<div class="hh-pr")/,hero).replace(/<div class="hh-pgw"[^>]*>[\s\S]*?<\/div>\s*(?=<nav)/,'').replace(/ data-pin="\d"/g,'');
+const homeV2=hv(`<div class="hh-hero v2"><div class="lt-c"><div class="lt-w"><span class="lt-a">M</span><div><b>Meera's letter</b><small>Illustrative</small></div></div><p>Warm, direct, slow to trust. She wants someone who stays calm in a disagreement.</p><div class="lt-t"><span>Calm</span><span>Direct</span></div></div><div class="hh-ft"><b>Read the letter your Wingmate writes</b><small>One 30-min call</small></div></div>`);
+const homeV3=hv(`<div class="hh-hero v3"><img src="${advImg}" alt=""><div class="hh-ft"><b>Meet your Wingmate</b><small>A relationship expert in human behaviour and emotion</small></div></div>`);
+const homeV4=hv(`<div class="hh-hero v4"><div class="v4-in">${shield.replace(/14/g,'34')}<b>Money back if the call doesn't happen</b></div><div class="hh-ft"><b>Draft your letter with your Wingmate</b><small>A relationship expert · one 30-min call</small></div></div>`);
+
 /* Placeholder: screen name, one-line intent, and the content blocks it must carry. */
 const ghost = (tag,title,intent,blocks,cta) => `
 ${sb}
@@ -222,7 +264,12 @@ window.W = {
     'onb':{name:'Onboarding · 4 taps',kind:'hn',html:onb,note:'One question per screen. Answers brief the Wingmate.'},
     'home-new':{name:'Home · proposed',kind:'hn',html:homeNew,
       note:'P0. Progress toward a date, a named expert, price and refund up front, letters as proof.'},
+    'home-v2':{name:'Home · V2 letter-first',kind:'hn',html:homeV2,note:'Not chosen. Abstract without the match.'},
+    'home-v3':{name:'Home · V3 Wingmate-first',kind:'hn',html:homeV3,note:'Not chosen. Kept as a strip.'},
+    'home-v4':{name:'Home · V4 guarantee-first',kind:'hn',html:homeV4,note:'Not chosen. Kept as a line by the price.'},
     'story':{name:'Story · tap-through',kind:'hn sy',html:story,note:'Illustrative story. Replace with real, consented stories.'},
+    'letters':{name:'Sample letters',kind:'hn',html:letters,note:'Proof before price. Three illustrative letters, swipeable.'},
+    'journey':{name:'Letter to date · scroll',kind:'hn sy',html:journey,note:'Letter opens, matches a second letter, vibes in common, 2 days of chat, coffee. Illustrative.'},
     'wingmate':{name:'Wingmate · sheet',kind:'hn',html:wingmate,note:'Who, how the call goes, and the not-approved case, before any payment.'},
     'slot':{name:'Pick a time',kind:'hn',html:slot,note:'Commitment before cost.'},
     'pay':{name:'Confirm · ₹299',kind:'hn',html:pay,note:'Risk reversal next to the button.'},
@@ -230,7 +277,7 @@ window.W = {
   },
   flows:{
     current:{name:'Current flow',steps:['home-now']},
-    proposed:{name:'Proposed flow',steps:['onb','home-new','story','wingmate','slot','pay','booked']}
+    proposed:{name:'Proposed flow',steps:['onb','home-new','letters','journey','wingmate','slot','pay','booked']}
   },
   /* Phone shell around any screen markup. */
   frame:inner=>`<div class="shell"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><div class="bz"><div class="vp"><div class="isl"></div>${inner}</div></div></div>`,
