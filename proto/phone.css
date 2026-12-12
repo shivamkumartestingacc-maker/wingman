@@ -841,3 +841,17 @@
 .hn .hm-sc{padding-bottom:12px}
 .hn .hm-hi{margin-left:6px;margin-top:6px}
 .hn .hm-hi{margin-left:16px}
+
+/* progress v9: 4 steps, green, inset nodes */
+.hn .pgb{padding:13px 14px 11px}
+.hn .pgb-t{font:600 12px/1.2 var(--sans);color:#4a5a52;margin:0 2px 12px}
+.hn .pgb-trk{height:52px;border-radius:26px;background:#edf3ef;grid-template-columns:repeat(4,1fr);padding:0 4px;box-sizing:border-box}
+.hn .pgb-f{border-radius:26px;background:linear-gradient(90deg,#06301f 0%,#0f7a4d 48%,#58d49c 82%,rgba(120,230,180,0) 100%)}
+.hn .pgb-n{width:34px;height:34px}
+.hn .pgb-n.cur{width:40px;height:40px;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 3px 10px rgba(5,40,25,.3)}
+.hn .pgb-n img{width:24px;height:24px}.hn .pgb-n.cur img{width:28px;height:28px}
+.hn .pgb-n.done{background:#fff;color:#14804f;box-shadow:0 1px 4px rgba(5,40,25,.3)}
+.hn .pgb-n.todo{background:#dfe8e2}
+.hn .pgb-l{grid-template-columns:repeat(4,1fr);margin-top:8px}
+.hn .pgb-l small{font:500 10px/1.15 var(--sans);color:#9aa8a0}
+.hn .pgb-l small.done{color:#14804f}.hn .pgb-l small.cur{color:#0b2a1c;font-weight:700}
