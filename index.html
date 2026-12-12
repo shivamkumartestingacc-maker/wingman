@@ -547,8 +547,8 @@ const sh=id=>{const s=W.screens[id],vp=el.querySelector('.vp');vp.innerHTML=`<di
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const glide=(sc,to,ms)=>new Promise(r=>{const f=sc.scrollTop,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);sc.scrollTop=f+(to-f)*ease(k);k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
 const K=()=>{const vp=el.querySelector('.vp');return vp.getBoundingClientRect().width/vp.offsetWidth};
-const pos=(t)=>{const vp=el.querySelector('.vp'),a=t.getBoundingClientRect(),b=vp.getBoundingClientRect(),k=K();return{x:(a.left-b.left)/k,y:(a.top-b.top)/k,w:a.width/k,h:a.height/k}};
-const tap=async(sel,keep)=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');const p=pos(t);const d=document.createElement('i');d.className='tapr';d.style.left=p.x+p.w/2+'px';d.style.top=p.y+p.h/2+'px';vp.appendChild(d);d.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:260,fill:'forwards'});await wait(450);return d};
+const pos=(t)=>{const vp=el.querySelector('.ph')||el.querySelector('.vp'),a=t.getBoundingClientRect(),b=vp.getBoundingClientRect(),k=b.width/vp.offsetWidth;return{x:(a.left-b.left)/k,y:(a.top-b.top)/k,w:a.width/k,h:a.height/k}};
+const tap=async(sel,keep)=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');const p=(()=>{const a=t.getBoundingClientRect(),c=vp.getBoundingClientRect(),k=K();return{x:(a.left-c.left)/k,y:(a.top-c.top)/k,w:a.width/k,h:a.height/k}})();const d=document.createElement('i');d.className='tapr';d.style.left=p.x+p.w/2+'px';d.style.top=p.y+p.h/2+'px';vp.appendChild(d);d.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:260,fill:'forwards'});await wait(450);return d};
 const to=(sc,t,off)=>{const k=K();return sc.scrollTop+(t.getBoundingClientRect().top-sc.getBoundingClientRect().top)/k-off};
 const swipe=async(sc,t,ms)=>{const vp=el.querySelector('.vp'),W0=vp.offsetWidth,H0=vp.offsetHeight;const d=document.createElement('i');d.className='tapr';d.style.left=W0*.7+'px';d.style.top=H0*.55+'px';vp.querySelector('.ph').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'});const dist=Math.min(180,Math.abs(t-sc.scrollTop)*.5);const a=d.animate([{transform:'translateY(0)'},{transform:`translateY(${-dist}px)`}],{duration:ms,easing:E0,fill:'forwards'});await glide(sc,t,ms);await d.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished;d.remove()};
 const E0='cubic-bezier(.65,0,.35,1)';
@@ -560,7 +560,7 @@ async function loop(){run=true;
   sh('home-new');await wait(1200);
   const sc=el.querySelector('.hm-sc');await glide(sc,sc.scrollHeight,1300);await wait(400);
   const card=el.querySelector('.hm-e .hm-env'),clue=await tap('.hm-e');
-  const vp=el.querySelector('.vp'),p=pos(card),W0=vp.offsetWidth,H0=vp.offsetHeight,sv=sc.scrollTop,ph0=vp.querySelector('.ph');
+  const vp=el.querySelector('.vp'),p=pos(card),ph0=vp.querySelector('.ph'),W0=ph0.offsetWidth,H0=ph0.offsetHeight,sv=sc.scrollTop;
   const ov=document.createElement('div');ov.className='ovl';ov.style.background='rgba(0,0,0,.9)';ph0.appendChild(ov);
   const E='cubic-bezier(.65,0,.35,1)';
   ov.animate([{opacity:0},{opacity:1}],{duration:700,easing:E,fill:'forwards'});
@@ -569,13 +569,13 @@ async function loop(){run=true;
   const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px`;
   const paper=(x,y,r,c)=>`<g transform="rotate(${r} ${x+95} ${y+75})"><rect x="${x}" y="${y}" width="190" height="150" rx="4" fill="${c}"/><g stroke="#b58f62" stroke-width="2" stroke-linecap="round"><path d="M${x+18} ${y+34}h110M${x+18} ${y+54}h140M${x+18} ${y+74}h100"/></g></g>`;
   fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl">${paper(80,40,5,'#d9bd92')}${paper(50,30,-4,'#e2c8a0')}</g>${W.env.F}</svg>`;
-  const cr=card.cloneNode(true);cr.style.cssText=`position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;margin:0;z-index:42;transform-origin:0 0;translate:none;filter:none`;
+  const cr=card.cloneNode(true);cr.classList.add('ovc2');cr.style.cssText=`position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;margin:0;z-index:42;transform-origin:0 0;translate:none;filter:none`;
   ph0.appendChild(fly);ph0.appendChild(cr);
-  const tx=p.x-FL,ty=p.y+p.h-FH*s0-FT,cx=(tx*.35)-70,cy=ty*.4,N=30,D=1500,kf=[];
+  const tx=p.x-FL,ty=p.y+p.h-FH*s0-FT,cx=tx*.55,cy=Math.min(ty,0)-230,N=36,D=1900,kf=[];
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,x=u*u*tx+2*u*t*cx,y=u*u*ty+2*u*t*cy,sc=s0+(1-s0)*t;kf.push({transform:`translate(${x}px,${y}px) scale(${sc})`,offset:i/N})}
   card.style.visibility='hidden';
-  const cs=FW/p.w,kc=[];for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,sx=p.x,sy=p.y,ex=FL,ey=H0+6-p.h*cs,x=u*u*sx+2*u*t*(sx*.3-70+ex*.2)+t*t*ex,y=u*u*sy+2*u*t*(sy*.4)+t*t*ey;kc.push({transform:`translate(${x}px,${y}px) scale(${1+(cs-1)*t})`,opacity:t<.3?1:Math.max(0,1-(t-.3)/.3),offset:i/N})}
+  const cs=FW/p.w,kc=[];for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,sx=p.x,sy=p.y,ex=FL,ey=H0+6-p.h*cs,x=u*u*sx+2*u*t*(sx*.55+ex*.45)+t*t*ex,y=u*u*sy+2*u*t*(Math.min(sy,ey)-230)+t*t*ey;kc.push({transform:`translate(${x}px,${y}px) scale(${1+(cs-1)*t})`,opacity:t<.3?1:Math.max(0,1-(t-.3)/.3),offset:i/N})}
   cr.animate(kc,{duration:D,easing:'linear',fill:'forwards'});fly.animate([{opacity:0},{opacity:0,offset:.2},{opacity:1,offset:.5},{opacity:1}],{duration:D,fill:'both'});
   const part=(q,from,to,t0,t1)=>fly.querySelector(q).animate([{transform:from},{transform:to}],{duration:D*(t1-t0),delay:D*t0,easing:E,fill:'both'});
   part('.fc','scaleY(1)','scaleY(0)',.2,.5);part('.fo','scaleY(0)','scaleY(1)',.4,.7);part('.fl','translateY(120px)','translateY(0px)',.3,1);
