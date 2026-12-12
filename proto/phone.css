@@ -606,3 +606,16 @@
 .hn .sp-c.on .sp-i{background:#f1ecff!important;box-shadow:0 0 0 1.5px #d9cdf7!important}
 .hn .sp-g:before{display:none}
 .hn .sp-c.gold .sp-i{background:none!important}
+
+/* Steps v4: 3 illustrated steps */
+.hn .sp3 .sp-h{display:block;text-align:center}
+.hn .sp3 .sp-h b{white-space:normal;font:600 15px/1.25 var(--sans);letter-spacing:-.01em}
+.hn .sp3 .sp-g{grid-template-columns:repeat(3,1fr);margin-top:14px}
+.hn .sp3 .sp-g:before{display:none}
+.hn .sp3 .sp-c{gap:8px}
+.hn .sp3 .sp-i{width:62px;height:62px;border-radius:50%;padding:0;display:grid;place-items:center;background:#f4f4f7!important;box-shadow:0 0 0 1px #ececf1!important;filter:none!important;opacity:1!important}
+.hn .sp3 .sp-i img{width:38px;height:auto;border-radius:0;object-fit:contain}
+.hn .sp3 .sp-c b{font:600 12.5px/1.1 var(--sans);color:#1e1440!important}
+.hn .sp3{display:block}.hn .sp3 .sp-g{display:grid;width:100%}.hn .sp3 .sp-c{min-width:0}.hn .sp3 .sp-c b{text-align:center}
+.hn .sp3 .sp-h b{display:block;line-height:1.2!important;max-width:250px;margin:0 auto;font-size:16px}
+.hn .sp3 .sp-h b{text-align:center;width:100%}
