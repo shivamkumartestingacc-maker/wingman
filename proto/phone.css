@@ -329,3 +329,13 @@
 .hn .hh-ft{padding:12px 16px 13px;background:#e7defc}
 .hn .hh-ft b{display:block;font:600 16px/1.2 var(--sans);color:#1a1038}
 .hn .hh-ft small{display:block;margin-top:4px;font:12px/1.2 var(--sans);color:#6b5aa8}
+/* Revert gradient icon badges: simple icons, Home = purple filled + bold label */
+.hn .nav{height:88px}
+.hn .nav svg,.hn .nav span.on svg{width:24px;height:24px;padding:0;border-radius:0;background:none;box-shadow:none;stroke:#9a95a6;fill:none;stroke-width:1.6}
+.hn .nav span.on svg{stroke:#5b3cc4;fill:#5b3cc4;stroke-width:2}
+.hn .nav .mid svg{stroke:#9a95a6}
+.hn .top .ic{background:#fff;box-shadow:0 4px 12px -6px rgba(60,40,120,.25)}
+.hn .top .ic:first-child,.hn .top .ic:last-child{background:#fff}
+.hn .top .ic svg{stroke:#2a1a5e!important}
+.hn .pg-c:nth-child(3) .pg-t{background:linear-gradient(160deg,#fff,#f1eef8)}
+.hn .pg-c:nth-child(3) .pg-t svg{stroke:#8a7fb0}

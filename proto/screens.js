@@ -72,7 +72,7 @@ const prog = (cur=0) => `
     <div class="pg-g">
       <div class="pg-c${cur>0?' done':''}${cur===0?' on':''}">${`<span class="pg-t pgi"><img src="${advImg}" alt=""></span>`}<i>${cur>0?'✓':'1'}</i><b>${cur>0?'Call booked':'Your call'}</b></div>
       <div class="pg-c">${`<span class="pg-t pgi"><img src="${envImg}" alt="" style="object-fit:contain;mix-blend-mode:multiply;background:#fff"></span>`}<i>${lock}</i><b>Letter</b></div>
-      <div class="pg-c">${tile(ico.heart('#c2305a'))}<i>${lock}</i><b>Match</b></div>
+      <div class="pg-c">${tile(ico.heart('#8a7fb0').replace(/16/g,'26'))}<i>${lock}</i><b>Match</b></div>
       <div class="pg-c pg-d"><span class="pg-t gd">${cup}</span><i>${lock}</i><b>First date</b></div>
     </div>
   </div>`;
