@@ -1,8 +1,8 @@
 /* App screens. Everything scoped under .ph (390x844 canvas). */
 .ph{font-family:var(--sans);color:#1d1730;background:#fbf9ff;overflow:hidden;display:flex;flex-direction:column}
 .ph *{box-sizing:border-box}
-.ph .sb{height:50px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px 36px;font:600 16px/1 var(--sans)}
-.ph .sb i{display:flex;gap:6px;align-items:center;font-style:normal}
+.ph .sb{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 44px 0 48px;font:600 16px/1 var(--sans);letter-spacing:-.2px}
+.ph .sb i{display:flex;gap:7px;align-items:center;font-style:normal}.ph .sb svg{display:block}
 .ph .body{flex:1;overflow:hidden;position:relative}
 
 /* ---------- Current Wingmann Home (recreated from screenshot) ---------- */
@@ -27,7 +27,7 @@
 .now .card h3{margin:8px 0 6px;font:400 30px/1.05 var(--serif)}
 .now .card p{margin:0;font:14px/1.45 var(--sans);color:rgba(255,255,255,.9)}
 .now .aud{margin-top:16px;display:flex;align-items:center;gap:10px}
-.now .av{width:40px;height:40px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffcfb4,#f39a7d);border:2px solid rgba(255,255,255,.7)}
+.now .av{width:44px;height:44px;border-radius:50%;flex:none;overflow:hidden;border:2px solid rgba(255,255,255,.8);display:block}
 .now .aud em{font:600 13px/1.2 var(--sans);font-style:normal;display:block}
 .now .pill{flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:99px;padding:7px 12px 7px 7px}
 .now .pill .pl{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
@@ -38,11 +38,11 @@
 .now .pay b{font:400 30px/1 var(--serif)}
 .now .pay button{border:0;background:#fff;color:#3b2283;font:600 15px/1 var(--sans);padding:14px 22px;border-radius:99px}
 .now .lnk{display:block;text-align:center;margin:16px 0 0;font:600 13px/1 var(--sans);color:#5b3cc4;text-decoration:underline;text-underline-offset:3px}
-.now .nav{position:absolute;left:0;right:0;bottom:0;height:88px;background:#fff;border-top:1px solid #eee8f8;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
-.now .nav span{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 10.5px/1 var(--sans);color:#9a93ad;width:64px}
+.now .nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #eee8f8;display:grid;grid-template-columns:repeat(5,1fr);align-items:start;justify-items:center;padding:12px 8px 0}
+.now .nav span{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11px/1 var(--sans);color:#9a93ad;white-space:nowrap}.now .nav svg{width:24px;height:24px;display:block}
 .now .nav span.on{color:#4b2fa6}
-.now .nav .mid{margin-top:-30px}
-.now .nav .mid u{width:58px;height:58px;border-radius:50%;background:#5b3cc4;display:grid;place-items:center;box-shadow:0 10px 20px -6px rgba(91,60,196,.6);border:4px solid #fff}
+.now .nav .mid{margin-top:-28px;height:60px}
+.now .nav .mid u{width:56px;height:56px;border-radius:50%;background:#5b3cc4;display:grid;place-items:center;box-shadow:0 10px 20px -6px rgba(91,60,196,.6);border:4px solid #fff}
 
 /* Annotation pins (deck slide 7, prototype "annotate" toggle) */
 .ann [data-pin]{position:relative}

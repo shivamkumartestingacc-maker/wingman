@@ -39,7 +39,7 @@ ${sb}
     <p><span data-pin="3">We'd love to meet you first.</span></p>
     <p style="margin-top:6px"><span data-pin="4">Start with a 30-minute video session</span> with your <span data-pin="2">Wingmate</span>.</p>
     <div class="aud">
-      <span class="av"></span>
+      <span class="av"><svg viewBox="0 0 40 40" width="100%" height="100%"><defs><linearGradient id="avg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#f4a58a"/></linearGradient></defs><rect width="40" height="40" fill="url(#avg)"/><path d="M4 40c1-8 7-12 16-12s15 4 16 12z" fill="#3b2283"/><rect x="17" y="21" width="6" height="8" rx="3" fill="#e8a285"/><path d="M11 20c-1-9 4-14 10-14s10 5 8 14c-1-5-3-7-9-7s-8 2-9 7z" fill="#2a1a3d"/><ellipse cx="20" cy="19" rx="7" ry="8" fill="#f3bfa3"/><path d="M12 19c0-8 4-11 9-11s8 3 7 9c-2-4-5-5-9-5s-6 3-7 7z" fill="#2a1a3d"/><circle cx="17.3" cy="19" r=".9" fill="#2a1a3d"/><circle cx="22.7" cy="19" r=".9" fill="#2a1a3d"/><path d="M17.5 23c1.5 1.4 3.5 1.4 5 0" stroke="#b5523f" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span>
       <div class="pill" data-pin="5"><span class="pl">${ico.play}</span><div><em>Hear from them</em></div><div class="wave">${wave}</div><time>0:46</time></div>
     </div>
     <div class="pay"><b data-pin="6" class="pl-l">₹299</b><button>Choose a time</button></div>
@@ -47,8 +47,8 @@ ${sb}
   <a class="lnk"><span data-pin="7">What is a Know Yourself Session?</span></a>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
-    <span>${ico.heart('#9a93ad').replace(/16/g,'22')}Matches</span>
-    <span class="mid"><u>${ico.mail('#fff').replace(/16/g,'24')}</u></span>
+    <span>${ico.heart('#9a93ad')}Matches</span>
+    <span class="mid"><u>${ico.mail('#fff')}</u></span>
     <span>${ico.wave('#9a93ad')}My Waves</span>
     <span>${ico.user('#9a93ad')}Profile</span>
   </nav>
