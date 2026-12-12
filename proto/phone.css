@@ -759,3 +759,13 @@
 .hn .hm-lt .hm-e{flex:0 0 160px}
 .hn .hm-lt .hm-row{gap:10px;justify-content:center}
 .hn .hm-lt .hm-row{justify-content:flex-start}
+
+/* Letters v4: text on envelopes, attached to the card above, simple shadow */
+.hn .hm-d.gc{margin-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 3px 8px rgba(0,0,0,.14);position:relative;z-index:2}
+.hn .hm-lt{margin-top:0;border-radius:0 0 20px 20px;padding-top:18px;box-shadow:0 0 0 1px #ececf1}
+.hn .hm-lt .hm-env{position:relative}
+.hn .hm-lt .hm-q{position:absolute;left:14px;right:14px;top:55%;margin:0;text-align:center;font:400 17px/1.05 "Instrument Serif",serif;color:#6b4a1f;letter-spacing:-.005em}
+.hn .hm-lt .hm-n{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291}
+.hn .hm-lt .hm-q{background:none;box-shadow:none;height:auto;padding:0;border-radius:0;transform:none!important;top:56%;font-size:16.5px}
+.hn .hm-lt .hm-e:hover .hm-q{transform:none}
+.hn .hm-lt .hm-q{top:52%;font-size:16px}.hn .hm-lt .hm-n{bottom:7%}
