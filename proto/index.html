@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A Figma-style pannable and zoomable canvas for a dating app redesign. Each flow is a row of phone screens left to right, new flows stack downward, and an animated prototype player sits at the top. Text on placeholder screens can be edited and the edits carry into the case study deck. A viewer mode hides the controls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;600&family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="phone.css">
 <style>
@@ -110,6 +110,7 @@ function go(i,dir){
 const step=d=>go(st.i+d,d);
 function play(on){st.playing=on;clearInterval(st.t);if(on)st.t=setInterval(()=>step(1),3000);$('pl').textContent=on?'Pause':'Play'}
 world.addEventListener('click',e=>{
+  const dg=e.target.closest('#player [data-go]');if(dg){const j=PS.indexOf(dg.dataset.go);if(j>=0)return go(j,j>st.i?1:-1)}
   if(e.target.closest('#pl'))return play(!st.playing);
   if(e.target.closest('#pn'))return step(1);
   if(e.target.closest('#pp'))return step(-1);

@@ -103,6 +103,11 @@ ${sb}
   <div class="foot"><small class="sy-tap">Tap to see how they met</small><button class="hbtn lt">Get my letter</button></div>
 </div>`;
 
+const AP=(typeof location!=='undefined'&&location.pathname.includes('/proto/'))?'lt/':'proto/lt/';
+const STO=[
+ {a:'Meera',b:'Karan',c:'Pune',cap:'Matched on the first letter',t1:'Meera is warm and direct, and slow to trust. She plans Sundays around family and wants someone who stays calm in a disagreement.',t2:'Karan is steady and funny. He says what he means, cooks on Sundays and wants a home that feels easy.',end:'Together 8 months.'},
+ {a:'Aditi',b:'Rohan',c:'Bengaluru',cap:'From a letter to coffee',t1:'Aditi is curious and driven. She needs someone who cheers for her work and is happy to travel without a plan.',t2:'Rohan is patient and ambitious. He likes slow mornings, long walks and a partner with big plans.',end:'Together 5 months.'},
+ {a:'Neha',b:'Vikram',c:'Jaipur',cap:'Same values, first try',t1:'Neha values stability. She wants a family soon and a partner who shows up, every time.',t2:'Vikram is calm and dependable. He is ready to settle down and wants someone who knows what she wants.',end:'Together 10 months.'}];
 const lt=(n,k,t,tags)=>`<div class="lt-c"><div class="lt-w"><span class="lt-a">${n[0]}</span><div><b>${n}'s letter</b><small>${k}</small></div></div><p>${t}</p><div class="lt-t">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
 const letters = `
 ${sb}
@@ -118,29 +123,27 @@ ${sb}
   <div class="foot"><button class="hbtn">Write mine · ₹299</button></div>
 </div>`;
 
+const jStory=(x,i)=>`<div class="jr">
+  <div class="jr-who"><div class="jx-dots">${[0,1,2].map(n=>`<i${n===i?' class="on"':''}></i>`).join('')}</div><b>${x.a} &amp; ${x.b}</b><small>${x.c} · illustrative</small></div>
+  <div class="jr-in">
+    <div class="jl jl1"><div class="jp"><small>A LETTER</small><h4>About ${x.a}</h4><p>${x.t1}</p><em>Her Wingmate</em><i class="jst">♥</i></div></div>
+    <div class="jn jn1"><svg viewBox="0 0 60 40" width="54" height="36"><path d="M4 6c14 2 30 10 40 26" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round"/><path d="M36 30l9 4 1-10" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Her Wingmate wrote this after one 30-min call</span></div>
+    <div class="jn jn2"><span>Matched with his letter at 12:00 PM</span><svg viewBox="0 0 60 40" width="54" height="36"><path d="M56 6C42 8 26 16 16 32" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round"/><path d="M24 30l-9 4-1-10" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="jl jl2"><div class="jp"><small>A LETTER</small><h4>About ${x.b}</h4><p>${x.t2}</p><em>His Wingmate</em><i class="jst">♥</i></div></div>
+    <h3 class="jt">They started chatting.</h3>
+    <img class="ji" src="${AP}phones.jpg" alt="">
+    <h3 class="jt">Two days later, a date was fixed.</h3>
+    <img class="ji tall" src="${AP}dinner.jpg" alt="">
+    <h3 class="jt big">${x.end}</h3>
+  </div>
+  <div class="jr-env"><img src="${AP}envb.jpg" alt=""></div>
+</div>`;
 const journey = `
 ${sb}
-<div class="body jr">
-  <div class="sy-seg"><i class="d"></i><i class="d"></i><i class="on"></i><i></i></div>
-  <div class="jr-s jr-1">
-    <div class="jr-env"><img src="${envImg}" alt=""><i class="jr-fl"></i></div>
-    <div class="jr-l"><small>From Meera's letter</small><p>Warm, direct, slow to trust. She wants someone who stays calm in a disagreement.</p></div>
-    <small class="jr-hint">Scroll</small>
-  </div>
-  <div class="jr-s jr-2">
-    <h3>Matched with Karan's letter</h3>
-    <div class="jr-pair"><div class="jr-p a"><small>Meera</small>Calm in a disagreement</div><span class="jr-h">${ico.heart('#c2305a')}</span><div class="jr-p b"><small>Karan</small>Says what he means</div></div>
-    <div class="sy-chips"><span>Calm</span><span>Family first</span><span>Slow Sundays</span><span>Honest</span></div>
-    <p class="jr-c">Vibes in common</p>
-  </div>
-  <div class="jr-s jr-3">
-    <ol class="jr-tl"><li><i></i><b>Letters swap at 12:00 PM</b></li><li><i></i><b>2 days of private chat</b></li><li><i></i><b>They meet for a coffee</b></li></ol>
-    <div class="jr-cf"><span class="jr-av">M</span>${cup.replace(/30/g,'34')}<span class="jr-av k">K</span><em>Illustrative</em></div>
-  </div>
-  <div class="jr-s jr-4">
-    <h2 class="sy-q">"That's exactly me." Together 8 months.</h2>
-    <button class="hbtn">Get my letter</button>
-  </div>
+<div class="body jx">
+  <span class="jx-x" data-go="home-new">✕</span>
+  <div class="jx-row">${STO.map(jStory).join('')}</div>
+  <div class="jx-cta"><button class="hbtn jx-b" data-go="wingmate">Get my letter drafted · ₹299</button><small>Swipe for more stories</small></div>
 </div>`;
 
 const wingmate = `
@@ -208,29 +211,19 @@ ${sb}
 const cal = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b2640a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>`;
 const homeNew = `
 ${sb}
-<div class="body hh">
-  <div class="top"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
-  <h1 class="hh-h" data-pin="7">A little help<br>in finding <span class="hh-l">love.</span></h1>
-  <p class="hh-s">Real letters. A Wingmate by your side.</p>
-  <div class="hh-hero">
-    <div class="hh-sky" data-pin="1">
-      <i class="r1"></i><i class="r2"></i><i class="r3"></i>
-      <img class="hh-env" src="${envImg}" alt="">
-      <span class="fl f1"><img src="${advImg}" alt=""></span>
-      <span class="fl f2 rose">${ico.heart('#c2305a')}</span>
-      <span class="fl f3 amb">${cal}</span>
-      <span class="fl f4 grn">${tick}</span>
-      <span class="hh-ill">Illustrative</span>
+<div class="body hm">
+  <div class="top" data-pin="8"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
+  <div class="hm-sc">
+    <div data-pin="5">${prog(0)}</div>
+    <div class="hm-d">
+      <div class="hm-dh"><h2>Draft your letter</h2><small data-pin="2">with your Wingmate, a relationship expert</small></div>
+      <!--hero--><div class="hm-img" data-pin="1"><img src="${AP}draft.png" alt=""></div><!--/hero-->
+      <div class="hm-pr" data-pin="3"><div class="hm-p"><b>₹299</b><small>one time</small></div><ul><li>${tick}30-min video call</li><li>${tick}Your letter, written for you</li><li>${tick}Matches at 12:00 PM</li><li data-pin="4">${shield}Money back if no call</li></ul></div>
+      <button class="hbtn hm-b" data-pin="6" data-go="wingmate">Draft my letter · ₹299</button>
     </div>
-    <div class="hh-ft" data-pin="2"><b>Draft your letter with your Wingmate</b><small>A relationship expert · one 30-min call</small></div>
+    <h3 class="hm-sh">Success letters and stories</h3>
+    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><img src="${envImg}" alt=""><span>${x.cap}</span></div>`).join('')}</div>
   </div>
-  <div class="hh-pr" data-pin="3">
-    <div class="hh-p"><b>₹299</b><small>One-time, lifetime access</small></div>
-    <ul><li>${tick}Matched with real people</li><li>${tick}30-min guided video call</li><li>${tick}Money-back if no call</li></ul>
-  </div>
-  <button class="hbtn hh-b" data-pin="6">Find your Wingmate <span>›</span></button>
-  <div class="hh-r" data-pin="4">${shield}<span>Call doesn’t happen? <u>Get your money back.</u></span></div>
-  <div class="hh-pgw" data-pin="5">${prog(0)}</div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
     <span>${ico.heart('#9a93ad')}Matches</span>
@@ -241,10 +234,10 @@ ${sb}
 </div>`;
 
 
-const hv=(hero)=>homeNew.replace(/<div class="hh-hero">[\s\S]*?(?=<div class="hh-pr")/,hero).replace(/<div class="hh-pgw"[^>]*>[\s\S]*?<\/div>\s*(?=<nav)/,'').replace(/ data-pin="\d"/g,'');
-const homeV2=hv(`<div class="hh-hero v2"><div class="lt-c"><div class="lt-w"><span class="lt-a">M</span><div><b>Meera's letter</b><small>Illustrative</small></div></div><p>Warm, direct, slow to trust. She wants someone who stays calm in a disagreement.</p><div class="lt-t"><span>Calm</span><span>Direct</span></div></div><div class="hh-ft"><b>Read the letter your Wingmate writes</b><small>One 30-min call</small></div></div>`);
-const homeV3=hv(`<div class="hh-hero v3"><img src="${advImg}" alt=""><div class="hh-ft"><b>Meet your Wingmate</b><small>A relationship expert in human behaviour and emotion</small></div></div>`);
-const homeV4=hv(`<div class="hh-hero v4"><div class="v4-in">${shield.replace(/14/g,'34')}<b>Money back if the call doesn't happen</b></div><div class="hh-ft"><b>Draft your letter with your Wingmate</b><small>A relationship expert · one 30-min call</small></div></div>`);
+const hv=(hero)=>homeNew.replace(/<!--hero-->[\s\S]*?<!--\/hero-->/,hero).replace(/ data-pin="\d"/g,'');
+const homeV2=hv(`<div class="hm-img v2"><div class="jp"><small>A LETTER</small><h4>About Meera</h4><p>Warm and direct, slow to trust. Wants someone who stays calm in a disagreement.</p></div></div>`);
+const homeV3=hv(`<div class="hm-img v3"><img src="${advImg}" alt=""><b>Meet your Wingmate</b></div>`);
+const homeV4=hv(`<div class="hm-img v4">${shield.replace(/14/g,'34')}<b>Money back if the call doesn't happen</b></div>`);
 
 /* Placeholder: screen name, one-line intent, and the content blocks it must carry. */
 const ghost = (tag,title,intent,blocks,cta) => `
@@ -269,7 +262,7 @@ window.W = {
     'home-v4':{name:'Home · V4 guarantee-first',kind:'hn',html:homeV4,note:'Not chosen. Kept as a line by the price.'},
     'story':{name:'Story · tap-through',kind:'hn sy',html:story,note:'Illustrative story. Replace with real, consented stories.'},
     'letters':{name:'Sample letters',kind:'hn',html:letters,note:'Proof before price. Three illustrative letters, swipeable.'},
-    'journey':{name:'Letter to date · scroll',kind:'hn sy',html:journey,note:'Letter opens, matches a second letter, vibes in common, 2 days of chat, coffee. Illustrative.'},
+    'journey':{name:'Letter opens · scroll',kind:'hn jxk',html:journey,note:'Letter opens, matches a second letter, vibes in common, 2 days of chat, coffee. Illustrative.'},
     'wingmate':{name:'Wingmate · sheet',kind:'hn',html:wingmate,note:'Who, how the call goes, and the not-approved case, before any payment.'},
     'slot':{name:'Pick a time',kind:'hn',html:slot,note:'Commitment before cost.'},
     'pay':{name:'Confirm · ₹299',kind:'hn',html:pay,note:'Risk reversal next to the button.'},
@@ -277,7 +270,7 @@ window.W = {
   },
   flows:{
     current:{name:'Current flow',steps:['home-now']},
-    proposed:{name:'Proposed flow',steps:['onb','home-new','letters','journey','wingmate','slot','pay','booked']}
+    proposed:{name:'Proposed flow',steps:['onb','home-new','journey','wingmate','slot','pay','booked']}
   },
   /* Phone shell around any screen markup. */
   frame:inner=>`<div class="shell"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><div class="bz"><div class="vp"><div class="isl"></div>${inner}</div></div></div>`,

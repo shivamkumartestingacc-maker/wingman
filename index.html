@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A product design case study deck about reducing the drop-off at a dating app's paid first-session screen. Scroll through slides covering the problem, a user storyboard, flow review, barriers, hypotheses and tests, an annotated recreation of the current home screen, design decisions and measurement. White minimal slides with serif headlines and phone mock-ups; links to a separate prototype mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;600&family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="proto/phone.css">
 <style>
@@ -160,6 +160,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 /* annotated home (notes + leader lines) */
 .ann8{position:absolute;inset:0}
+.jrow{display:flex;gap:56px;justify-content:center;margin-top:22px}.jrow>div{display:grid;justify-items:center;gap:10px;width:290px;text-align:center}
+.jrow .ot{width:auto;display:inline-block;padding:4px 12px}.jrow p{margin:0;font-size:14.5px;line-height:1.4;color:var(--grey)}
 .mstrip{position:absolute;left:140px;right:140px;bottom:24px;display:flex;gap:16px}
 .mstrip span{flex:1;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.35;color:var(--grey)}.mstrip b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
 .sp3{display:flex;gap:70px;justify-content:center;margin-top:34px}.sp3>div{display:grid;justify-items:center;gap:12px;width:300px;text-align:center}
@@ -361,7 +363,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
       <div class="hl3">
         <div><span class="ot">Prompt</span><h3>Draft your letter with your Wingmate</h3><p>The ask is the letter. The 30-minute call is how it gets written.</p></div>
         <div><span class="ot">Price</span><h3>₹299, with everything it buys</h3><p>One time, lifetime access, a guided call, money back if the call doesn't happen.</p></div>
-        <div><span class="ot">Progress</span><h3>A few steps to your first date</h3><p>Your call, letter, match, first date. Step 1 is the only thing between you and the rest.</p></div>
+        <div><span class="ot">Progress</span><h3>A few steps to your first date</h3><p>Your call, letter, match, first date. Shown first.</p></div>
+        <div><span class="ot">Proof</span><h3>Success letters, sealed</h3><p>Three envelopes with a short hook each. Tap one to open it.</p></div>
       </div>
     </div>
   </div>
@@ -369,17 +372,12 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 <!-- letters + journey -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Proof</b> <span>·</span> illustrative content</p>
-  <div class="row" style="gap:50px;align-items:center;margin-top:6px">
-    <div class="dev" data-screen="letters" style="--s:.64;flex:none"></div>
-    <div class="dev" data-screen="journey" style="--s:.64;flex:none"></div>
-    <div class="col">
-      <h2>See a letter, then <em>what it led to</em></h2>
-      <div class="hl3">
-        <div><h3>Sample letters</h3><p>Swipe real-looking examples of what the Wingmate writes.</p></div>
-        <div><h3>The letter opens</h3><p>Then it matches a second letter, shows the vibes in common, two days of chat, a coffee.</p></div>
-      </div>
-    </div>
+  <p class="k"><b>The letter opens</b> <span>·</span> scroll-led, illustrative stories</p>
+  <h2>Tap a sealed letter, <em>scroll the story out</em></h2>
+  <div class="jrow">
+    <div><div class="dev" data-screen="journey" data-scroll="0" style="--s:.56"></div><span class="ot">1</span><p>The envelope opens. Her letter rises out, with a note: written after one call.</p></div>
+    <div><div class="dev" data-screen="journey" data-scroll="380" style="--s:.56"></div><span class="ot">2</span><p>His letter follows. Arrow: matched at 12:00 PM.</p></div>
+    <div><div class="dev" data-screen="journey" data-scroll="900" style="--s:.56"></div><span class="ot">3</span><p>They chat, a date is fixed. Swipe for more stories, close to go back.</p></div>
   </div>
 </div></div></section>
 
@@ -400,7 +398,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <div class="ahd"><p class="k"><b>Psychology levers</b></p><h2>What the new Home <em>leans on</em></h2></div>
 <div class="dev" data-screen="home-new" style="--s:.62"></div>
 <svg width="1600" height="900"><defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
-<div class="note ok" data-n="7" data-side="L" style="left:140px;top:200px"><b>Leads with the result</b><em>Outcome framing</em><br>Reflects: a better life, not a process card.</div><div class="note ok" data-n="2" data-side="L" style="left:140px;top:420px"><b>A named expert</b><em>Authority</em><br>Reflects: credibility. Who it is, up front.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:640px"><b>Four steps to a date</b><em>Endowed progress</em><br>Reflects: momentum. Step 1 already in view.</div><div class="note ok" data-n="1" data-side="R" style="left:1100px;top:230px"><b>A real letter is the hero</b><em>Social proof</em><br>Reflects: trust. Evidence before the price.</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:430px"><b>₹299, with what it buys</b><em>Value framing</em><br>Reflects: fair price. One time, lifetime.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:640px"><b>Money back if no call</b><em>Risk reversal</em><br>Reflects: safety, right by the button.</div>
+<div class="note ok" data-n="7" data-side="L" style="left:140px;top:640px"><b>Sealed success letters</b><em>Curiosity</em><br>Reflects: real outcomes you want to open.</div><div class="note ok" data-n="2" data-side="L" style="left:140px;top:420px"><b>"With your Wingmate"</b><em>Authority</em><br>Reflects: a relationship expert writes it.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:200px"><b>Four steps to a date</b><em>Endowed progress</em><br>Reflects: momentum. Step 1 already in view.</div><div class="note ok" data-n="1" data-side="R" style="left:1100px;top:230px"><b>A real letter is the hero</b><em>Social proof</em><br>Reflects: trust. Evidence before the price.</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:430px"><b>₹299, with what it buys</b><em>Value framing</em><br>Reflects: fair price. One time, lifetime.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:640px"><b>Money back if no call</b><em>Risk reversal</em><br>Reflects: safety, right by the button.</div>
 </div></div></div></section>
 
 
@@ -408,7 +406,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Decisions</b> <span>·</span> Home</p>
   <h2>Four Home options, <em>one leads</em></h2>
-  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Story-led</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V2</span><b>Letter-first</b><em class="chip v">Not shown</em></div><small>Abstract without the match. Kept inside the story.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Wingmate-first</b><em class="chip v">Merged</em></div><small>Trust in a person. Kept as a strip.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v4" style="--s:.6"></div><div class="hvt"><span class="ot">V4</span><b>Guarantee-first</b><em class="chip v">Merged</em></div><small>One fear only. Kept as a line by the price.</small></div></div>
+  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V2</span><b>Letter-first</b><em class="chip v">Not shown</em></div><small>Abstract without the match. Kept inside the story.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Wingmate-first</b><em class="chip v">Merged</em></div><small>Trust in a person. Kept as a strip.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v4" style="--s:.6"></div><div class="hvt"><span class="ot">V4</span><b>Guarantee-first</b><em class="chip v">Merged</em></div><small>One fear only. Kept as a line by the price.</small></div></div>
   <p class="foot">Also tried: Free sample letter (later), Audio intro (rejected, can't be skimmed). Hover a screen to open it.</p>
 </div></div></section>
 
@@ -428,7 +426,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <div class="ahd"><p class="k"><b>Measurement</b></p><h2>What we track, <em>and where</em></h2></div>
 <div class="dev" data-screen="home-new" style="--s:.58;translate:-50% -47%"></div>
 <svg width="1600" height="900"><defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
-<div class="note ok" data-n="7" data-side="L" style="left:140px;top:190px"><b>home_viewed</b><em>Denominator</em><br>Everyone who lands on Home. Base for every rate.</div><div class="note ok" data-n="1" data-side="L" style="left:140px;top:370px"><b>letter_card_tapped</b><em>Proof</em><br>Do people open the letter? Tap rate → paid rate.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:560px"><b>steps_seen</b><em>Clarity</em><br>Scroll depth to the steps. Does seeing them lift taps?</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:190px"><b>price_variant</b><em>A/B test</em><br>₹199 vs ₹299, 50/50. Watch tap rate → paid rate, then show-ups and approval.</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:390px"><b>cta_tapped</b><em>Intent</em><br>Find your Wingmate taps ÷ home views. Our lead number.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:570px"><b>refund_seen</b><em>Risk</em><br>Does the refund line move taps? With vs without.</div>
+<div class="note ok" data-n="8" data-side="L" style="left:140px;top:190px"><b>home_viewed</b><em>Denominator</em><br>Everyone who lands on Home. Base for every rate.</div><div class="note ok" data-n="7" data-side="L" style="left:140px;top:560px"><b>story_opened</b><em>Proof</em><br>Taps on a sealed letter. Do openers book more?</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:370px"><b>steps_seen</b><em>Clarity</em><br>Scroll depth to the steps. Does seeing them lift taps?</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:190px"><b>price_variant</b><em>A/B test</em><br>₹199 vs ₹299, 50/50. Watch tap rate → paid rate, then show-ups and approval.</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:570px"><b>cta_tapped</b><em>Intent</em><br>Find your Wingmate taps ÷ home views. Our lead number.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:390px"><b>refund_seen</b><em>Risk</em><br>Does the refund line move taps? With vs without.</div>
 <div class="mstrip"><span><b>Primary</b>Home view → paid booking · about 10% today, target 15% (assumption)</span><span><b>Funnel</b>Home view → CTA tap → slot held → paid</span><span><b>Guardrails</b>Show-up, approval, post-call satisfaction</span></div>
 </div></div></div></section>
 
@@ -502,6 +500,7 @@ function drawAnn(){
     });
   });});
 }
+addEventListener('load',()=>document.querySelectorAll('.dev[data-scroll]').forEach(d=>{const j=d.querySelector('.jr');if(j)j.scrollTop=+d.dataset.scroll}));
 drawAnn();addEventListener('resize',()=>requestAnimationFrame(drawAnn));
 if(document.fonts)document.fonts.ready.then(drawAnn);
 
@@ -511,7 +510,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','New Home','Letters & journey','Prototype','Psychology levers','Home decisions','Slot & pay','Measurement','What\'s next','Thank you'];
+const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','New Home','Letter opens','Prototype','Psychology levers','Home decisions','Slot & pay','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
