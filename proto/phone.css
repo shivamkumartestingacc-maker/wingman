@@ -276,3 +276,22 @@
 .hn .nav span.on{color:#5b3cc4;font-weight:700}
 .hn .nav span.on svg{stroke:#5b3cc4;fill:#5b3cc4;stroke-width:2}
 .hn .nav .mid{color:#9a95a6;font-weight:500}.hn .nav .mid svg{stroke:#9a95a6;stroke-width:1.5}
+/* Gradient icon badges (tab bar + header) */
+.hn .nav{height:92px}
+.hn .nav span{gap:4px}
+.hn .nav svg{box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:50%;stroke-width:1.8;fill:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 4px 10px -5px rgba(60,40,120,.45)}
+.hn .nav span:nth-child(1) svg{background:linear-gradient(160deg,#efe6ff,#c9b4f7);stroke:#5b3cc4;fill:#5b3cc4}
+.hn .nav span:nth-child(2) svg{background:linear-gradient(160deg,#ffe9ee,#fab3c6);stroke:#c2305a}
+.hn .nav span:nth-child(3) svg{background:linear-gradient(160deg,#fdf1c9,#f0c264);stroke:#b2640a}
+.hn .nav span:nth-child(4) svg{background:linear-gradient(160deg,#e3f1ff,#a6cdf6);stroke:#2a6db5}
+.hn .nav span:nth-child(5) svg{background:linear-gradient(160deg,#dcf6e8,#9bdbb9);stroke:#1f8a5b}
+.hn .nav span.on svg{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 0 4px rgba(123,92,224,.18),0 6px 12px -4px rgba(91,60,196,.55)}
+.hn .nav span:not(.on){color:#8f8aa0}
+.hn .nav .mid svg{stroke:#b2640a;stroke-width:1.8}
+.hn .top .ic{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 6px 14px -6px rgba(60,40,120,.4)}
+.hn .top .ic:first-child{background:linear-gradient(160deg,#efe6ff,#cdbbf7)}
+.hn .top .ic:first-child svg{stroke:#5b3cc4}
+.hn .top .ic:last-child{background:linear-gradient(160deg,#fdf1c9,#f0c264)}
+.hn .top .ic:last-child svg{stroke:#b2640a}
+.hn .pg-c:nth-child(3) .pg-t{background:linear-gradient(160deg,#ffe9ee,#fab3c6)}
+.hn .pg-c:nth-child(3) .pg-t svg{stroke:#c2305a}
