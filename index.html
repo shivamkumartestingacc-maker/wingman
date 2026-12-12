@@ -569,13 +569,13 @@ async function loop(){run=true;
   const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px;transform-origin:0 0`;
   const paper=(x,y,r,c)=>`<g transform="rotate(${r} ${x+95} ${y+75})"><rect x="${x}" y="${y}" width="190" height="150" rx="4" fill="${c}"/><g stroke="#b58f62" stroke-width="2" stroke-linecap="round"><path d="M${x+18} ${y+34}h110M${x+18} ${y+54}h140M${x+18} ${y+74}h100"/></g></g>`;
   const q=card.querySelector('.hm-q').textContent,nm=card.querySelector('.hm-n').innerHTML;
-  fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl"></g>${W.env.F}</svg><div class="fq" style="position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;transform:scale(${1/s0});transform-origin:0 0"><p style="position:absolute;left:14px;right:14px;top:38%;margin:0;text-align:center;font:400 16px/1.05 'Instrument Serif',serif;color:#6b4a1f">${q}</p><small style="position:absolute;left:0;right:0;bottom:9%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291">${nm}</small></div>`;
+  fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl"></g>${W.env.F}</svg><div class="fq" style="position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;transform:scale(${1/s0});transform-origin:0 0"><p style="position:absolute;left:14px;right:14px;top:50%;margin:0;text-align:center;font:400 16px/1.05 'Instrument Serif',serif;color:#6b4a1f">${q}</p><small style="position:absolute;left:0;right:0;bottom:8%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291">${nm}</small></div><div class="fx" style="position:absolute;left:0;right:0;top:99%;height:24%;background:#e5dac0;border-radius:0 0 8px 8px"></div>`;
   ph0.appendChild(fly);
   const N=70,D=1500,kf=[],tx=p.x-FL,ty=p.y-FT,BX=W0*.07,BY=H0*.2;
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   for(let i=0;i<=N;i++){const t=i/N,e=ez(t),u=4*e*(1-e);kf.push({transform:`translate(${tx*(1-e)+BX*u}px,${ty*(1-e)-BY*u}px) scale(${s0+(1-s0)*e})`,offset:t})}
   card.style.visibility='hidden';
-  fly.querySelector('.fq').animate([{opacity:1},{opacity:0}],{duration:D*.25,easing:'ease-out',fill:'forwards'});
+  fly.querySelector('.fx').animate([{opacity:1},{opacity:0}],{duration:D*.3,fill:'forwards'});fly.querySelector('.fq').animate([{opacity:1},{opacity:0}],{duration:D*.25,easing:'ease-out',fill:'forwards'});
   const part=(q,from,to,t0,t1)=>fly.querySelector(q).animate([{transform:from},{transform:to}],{duration:D*(t1-t0),delay:D*t0,easing:E,fill:'both'});
   part('.fc','scaleY(1)','scaleY(0)',.3,.6);part('.fo','scaleY(0)','scaleY(1)',.5,.8);
   await fly.animate(kf,{duration:D,easing:'linear',fill:'forwards'}).finished;

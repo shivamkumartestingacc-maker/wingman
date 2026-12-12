@@ -788,3 +788,11 @@
 .hn .jr-who{background:linear-gradient(#000 84%,transparent);padding-bottom:30px;margin-bottom:-14px}
 /* items appear only at the envelope mouth */
 .hn .jr{-webkit-mask-image:linear-gradient(#000 0,#000 68%,transparent 70%);mask-image:linear-gradient(#000 0,#000 68%,transparent 70%)}
+/* letter cards: taller, body continues down, soft band behind quote + names */
+.hn .hm-lt .hm-env{aspect-ratio:360/372;border-radius:0 0 14px 14px;background:linear-gradient(#e5dac0 0%,#e5dac0 100%);overflow:visible}
+.hn .hm-lt .hm-env>svg{height:auto;aspect-ratio:360/300;inset:0 0 auto 0;border-radius:8px 8px 0 0}
+.hn .hm-lt .hm-env::before{content:"";position:absolute;left:8%;right:8%;top:46%;height:44%;border-radius:50%;background:#f4ecd8;filter:blur(14px);opacity:.95;z-index:1}
+.hn .hm-lt .hm-q{z-index:2;top:50%;font-size:16px}
+.hn .hm-lt .hm-n{z-index:2;bottom:8%}
+.hn .hm-lt .hm-env{background:linear-gradient(transparent 80%,#e5dac0 80%)}
+.hn .hm-lt .hm-row{margin-top:-24px}
