@@ -565,21 +565,17 @@ async function loop(){run=true;
   const E='cubic-bezier(.65,0,.35,1)';
   ov.animate([{opacity:0},{opacity:1}],{duration:700,easing:E,fill:'forwards'});
   clue.remove();
-  const FW=W0*1.12,FH=FW*320/360,FL=-W0*.06,FT=H0+6-FH,s0=p.w/FW;
+  const FW=W0*1.12,FH=FW*300/360,FL=-W0*.06,FT=H0+6-FH,s0=p.w/FW;
   const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px`;
   const paper=(x,y,r,c)=>`<g transform="rotate(${r} ${x+95} ${y+75})"><rect x="${x}" y="${y}" width="190" height="150" rx="4" fill="${c}"/><g stroke="#b58f62" stroke-width="2" stroke-linecap="round"><path d="M${x+18} ${y+34}h110M${x+18} ${y+54}h140M${x+18} ${y+74}h100"/></g></g>`;
-  fly.innerHTML=`<svg viewBox="0 0 360 320"><defs><linearGradient id="fe1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3cc4"/><stop offset="1" stop-color="#9a7cff"/></linearGradient><linearGradient id="fe2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2fa6"/><stop offset="1" stop-color="#6a4ae0"/></linearGradient></defs><rect y="130" width="360" height="190" rx="10" fill="#1e1347"/><path class="fo" d="M0 130L180 18L360 130z" fill="#3a2680"/><g class="fl">${paper(80,70,5,'#d9bd92')}${paper(40,60,-4,'#e2c8a0')}</g><path d="M0 130L180 236L360 130V320H0z" fill="url(#fe1)"/><path d="M0 320L150 214M360 320L210 214" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><g class="fc"><path d="M0 130L180 236L360 130z" fill="url(#fe2)"/><circle cx="180" cy="222" r="15" fill="#fff"/><path d="M180 229c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10z" fill="#5b3cc4"/></g></svg>`;
-  const cr=card.cloneNode(true);cr.className='hm-env ovc2';cr.style.cssText=`position:absolute;left:0;top:0;width:${p.w}px;translate:none;margin:0;z-index:42;transform-origin:0 0;filter:none`;
-  ph0.appendChild(fly);ph0.appendChild(cr);
+  fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl">${paper(80,40,5,'#d9bd92')}${paper(50,30,-4,'#e2c8a0')}</g>${W.env.F}</svg>`;
+  ph0.appendChild(fly);
   const tx=p.x-FL,ty=p.y+p.h-FH*s0-FT,cx=(tx*.35)-70,cy=ty*.4,N=30,D=1500,kf=[];
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,x=u*u*tx+2*u*t*cx,y=u*u*ty+2*u*t*cy,sc=s0+(1-s0)*t;kf.push({transform:`translate(${x}px,${y}px) scale(${sc})`,offset:i/N})}
   card.style.visibility='hidden';
-  const ch=p.w*84/120,cEnd=(FW)/(120/84),cs=FW/p.w;
-  const kc=[];for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,sx=p.x,sy=p.y,ex=FL,ey=H0+6-cEnd*1;const x=u*u*sx+2*u*t*(sx*.3-70+ex*.2)+t*t*ex,y=u*u*sy+2*u*t*(sy*.4)+t*t*ey,sc=1+(cs-1)*t;kc.push({transform:`translate(${x}px,${y}px) scale(${sc})`,opacity:t<.55?1:Math.max(0,1-(t-.55)/.3),offset:i/N})}
-  cr.animate(kc,{duration:D,easing:'linear',fill:'forwards'});fly.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:D,fill:'both'});
   const part=(q,from,to,t0,t1)=>fly.querySelector(q).animate([{transform:from},{transform:to}],{duration:D*(t1-t0),delay:D*t0,easing:E,fill:'both'});
-  part('.fc','scaleY(1)','scaleY(0)',.2,.5);part('.fo','scaleY(0)','scaleY(1)',.4,.7);part('.fl','translateY(30px)','translateY(-10px)',.1,1);
+  part('.fc','scaleY(1)','scaleY(0)',.2,.5);part('.fo','scaleY(0)','scaleY(1)',.4,.7);part('.fl','translateY(120px)','translateY(0px)',.3,1);
   await fly.animate(kf,{duration:D,easing:'linear',fill:'forwards'}).finished;
   const ph=sh('journey');ph.querySelector('.jx').classList.add('pre');el.querySelector('.hm-sc').scrollTop=sv;await wait(3200);
   const jr=el.querySelector('.jr');

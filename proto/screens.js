@@ -139,8 +139,12 @@ const jStory=(x,i)=>`<div class="jr">
     <h3 class="jt big">${x.end}</h3>
   </div>
 </div>`;
-const envBack=`<svg class="jx-back" viewBox="0 0 360 320" aria-hidden="true"><rect y="130" width="360" height="190" rx="10" fill="#1e1347"/><path class="fo" d="M0 130L180 18L360 130z" fill="#3a2680"/></svg>`;
-const envFront=`<div class="jx-env"><svg viewBox="0 0 360 320" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3cc4"/><stop offset="1" stop-color="#9a7cff"/></linearGradient><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2fa6"/><stop offset="1" stop-color="#6a4ae0"/></linearGradient></defs><path d="M0 130L180 236L360 130V320H0z" fill="url(#eg)"/><path d="M0 320L150 214M360 320L210 214" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><g class="fc"><path d="M0 130L180 236L360 130z" fill="url(#ef)"/><circle cx="180" cy="222" r="15" fill="#fff"/><path d="M180 229c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10z" fill="#5b3cc4"/></g></svg><button class="hbtn jx-b2" data-go="wingmate">Get my letter drafted</button></div>`;
+const ENV_G=`<defs><linearGradient id="ev1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eddb"/><stop offset="1" stop-color="#e5dac0"/></linearGradient><linearGradient id="ev2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ccae"/><stop offset="1" stop-color="#cbbd9c"/></linearGradient></defs>`;
+const ENV_B=`<rect y="90" width="360" height="210" rx="8" fill="url(#ev2)"/><path class="fo" d="M0 90Q0 86 6 83L174 6q6-3 12 0L354 83q6 3 6 7z" fill="#e8dec5" stroke="#d6caa9" stroke-width="1.5"/>`;
+const ENV_F=`<path d="M0 90L180 196L360 90V292Q360 300 352 300H8Q0 300 0 292Z" fill="url(#ev1)"/><path d="M0 300L130 190M360 300L230 190" stroke="#d6caa9" stroke-width="2" fill="none"/><path class="fc" d="M0 90H360L194 198Q180 206 166 198Z" fill="#f7f1e1" stroke="#dcd1b4" stroke-width="1.5" stroke-linejoin="round"/>`;
+const envSvg=(mid='')=>`<svg viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_B}${mid}${ENV_F}</svg>`;
+const envBack=`<svg class="jx-back" viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_B}</svg>`;
+const envFront=`<div class="jx-env"><svg viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_F}</svg><button class="hbtn jx-b2" data-go="wingmate">Get my letter drafted</button></div>`;
 const journeyOv = `
 <div class="body jx">
   <span class="jx-bk" data-go="home-new">‹</span><span class="jx-x" data-go="home-new">✕</span>
@@ -225,7 +229,7 @@ ${sb}
       <button class="hbtn hm-b" data-pin="6" data-go="wingmate">Draft my letter</button>
     </div>
     <h3 class="hm-sh">Letters with successful relationships…</h3>
-    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env"><svg viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecda"/><stop offset="1" stop-color="#e6dcc3"/></linearGradient></defs><rect x="2" y="4" width="116" height="78" rx="2" fill="url(#cr)"/><path d="M2 82l40-34M118 82L78 48" stroke="#d9ceb4" stroke-width="1" fill="none"/><path d="M2 4h116L66 54q-6 5-12 0z" fill="#f6f0e0" stroke="#e0d6bd" stroke-width="1"/></svg></div><div class="hm-cd"><p>“${x.q}”</p><small>— ${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
+    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env">${envSvg()}</div><div class="hm-cd"><p>“${x.q}”</p><small>— ${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
   </div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
@@ -255,6 +259,7 @@ ${sb}
 </div>`;
 
 window.W = {
+  env:{G:ENV_G,B:ENV_B,F:ENV_F},
   screens:{
     'home-now':{name:'Home · current',kind:'now',html:homeNow,
       note:'Recreated from the live app. This is where 9 in 10 people stop.'},
