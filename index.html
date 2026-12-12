@@ -244,13 +244,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   </div>
 </div></div></section>
 
-<!-- 1b objective -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Objective</b></p>
-  <h2>Not retention. <em>Matches.</em></h2>
-  <p class="lede">Wingmann is an intentional exit: success means you leave with someone. That changes what a good paywall screen is.</p>
-</div></div></section>
-
 <!-- 2 -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>The problem</b></p>
@@ -520,7 +513,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Objective','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','New Home','Letters & journey','Prototype','Psychology levers','Home decisions','Slot & pay','Measurement','What\'s next','Thank you'];
+const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','New Home','Letters & journey','Prototype','Psychology levers','Home decisions','Slot & pay','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
