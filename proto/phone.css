@@ -1077,9 +1077,9 @@
 .hn .wd-gl{position:absolute;left:0;right:0;top:92px;height:340px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent,#000 25%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 25%,#000 70%,transparent)}
 .hn .wd-r{position:absolute;left:0;display:flex;gap:18px;width:max-content;animation:w3m linear infinite}
 .hn .wd-r.r1{top:0;animation-duration:70s}.hn .wd-r.r2{top:112px;animation-duration:58s;margin-left:-70px}.hn .wd-r.r3{top:224px;animation-duration:80s;margin-left:-30px}
-.hn .wg-c{width:76px;height:96px;border-radius:6px;flex:none;background:linear-gradient(160deg,rgba(150,120,255,.05),rgba(255,150,190,.02));box-shadow:inset 0 0 0 1px rgba(190,170,255,.04);padding:10px 9px;filter:blur(.4px)}
+.hn .wg-c{width:76px;height:96px;border-radius:6px;flex:none;background:linear-gradient(160deg,rgba(150,120,255,.22),rgba(255,150,190,.12));box-shadow:inset 0 0 0 1px rgba(190,170,255,.28);padding:10px 9px}
 .hn .wg-c:nth-child(odd){transform:rotate(-4deg)}.hn .wg-c:nth-child(even){transform:rotate(3deg) translateY(8px)}
-.hn .wg-c i{display:block;height:3px;border-radius:2px;background:rgba(200,185,255,.04);margin-top:8px}.hn .wg-c i:first-child{width:55%;margin-top:0}
+.hn .wg-c i{display:block;height:3px;border-radius:2px;background:rgba(200,185,255,.3);margin-top:8px}.hn .wg-c i:first-child{width:55%;margin-top:0}
 @keyframes w3N{0%,78%,100%{transform:scale(1)}86%{transform:scale(.96)}94%{transform:scale(1.02)}}
 
 /* skip + last-page label */
