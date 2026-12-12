@@ -183,9 +183,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 .hvt{display:flex;gap:8px;align-items:center}.hvt b{font-size:16px}.hvt .ot{width:auto;display:inline-block;padding:4px 10px}
 .hvimg{width:234px;height:auto;display:block}
-.pov{position:fixed;inset:0;z-index:99;background:rgba(14,10,30,.72);backdrop-filter:blur(6px);display:none;place-items:center}.pov.on{display:grid}
-.pov iframe{width:min(520px,94vw);height:94vh;border:0;border-radius:28px;background:#f4f3f8}
-.pov button{position:absolute;top:18px;right:22px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;font:600 15px var(--sans);cursor:pointer}
 button.cta{border:0;cursor:pointer;font-family:inherit}
 .hv>small{width:240px;text-align:center;font-size:10px;line-height:1.3;color:var(--grey)}
 .hv.pick .hvt b{color:#5b3cc4}
@@ -314,7 +311,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 <!-- 3 -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Storyboard</b></p>
-  <h2>The storyboard tells the <em>complete problem</em></h2>
+  <h2>What users feel about <em>Wingmann right now</em></h2>
   <div class="sb" id="sbx"></div>
 </div></div></section>
 
@@ -344,19 +341,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
     <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
     <div class="card"><span class="chip">P2</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Because of time constraints this is P2. It can be shifted further. P0 and P1 matter most right now.</p></div>
   </div>
-  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
-</div></div></section>
-
-<!-- 6 scope -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Priority &amp; scope</b></p>
-  <h2>Fix the screen where people <em>leave</em> first</h2>
-  <div class="g g3">
-    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Not-approved terms and refund shown before money.</p></div>
-  </div>
-  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
+  <div class="take"><b>Out of scope, on purpose</b>Because of time, we are solving only the high-intent, high-risk screens: Home first, then the ones around it. All other flows are kept out of scope on purpose.</div>
 </div></div></section>
 
 <!-- 8 home dissection -->
@@ -449,34 +434,22 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 <div class="mstrip"><span><b>Primary</b>Home view → paid booking · about 10% today, target 15% (assumption)</span><span><b>Funnel</b>Home view → CTA tap → slot held → paid</span><span><b>Guardrails</b>Show-up, approval, post-call satisfaction</span></div>
 </div></div></div></section>
 
-<!-- 20 next -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>What's next</b></p>
-  <h2>Ship Home first, learn, then <em>widen</em></h2>
-  <div class="g g4" id="nx4"></div>
-  <div class="take"><b>Open question</b>Is reapplying after 90 days free, or another ₹299? It changes the not-approved copy.</div>
-</div></div></section>
-
 <!-- 13 prototype reveal -->
 <section class="s"><div class="fit"><div class="stg cover">
   <p class="k"><b>Prototype</b></p>
   <div class="row">
     <div class="col">
       <h2>From a process card to a screen that shows <em>what happens</em></h2>
-      <p class="lede">Tap the new Home, open a letter, and see the Wingmate screen. All in the phone.</p>
-      <button class="cta" id="tryP" type="button">Try the prototype yourself →</button>
+      <p class="lede">Tap the new Home, open a letter and read the story. Watch it play on the After screen.</p>
     </div>
-    <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" data-screen="home-new" style="--s:.6"></div><p class="cap">After</p></div></div>
+    <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" id="autoP2" style="--s:.6"></div><p class="cap">After</p></div></div>
   </div>
 </div></div></section>
 <!-- 21 end -->
 <section class="s"><div class="fit"><div class="stg cover">
-  <h1 style="margin-top:auto">Thank you.</h1>
-  <p class="lede">The live prototype has the flow, the motion and the before and after.</p>
-  <a class="cta" href="proto/index.html" style="margin-bottom:auto">Open prototype mode →</a>
+  <h1 style="margin:auto 0">Thank you.</h1>
 </div></div></section>
 </main>
-<div class="pov" id="pov"><button type="button" id="povx">Close ✕</button></div>
 
 <nav class="rl" id="rl" aria-label="Slides"></nav>
 <nav class="nx"><button id="pv" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button><button id="nxb" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></nav>
@@ -494,13 +467,6 @@ fill('sbx',[
   ['The ask','₹299 before I\'ve seen anyone?','Home asks for a paid 30-min video call.'],
   ['Drop-off','Maybe later.','She closes the app and never returns.',1]
 ],([s,q,t,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><img src="proto/sb/${i+1}.jpg" alt=""></div><div class="tx"><small>0${i+1} · ${s}</small><b>"${q}"</b><p>${t}</p>${d?'<span class="sdp">90% stop here</span>':''}</div></div>`);
-fill('nx4',[
-  ['1 · Diagnose','Instrument Home, add the exit prompt, run 5–8 calls.'],
-  ['2 · Ship Home','Story-led Home with plain copy, behind a 50/50 flag.'],
-  ['3 · Onboarding','Four taps and reflect-back, once Home reads clean.'],
-  ['4 · Follow-ups','Real story pipeline, sample letter test, paid-session benchmark.']
-],([a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p></div>`);
-
 W.mount();
 
 /* scale the 1600x900 stage to the viewport */
@@ -538,9 +504,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const pov=$('pov');$('tryP').onclick=()=>{pov.insertAdjacentHTML('afterbegin','<iframe src="proto/play.html" title="Prototype"></iframe>');pov.classList.add('on')};
-const closeP=()=>{pov.classList.remove('on');pov.querySelector('iframe')?.remove()};$('povx').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});addEventListener('message',e=>{if(e.data==='close-proto')closeP()});
-const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','What\'s next','Try it','Thank you'];
+const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','Try it','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
@@ -552,7 +516,7 @@ $('ct').innerHTML=`<b>01</b> / ${n}`;
 }
 
 /* Auto-playing prototype on the letter slide */
-(()=>{const el=document.getElementById('autoP');if(!el)return;
+['autoP','autoP2'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sh=id=>{const s=W.screens[id],vp=el.querySelector('.vp');vp.innerHTML=`<div class="isl"></div><div class="ph ${s.kind}">${s.html}</div>`;return vp.querySelector('.ph')};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -599,7 +563,7 @@ async function loop(){run=true;
   const b=await tap('.jx-b2');await wait(700);
   el.querySelector('.ph').animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'});await wait(450);
  }run=false}
-})();
+});
 </script>
 </body>
 </html>
