@@ -163,6 +163,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 /* annotated home (notes + leader lines) */
 .ann8{position:absolute;inset:0}
+.mstrip{position:absolute;left:140px;right:140px;bottom:24px;display:flex;gap:16px}
+.mstrip span{flex:1;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.35;color:var(--grey)}.mstrip b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
 .sp3{display:flex;gap:70px;justify-content:center;margin-top:34px}.sp3>div{display:grid;justify-items:center;gap:12px;width:300px;text-align:center}
 .sp3 .ot{width:auto;display:inline-block;padding:6px 14px;margin-top:6px}.sp3 p{margin:0;font-size:15px;color:var(--grey)}
 .hvr{display:flex;gap:24px;justify-content:center;margin-top:18px}
@@ -431,16 +433,13 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 </div></div></section>
 
 <!-- 19 measurement -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Measurement</b></p>
-  <h2>One number to move, three that <em>can't</em> break</h2>
-  <div class="g g3">
-    <div class="card"><span class="chip v">Primary</span><h3 style="margin-top:14px">Home view → paid booking</h3><p>About 10% today. Target 15% (assumption).</p></div>
-    <div class="card"><span class="chip">Leading</span><h3 style="margin-top:14px">Step funnel</h3><p>Story opens, Wingmate opens, slot, payment, exit answers.</p></div>
-    <div class="card"><span class="chip no">Guardrails</span><h3 style="margin-top:14px">Quality holds</h3><p>Show-up rate, approval rate, post-call satisfaction.</p></div>
-  </div>
-  <table style="margin-top:26px;font-size:15px"><thead><tr><th>Event</th><th>Fires when</th><th>Answers</th></tr></thead><tbody id="ev"></tbody></table>
-</div></div></section>
+<section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
+<div class="ahd"><p class="k"><b>Measurement</b></p><h2>What we track, <em>and where</em></h2></div>
+<div class="dev" data-screen="home-new" style="--s:.58;translate:-50% -47%"></div>
+<svg width="1600" height="900"><defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
+<div class="note ok" data-n="7" data-side="L" style="left:140px;top:190px"><b>home_viewed</b><em>Denominator</em><br>Everyone who lands on Home. Base for every rate.</div><div class="note ok" data-n="1" data-side="L" style="left:140px;top:370px"><b>letter_card_tapped</b><em>Proof</em><br>Do people open the letter? Tap rate → paid rate.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:560px"><b>steps_seen</b><em>Clarity</em><br>Scroll depth to the steps. Does seeing them lift taps?</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:190px"><b>price_variant</b><em>A/B test</em><br>₹199 vs ₹299, 50/50. Watch tap rate → paid rate, then show-ups and approval.</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:390px"><b>cta_tapped</b><em>Intent</em><br>Find your Wingmate taps ÷ home views. Our lead number.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:570px"><b>refund_seen</b><em>Risk</em><br>Does the refund line move taps? With vs without.</div>
+<div class="mstrip"><span><b>Primary</b>Home view → paid booking · about 10% today, target 15% (assumption)</span><span><b>Funnel</b>Home view → CTA tap → slot held → paid</span><span><b>Guardrails</b>Show-up, approval, post-call satisfaction</span></div>
+</div></div></div></section>
 
 <!-- 20 next -->
 <section class="s"><div class="fit"><div class="stg">
@@ -477,13 +476,6 @@ fill('sbx',[
   ['30 minutes, on video, with a stranger.','Not today.'],
   ['She closes the app and doesn\'t return.','',1]
 ],([t,q,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><u>${i+1}</u>Illustration</div><div class="tx"><p>${t}</p>${q?`<q>"${q}"</q>`:'<q style="color:var(--magenta)">Drop-off</q>'}</div></div>`);
-
-fill('ev',[
-  ['home_viewed','Home loads','Denominator'],
-  ['story_opened','Story card tapped','Does proof get attention?'],
-  ['slot_selected','A time is held','Intent before money'],
-  ['exit_reason','Exit prompt answered','Why, in their words']
-],([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`);
 
 fill('nx4',[
   ['1 · Diagnose','Instrument Home, add the exit prompt, run 5–8 calls.'],

@@ -228,7 +228,7 @@ ${sb}
     <div class="hh-p"><b>₹299</b><small>One-time, lifetime access</small></div>
     <ul><li>${tick}Matched with real people</li><li>${tick}30-min guided video call</li><li>${tick}Money-back if no call</li></ul>
   </div>
-  <button class="hbtn hh-b">Find your Wingmate <span>›</span></button>
+  <button class="hbtn hh-b" data-pin="6">Find your Wingmate <span>›</span></button>
   <div class="hh-r" data-pin="4">${shield}<span>Call doesn’t happen? <u>Get your money back.</u></span></div>
   <div class="hh-pgw" data-pin="5">${prog(0)}</div>
   <nav class="nav">
