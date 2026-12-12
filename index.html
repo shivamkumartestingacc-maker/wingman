@@ -547,7 +547,10 @@ W.render(el,'home-new');
 new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()}).observe(el);
 async function loop(){run=true;
  while(on){
-  sh('home-new');await wait(1200);
+  const ph1=sh('home-new');
+  {const EO='cubic-bezier(.23,1,.32,1)',inn=(q,d,y,sc)=>ph1.querySelectorAll(q).forEach((e,i)=>e.animate([{opacity:0,transform:`translateY(${y}px) scale(${sc||1})`},{opacity:1,transform:'none'}],{duration:440,delay:d+(q==='.hm-e'?i*90:0),easing:EO,fill:'backwards'}));
+   inn('.hm-hi',0,8);inn('[data-pin="5"]',80,14);inn('.hm-d.gc',170,18,.97);inn('.gc-bt',330,10);inn('.hm-lt',290,16);inn('.hm-sh',420,8);inn('.hm-e',480,18)}
+  await wait(1900);
   const sc=el.querySelector('.hm-sc');sc.scrollTop=sc.scrollHeight;await wait(300);
   const card=el.querySelector('.hm-e .hm-env'),clue=await tap('.hm-e');
   const vp=el.querySelector('.vp'),p=pos(card),ph0=vp.querySelector('.ph'),W0=ph0.offsetWidth,H0=ph0.offsetHeight,sv=sc.scrollTop;
