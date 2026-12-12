@@ -86,7 +86,7 @@ ${sb}
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
     <span>${ico.heart('#9a93ad')}Matches</span>
-    <span class="mid"><u>${ico.mail('#fff')}</u></span>
+    <span class="mid"><u>${ico.mail('#fff')}</u>Letter</span>
     <span>${ico.wave('#9a93ad')}My Waves</span>
     <span>${ico.user('#9a93ad')}Profile</span>
   </nav>

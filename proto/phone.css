@@ -107,3 +107,12 @@
 .hn .hn-e{display:grid;place-items:center;height:80px;border-radius:14px;background:#f1edf8}
 .hn .hn-s p{margin:8px 0 0;font:12.5px/1.35 var(--sans);color:#2a2240}
 .hn .hn-s small{display:block;margin-top:6px;font:500 11px/1 var(--sans);color:#7a7290}
+
+/* Proposed Home tab bar: simple, flat, no raised button */
+.hn .nav{height:84px;border-top:0;box-shadow:0 -1px 0 #ece8f6;padding:12px 6px 0;background:#fff}
+.hn .nav span{gap:4px;font:500 10.5px/1 var(--sans);color:#a39cb5}
+.hn .nav svg{width:22px;height:22px;stroke-width:1.6;fill:none}
+.hn .nav span.on{color:#5b3cc4}.hn .nav span.on svg{stroke:#5b3cc4}
+.hn .nav .mid{margin-top:0;height:auto;color:#17112b}
+.hn .nav .mid u{width:auto;height:auto;background:none;border:0;box-shadow:none;border-radius:0;display:block}
+.hn .nav .mid svg{stroke:#17112b;stroke-width:2}
