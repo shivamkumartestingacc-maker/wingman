@@ -173,8 +173,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .jauto{display:flex;gap:56px;align-items:flex-start;justify-content:center;margin-top:18px}.jplay{display:grid;justify-items:center;gap:10px}.ot.live{background:#5b3cc4;color:#fff;width:auto;white-space:nowrap;padding:4px 12px}
 .jrow{display:flex;gap:28px;justify-content:center;margin-top:60px}.jrow>div{display:grid;justify-items:center;gap:10px;width:230px;text-align:center}
 .jrow .ot{width:auto;display:inline-block;padding:4px 12px}.jrow p{margin:0;font-size:14.5px;line-height:1.4;color:var(--grey)}
-.mstrip{position:absolute;left:140px;right:140px;bottom:24px;display:flex;gap:16px}
-.mstrip span{flex:1;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.35;color:var(--grey)}.mstrip b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+.mstrip{position:absolute;left:140px;right:140px;bottom:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px}
+.mstrip span{padding:9px 14px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.35;color:var(--grey)}.mstrip b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
 .sp3{display:flex;gap:70px;justify-content:center;margin-top:34px}.sp3>div{display:grid;justify-items:center;gap:12px;width:300px;text-align:center}
 .sp3 .ot{width:auto;display:inline-block;padding:6px 14px;margin-top:6px}.sp3 p{margin:0;font-size:15px;color:var(--grey)}
 .hvr{display:flex;gap:24px;justify-content:center;margin-top:18px}
@@ -183,9 +183,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 .hvt{display:flex;gap:8px;align-items:center}.hvt b{font-size:16px}.hvt .ot{width:auto;display:inline-block;padding:4px 10px}
 .hvimg{width:234px;height:auto;display:block}
-.pov{position:fixed;inset:0;z-index:99;background:rgba(14,10,30,.72);backdrop-filter:blur(6px);display:none;place-items:center}.pov.on{display:grid}
-.pov iframe{width:min(520px,94vw);height:94vh;border:0;border-radius:28px;background:#f4f3f8}
-.pov button{position:absolute;top:18px;right:22px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;font:600 15px var(--sans);cursor:pointer}
 button.cta{border:0;cursor:pointer;font-family:inherit}
 .hv>small{width:240px;text-align:center;font-size:10px;line-height:1.3;color:var(--grey)}
 .hv.pick .hvt b{color:#5b3cc4}
@@ -314,7 +311,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 <!-- 3 -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Storyboard</b></p>
-  <h2>The storyboard tells the <em>complete problem</em></h2>
+  <h2>What users feel about <em>Wingmann right now</em></h2>
   <div class="sb" id="sbx"></div>
 </div></div></section>
 
@@ -344,19 +341,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
     <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
     <div class="card"><span class="chip">P2</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Because of time constraints this is P2. It can be shifted further. P0 and P1 matter most right now.</p></div>
   </div>
-  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
-</div></div></section>
-
-<!-- 6 scope -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Priority &amp; scope</b></p>
-  <h2>Fix the screen where people <em>leave</em> first</h2>
-  <div class="g g3">
-    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Not-approved terms and refund shown before money.</p></div>
-  </div>
-  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
+  <div class="take"><b>Out of scope, on purpose</b>Because of time, we are solving only the high-intent, high-risk screens: Home first, then the ones around it. All other flows are kept out of scope on purpose.</div>
 </div></div></section>
 
 <!-- 8 home dissection -->
@@ -443,19 +428,11 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 <!-- 19 measurement -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
 <div class="ahd"><p class="k"><b>Measurement</b></p><h2>What we track, <em>and where</em></h2></div>
-<div class="dev" data-screen="home-new" style="--s:.58;translate:-50% -47%"></div>
+<div class="dev" data-screen="home-new" style="--s:.5;translate:-50% -52%"></div>
 <svg width="1600" height="900"><defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
-<div class="note ok" data-n="8" data-side="L" style="left:140px;top:190px"><b>home_viewed</b><em>Denominator</em><br>Everyone who lands on Home. Base for every rate.</div><div class="note ok" data-n="7" data-side="L" style="left:140px;top:560px"><b>story_opened</b><em>Proof</em><br>Taps on a sealed letter. Do openers book more?</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:370px"><b>steps_seen</b><em>Clarity</em><br>Scroll depth to the steps. Does seeing them lift taps?</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:190px"><b>price_variant</b><em>A/B test</em><br>₹199 vs ₹299, 50/50. Watch tap rate → paid rate, then show-ups and approval.</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:570px"><b>cta_tapped</b><em>Intent</em><br>Find your Wingmate taps ÷ home views. Our lead number.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:390px"><b>benefits_seen</b><em>Comprehension</em><br>Card fully in view. Do they read what they get?</div>
-<div class="mstrip"><span><b>Primary</b>Home view → paid booking · about 10% today, target 15% (assumption)</span><span><b>Funnel</b>Home view → CTA tap → slot held → paid</span><span><b>Guardrails</b>Show-up, approval, post-call satisfaction</span></div>
+<div class="note ok" data-n="8" data-side="L" style="left:140px;top:200px"><b>Sign-up → paid ₹299</b><em>North star</em><br>Everyone who signs up and pays. We are lifting it off the 10% we have today.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:365px"><b>4-step track seen</b><em>Clarity</em><br>Does seeing the path to a date make people tap?</div><div class="note ok" data-n="7" data-side="L" style="left:140px;top:530px"><b>Letter opened, scrolled, read</b><em>Proof</em><br>Do people open a sealed letter, scroll it, and read to the end?</div><div class="note ok" data-n="9" data-side="R" style="left:1100px;top:190px"><b>Headline variant lift</b><em>A/B test</em><br>Letter benefit, zero subscription, or a seriousness filter. Which one gets more taps?</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:355px"><b>Scroll depth and time on the card</b><em>Comprehension</em><br>Do they read the three benefits before tapping or leaving?</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:520px"><b>Home view → CTA tap rate</b><em>Our lead number</em><br>Does the letter framing get people to take the first step?</div>
+<div class="mstrip"><span><b>Sign-up → paid ₹299</b>Our north star. If it rises off 10%, the new Home is solving the drop-off.</span><span><b>4-step track seen</b>High: people want to know where this leads. Low: the path is not adding anything.</span><span><b>Letter opened, scrolled, read</b>Read to the end: the proof is working. Closed early: the story is not convincing.</span><span><b>Headline variant lift</b>Shows which promise moves people: the letter, no subscription, or a serious crowd.</span><span><b>Scroll depth, time on card</b>Long time but no tap: they read it and don't believe it. Short: they never got it.</span><span><b>Home view → CTA tap rate</b>High: people are ready to start. Low: the offer is not clear or not worth ₹299.</span></div>
 </div></div></div></section>
-
-<!-- 20 next -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>What's next</b></p>
-  <h2>Ship Home first, learn, then <em>widen</em></h2>
-  <div class="g g4" id="nx4"></div>
-  <div class="take"><b>Open question</b>Is reapplying after 90 days free, or another ₹299? It changes the not-approved copy.</div>
-</div></div></section>
 
 <!-- 13 prototype reveal -->
 <section class="s"><div class="fit"><div class="stg cover">
@@ -463,17 +440,14 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
   <div class="row">
     <div class="col">
       <h2>From a process card to a screen that shows <em>what happens</em></h2>
-      <p class="lede">Tap the new Home, open a letter, and see the Wingmate screen. All in the phone.</p>
-      <button class="cta" id="tryP" type="button">Try the prototype yourself →</button>
+      <p class="lede">Tap the new Home, open a letter and read the story. Watch it play on the After screen.</p>
     </div>
-    <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" data-screen="home-new" style="--s:.6"></div><p class="cap">After</p></div></div>
+    <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" id="autoP2" style="--s:.6"></div><p class="cap">After</p></div></div>
   </div>
 </div></div></section>
 <!-- 21 end -->
 <section class="s"><div class="fit"><div class="stg cover">
-  <h1 style="margin-top:auto">Thank you.</h1>
-  <p class="lede">The live prototype has the flow, the motion and the before and after.</p>
-  <a class="cta" href="proto/index.html" style="margin-bottom:auto">Open prototype mode →</a>
+  <h1 style="margin:auto 0">Thank you.</h1>
 </div></div></section>
 </main>
 <div class="pov" id="pov"><button type="button" id="povx">Close ✕</button></div>
@@ -494,13 +468,6 @@ fill('sbx',[
   ['The ask','₹299 before I\'ve seen anyone?','Home asks for a paid 30-min video call.'],
   ['Drop-off','Maybe later.','She closes the app and never returns.',1]
 ],([s,q,t,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><img src="proto/sb/${i+1}.jpg" alt=""></div><div class="tx"><small>0${i+1} · ${s}</small><b>"${q}"</b><p>${t}</p>${d?'<span class="sdp">90% stop here</span>':''}</div></div>`);
-fill('nx4',[
-  ['1 · Diagnose','Instrument Home, add the exit prompt, run 5–8 calls.'],
-  ['2 · Ship Home','Story-led Home with plain copy, behind a 50/50 flag.'],
-  ['3 · Onboarding','Four taps and reflect-back, once Home reads clean.'],
-  ['4 · Follow-ups','Real story pipeline, sample letter test, paid-session benchmark.']
-],([a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p></div>`);
-
 W.mount();
 
 /* scale the 1600x900 stage to the viewport */
@@ -538,9 +505,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const pov=$('pov');$('tryP').onclick=()=>{pov.insertAdjacentHTML('afterbegin','<iframe src="proto/play.html" title="Prototype"></iframe>');pov.classList.add('on')};
-const closeP=()=>{pov.classList.remove('on');pov.querySelector('iframe')?.remove()};$('povx').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});addEventListener('message',e=>{if(e.data==='close-proto')closeP()});
-const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','What\'s next','Try it','Thank you'];
+const T=['Title','Problem','Benchmarking','Storyboard','Drop-off','Priority & scope','Home dissection','Opportunities','Insights','New Home','Prototype','Psychology levers','Home variations','Measurement','Try it','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
@@ -552,7 +517,7 @@ $('ct').innerHTML=`<b>01</b> / ${n}`;
 }
 
 /* Auto-playing prototype on the letter slide */
-(()=>{const el=document.getElementById('autoP');if(!el)return;
+['autoP','autoP2'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sh=id=>{const s=W.screens[id],vp=el.querySelector('.vp');vp.innerHTML=`<div class="isl"></div><div class="ph ${s.kind}">${s.html}</div>`;return vp.querySelector('.ph')};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -599,7 +564,7 @@ async function loop(){run=true;
   const b=await tap('.jx-b2');await wait(700);
   el.querySelector('.ph').animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'});await wait(450);
  }run=false}
-})();
+});
 </script>
 </body>
 </html>

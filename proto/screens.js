@@ -242,7 +242,7 @@ ${sb}
     <div data-pin="5"><!--pg-->${prog(0)}<!--/pg--></div>
     <div class="hm-d gc">
       <div class="gc-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-      <h2 class="gc-t">Get your<br>letter<br>ready!</h2>
+      <h2 class="gc-t" data-pin="9">Get your<br>letter<br>ready!</h2>
       <!--hero--><img class="gc-ltr" data-pin="1" src="${AP}letter.png" alt=""><img class="gc-pen" src="${AP}pen.png" alt=""><!--/hero-->
       <div class="gc-bt" data-pin="3">
         <div class="gc-p"><b>₹299 <s>₹500</s></b><small>1 time payment</small></div>
