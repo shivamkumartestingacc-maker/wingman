@@ -67,10 +67,10 @@ const lock = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke
 const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a4a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>`;
 const tile = svg => `<span class="pg-t">${svg}</span>`;
 const prog = (cur=0) => {
-  const st=[['ic-letter.png','Letter drafting'],['ic-match.png','Matching'],['ic-date.png','Date']];
+  const st=[['ic-letter.png','Letter drafting','After your call'],['ic-match.png','Matching','Every day, 12:00 PM'],['ic-date.png','Date','After a 2-day chat']];
   return `<div class="hn-card sp sp3">
-    <div class="sp-h"><b>You are just a few steps away from your date</b></div>
-    <div class="sp-g">${st.map(([i,l])=>`<div class="sp-c"><span class="sp-i"><img src="${AP}${i}" alt=""></span><b>${l}</b></div>`).join('')}</div>
+    <div class="sp-h"><b>You are just a <u>few steps</u> away from your date</b></div>
+    <div class="sp-g">${st.map(([i,l,d],n)=>`<div class="sp-c${n===0?' next':''}"><span class="sp-i"><img src="${AP}${i}" alt=""><em>${n+1}</em></span><b>${l}</b><small>${d}</small></div>`).join('')}</div>
   </div>`};
 
 const onb = `
@@ -224,8 +224,8 @@ ${sb}
       <div class="hm-pr" data-pin="3"><div class="hm-p"><s>₹500</s><b>₹299</b><small>one time</small></div><ul><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30-minute video call</li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Your letter, drafted for you</li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Compatible matches sent</li></ul></div>
       <button class="hbtn hm-b" data-pin="6" data-go="wingmate">Draft my letter</button>
     </div>
-    <h3 class="hm-sh">Success letters and stories</h3>
-    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-ev"><p class="hm-q">"${x.q}"</p><svg viewBox="0 0 150 70" aria-hidden="true"><path d="M0 0l75 38L150 0v70H0z" fill="#5b3cc4"/><path d="M0 70l58-30M150 70L92 40" stroke="#4b2fa6" stroke-width="1.5"/><circle cx="75" cy="38" r="9" fill="#fff" opacity=".9"/><path d="M75 43c-4-3-6-5-6-7a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2-2 4-6 7z" fill="#5b3cc4"/></svg></div><b>${x.a} &amp; ${x.b}</b><span>${x.cap}</span></div>`).join('')}</div>
+    <h3 class="hm-sh">Letters with successful relationships…</h3>
+    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env"><svg viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecda"/><stop offset="1" stop-color="#e6dcc3"/></linearGradient></defs><rect x="2" y="4" width="116" height="78" rx="2" fill="url(#cr)"/><path d="M2 82l40-34M118 82L78 48" stroke="#d9ceb4" stroke-width="1" fill="none"/><path d="M2 4h116L66 54q-6 5-12 0z" fill="#f6f0e0" stroke="#e0d6bd" stroke-width="1"/></svg></div><div class="hm-cd"><p>“${x.q}”</p><small>— ${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
   </div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
