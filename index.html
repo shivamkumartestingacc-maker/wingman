@@ -170,7 +170,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 
 /* annotated home (notes + leader lines) */
 .ann8{position:absolute;inset:0}
-.jrow{display:flex;gap:56px;justify-content:center;margin-top:22px}.jrow>div{display:grid;justify-items:center;gap:10px;width:290px;text-align:center}
+.jauto{display:flex;gap:56px;align-items:flex-start;justify-content:center;margin-top:18px}.jplay{display:grid;justify-items:center;gap:10px}.ot.live{background:#5b3cc4;color:#fff;width:auto;white-space:nowrap;padding:4px 12px}
+.jrow{display:flex;gap:28px;justify-content:center;margin-top:60px}.jrow>div{display:grid;justify-items:center;gap:10px;width:230px;text-align:center}
 .jrow .ot{width:auto;display:inline-block;padding:4px 12px}.jrow p{margin:0;font-size:14.5px;line-height:1.4;color:var(--grey)}
 .mstrip{position:absolute;left:140px;right:140px;bottom:24px;display:flex;gap:16px}
 .mstrip span{flex:1;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.35;color:var(--grey)}.mstrip b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
@@ -228,6 +229,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .pleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .pleg i.no{background:var(--magenta)}.pleg i.yes{background:var(--violet);margin-left:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.tapr{position:absolute;z-index:50;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(91,60,196,.28);box-shadow:0 0 0 2px rgba(255,255,255,.8);pointer-events:none;animation:tapr .6s ease-out forwards}@keyframes tapr{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
 </style>
 </head>
 <body id="top">
@@ -393,10 +395,13 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>The letter opens</b> <span>·</span> scroll-led, illustrative stories</p>
   <h2>Tap a sealed letter, <em>scroll the story out</em></h2>
-  <div class="jrow">
-    <div><div class="dev" data-screen="journey" data-scroll="0" style="--s:.56"></div><span class="ot">1</span><p>The envelope opens. Her letter rises out, with a note: written after one call.</p></div>
-    <div><div class="dev" data-screen="journey" data-scroll="380" style="--s:.56"></div><span class="ot">2</span><p>His letter follows. Arrow: matched at 12:00 PM.</p></div>
-    <div><div class="dev" data-screen="journey" data-scroll="900" style="--s:.56"></div><span class="ot">3</span><p>They chat, a date is fixed. Swipe for more stories, close to go back.</p></div>
+  <div class="jauto">
+    <div class="jplay"><div class="dev" id="autoP" style="--s:.7"></div><span class="ot live">Prototype · plays on its own</span></div>
+    <div class="jrow">
+      <div><div class="dev" data-screen="journey" data-scroll="0" style="--s:.46"></div><span class="ot">1</span><p>The envelope opens. Her letter rises out.</p></div>
+      <div><div class="dev" data-screen="journey" data-scroll="380" style="--s:.46"></div><span class="ot">2</span><p>His letter follows, matched at 12:00 PM.</p></div>
+      <div><div class="dev" data-screen="journey" data-scroll="1150" style="--s:.46"></div><span class="ot">3</span><p>Chat, then a date. Tap the envelope to book.</p></div>
+    </div>
   </div>
 </div></div></section>
 
@@ -534,6 +539,29 @@ $('pv').onclick=()=>go(cur-1);$('nxb').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
 $('ct').innerHTML=`<b>01</b> / ${n}`;
 }
+
+/* Auto-playing prototype on the letter slide */
+(()=>{const el=document.getElementById('autoP');if(!el)return;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=id=>{W.render(el,id);const ph=el.querySelector('.ph');ph.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});};
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const glide=(sc,to,ms)=>new Promise(r=>{const f=sc.scrollTop,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);sc.scrollTop=f+(to-f)*ease(k);k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
+const tap=async sel=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');if(!t||!vp)return;const k=vp.getBoundingClientRect().width/vp.offsetWidth,a=t.getBoundingClientRect(),b=vp.getBoundingClientRect();const d=document.createElement('i');d.className='tapr';d.style.left=((a.left+a.width/2-b.left)/k)+'px';d.style.top=((a.top+a.height/2-b.top)/k)+'px';vp.appendChild(d);t.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:500});await wait(650)};
+let on=false,run=false;
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()}).observe(el);
+async function loop(){run=true;
+ while(on){
+  show('home-new');await wait(1400);
+  const sc=el.querySelector('.hm-sc');await glide(sc,sc.scrollHeight,1600);await wait(500);
+  await tap('.hm-e');
+  show('journey');await wait(2600);
+  const jr=el.querySelector('.jr');await glide(jr,jr.scrollHeight-jr.clientHeight,9000);await wait(1400);
+  await tap('.jx-env');
+  show('slot');await wait(1800);await tap('.hbtn');
+  show('pay');await wait(1800);await tap('.hbtn');
+  show('booked');await wait(2400);
+ }run=false}
+})();
 </script>
 </body>
 </html>

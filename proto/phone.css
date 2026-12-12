@@ -498,3 +498,40 @@
 .hn .hm-ev svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
 .hn .hm-e b{display:block;margin-top:8px;font:600 12.5px/1.2 var(--sans);color:#1e1440}
 .hn .hm-e span{margin-top:2px;font:400 11px/1.25 var(--sans);color:#6b6480}
+
+/* ===== Journey v3: SVG envelope CTA, stamps ===== */
+.hn .jx-row{inset:0}
+.hn .jr-in{padding-bottom:250px}
+.hn .jx-back,.hn .jx-env{position:absolute;left:50%;bottom:-6px;width:112%;translate:-50% 0}
+.hn .jx-back{z-index:0}.hn .jx-row{z-index:1}.hn .jx-env{z-index:2;cursor:pointer}
+.hn .jx-env svg{display:block;width:100%;height:auto;filter:drop-shadow(0 -10px 24px rgba(10,4,40,.45))}
+.hn .jx-back .fo,.hn .jx-env .fc{transform-box:view-box;transform-origin:180px 130px}
+.hn .jx-env .fc{animation:fClose .45s .25s ease-in both}
+.hn .jx-back .fo{animation:fOpen .5s .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fClose{to{transform:scaleY(0)}}
+@keyframes fOpen{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.hn .jl1{animation:jOut 1.2s 1.05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jOut{from{transform:translateY(560px) rotate(0) scale(.9)}to{transform:rotate(-3deg)}}
+.hn .jx-lbl{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;pointer-events:none}
+.hn .jx-lbl b{display:block;font:600 19px/1.2 var(--sans);letter-spacing:-.01em}
+.hn .jx-lbl small{display:block;margin-top:6px;font:11px/1 var(--sans);color:#e6dfff}
+.st{--r:5px;width:240px;padding:calc(2*var(--r) + 8px);background:#fffdf8;
+ -webkit-mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+ mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.st img{display:block;width:100%}
+.hn .jr-in>.st{transform:rotate(2deg)}
+.hn .jdates{display:grid;justify-items:center}
+.hn .jdates .st{grid-area:1/1;width:210px;transform:rotate(calc(-4deg + var(--k)*5deg)) translateX(calc(var(--k)*14px))}
+.ph.jxk .hn,.hn .body.jx{background:linear-gradient(180deg,#120a2e 0%,#24175a 55%,#3a2680 100%)}
+
+/* Home v5: muted future steps, white price card */
+.hn .sp-i{width:34px;height:34px}.hn .sp-g:before{top:17px}
+.hn .sp-c:not(.on):not(.done) .sp-i{filter:grayscale(1);opacity:.45;background:#f5f2fb;box-shadow:0 0 0 1.5px #e6e1f3}
+.hn .sp-c:not(.on):not(.done) b{color:#b3aec2}
+.hn .sp-c.on .sp-i{box-shadow:0 0 0 3px #fff,0 4px 12px rgba(40,20,110,.22)}
+.hn .sp-c b{font-size:11px}
+.hn .hm-img svg{width:200px;filter:none}
+.hn .hm-pr{background:#fff;box-shadow:0 0 0 1px #ece8f6,0 6px 16px -10px rgba(40,20,110,.25);color:#1e1440}
+.hn .hm-p s{color:#a39cb5}.hn .hm-p b{color:#1e1440}.hn .hm-p small{color:#6b6480}
+.hn .hm-pr ul{border-left-color:#ece8f6}
+.hn .hm-pr li{color:#1a1038}.hn .hm-pr li svg{stroke:#5b3cc4}
