@@ -285,7 +285,7 @@ window.W = {
   },
   flows:{
     current:{name:'Current flow',steps:['home-now']},
-    proposed:{name:'Proposed flow',steps:['onb','home-new','journey','wingmate','slot','pay','booked']}
+    proposed:{name:'Proposed flow',steps:['home-new','journey','wingmate']}
   },
   /* Phone shell around any screen markup. */
   frame:inner=>`<div class="shell"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><div class="bz"><div class="vp"><div class="isl"></div>${inner}</div></div></div>`,
