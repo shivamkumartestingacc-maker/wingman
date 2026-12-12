@@ -67,10 +67,12 @@ const lock = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke
 const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a4a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>`;
 const tile = svg => `<span class="pg-t">${svg}</span>`;
 const prog = (cur=0) => {
-  const st=[[`<svg viewBox="0 0 48 48"><path d="M15 7l23 6-4 21-23-6z" fill="#ece6ff" stroke="#9a86d6" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 11l16 4.3-3 14-16-4.3z" fill="#f7f4ff"/><path d="M11 28l23 6 5-4-23-6z" fill="#d9cdf7" stroke="#9a86d6" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 29l8 2.2" stroke="#9a86d6" stroke-width="1.5" stroke-linecap="round"/></svg>`,cur>0?'Call booked':'Your call'],[`<svg viewBox="0 0 48 48"><path d="M5 33l20-10 18 6-20 11z" fill="#f4f7fc" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 31l8-3M20 35l10-4" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M15 10h17v11H15z" fill="#fff" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 10l8.5 6 8.5-6" fill="none" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 22l9-12 3 2-9 13-3 1z" fill="#dfe6f5" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`,'Letter'],[`<svg viewBox="0 0 48 48"><path d="M3 24l9-6v20H3z" fill="#f4f7fc" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 22h19v17H4z" fill="#f4f7fc" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 14h11v9H7z" fill="#fff" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 22h19v17H25z" fill="#f4f7fc" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 12h11v10H30z" fill="#fff" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 40c-6-5-9-8-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-3 6-9 11z" fill="#f7c9dc" stroke="#e8a2c0" stroke-width="1.4" stroke-linejoin="round"/></svg>`,'Match'],[`<svg viewBox="0 0 48 48"><path d="M5 14v22M10 14v22M5 25h5M5 14h5" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#f4f7fc"/><path d="M43 14v22M38 14v22M38 25h5M38 14h5" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#f4f7fc"/><path d="M13 24c0-3 22-3 22 0 0 5-2 9-3 12H16c-1-3-3-7-3-12z" fill="#fff" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 36v6M18 43h12" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M24 22v-6" stroke="#93a8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M24 16c-3-1-4-4-4-6 3 0 4 3 4 6zM24 16c3-1 4-4 4-6-3 0-4 3-4 6z" fill="#e6dcff" stroke="#b9a8f0" stroke-width="1.2"/></svg>`,'First date']];
-  return `<div class="hn-card sp">
-    <div class="sp-h"><b>A few steps to your first date</b>${cur>0?'<small>1 done</small>':''}</div>
-    <div class="sp-g">${st.map(([i,l],n)=>`<div class="sp-c${n===cur?' on':''}${n<cur?' done':''}${n===3?' gold':''}"><span class="sp-i">${i}${n<cur?'<em>✓</em>':''}</span><b>${l}</b></div>`).join('')}</div>
+  const ic=[null,'ic-letter.png','ic-match.png','ic-date.png'],lb=['Onboarding','Letter drafting','Matching','Date'],at=1+Math.min(2,Math.max(0,cur-1));
+  const ob='<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect x="6" y="5" width="20" height="24" rx="4" fill="#f6f8fb" stroke="#8fa3b8" stroke-width="1.6"/><rect x="11" y="2.5" width="10" height="6" rx="2.4" fill="#a9bccf"/><path d="M10.5 15h11M10.5 19.5h6" stroke="#c0d0e0" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="24" r="6" fill="#8fa3b8"/><path d="M20 24l2.2 2.2 4-4.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return `<div class="hn-card sp pgb">
+    <b class="pgb-t">You are just a few steps away from your date</b>
+    <div class="pgb-trk"><i class="pgb-f" style="width:${(at+.5)*25+8}%"></i>${lb.map((l,n)=>`<span class="pgb-n ${n<at?'done':n===at?'cur':'todo'}">${ic[n]?`<img src="${AP}${ic[n]}" alt="">`:ob}</span>`).join('')}</div>
+    <div class="pgb-l">${lb.map((l,n)=>`<small class="${n===at?'cur':n<at?'done':''}">${l}</small>`).join('')}</div>
   </div>`};
 
 const onb = `
@@ -105,8 +107,8 @@ ${sb}
 
 const AP=(typeof location!=='undefined'&&location.pathname.includes('/proto/'))?'lt/':'proto/lt/';
 const STO=[
- {a:'Meera',q:'I met Karan for coffee. We talked for four hours.',b:'Karan',c:'Pune',cap:'Matched on the first letter',t1:'Meera is warm and direct, and slow to trust. She plans Sundays around family and wants someone who stays calm in a disagreement.',t2:'Karan is steady and funny. He says what he means, cooks on Sundays and wants a home that feels easy.',end:'Together 8 months.'},
- {a:'Aditi',q:'He read my letter and said, that is exactly me.',b:'Rohan',c:'Bengaluru',cap:'From a letter to coffee',t1:'Aditi is curious and driven. She needs someone who cheers for her work and is happy to travel without a plan.',t2:'Rohan is patient and ambitious. He likes slow mornings, long walks and a partner with big plans.',end:'Together 5 months.'},
+ {a:'Meera',q:'Met my soulmate here!',b:'Karan',c:'Pune',cap:'Matched on the first letter',t1:'Meera is warm and direct, and slow to trust. She plans Sundays around family and wants someone who stays calm in a disagreement.',t2:'Karan is steady and funny. He says what he means, cooks on Sundays and wants a home that feels easy.',end:'Together 8 months.'},
+ {a:'Aditi',q:'I got best person & best relationship till date!',b:'Rohan',c:'Bengaluru',cap:'From a letter to coffee',t1:'Aditi is curious and driven. She needs someone who cheers for her work and is happy to travel without a plan.',t2:'Rohan is patient and ambitious. He likes slow mornings, long walks and a partner with big plans.',end:'Together 5 months.'},
  {a:'Neha',q:'We both wanted family first. It just worked.',b:'Vikram',c:'Jaipur',cap:'Same values, first try',t1:'Neha values stability. She wants a family soon and a partner who shows up, every time.',t2:'Vikram is calm and dependable. He is ready to settle down and wants someone who knows what she wants.',end:'Together 10 months.'}];
 const lt=(n,k,t,tags)=>`<div class="lt-c"><div class="lt-w"><span class="lt-a">${n[0]}</span><div><b>${n}'s letter</b><small>${k}</small></div></div><p>${t}</p><div class="lt-t">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
 const letters = `
@@ -139,8 +141,12 @@ const jStory=(x,i)=>`<div class="jr">
     <h3 class="jt big">${x.end}</h3>
   </div>
 </div>`;
-const envBack=`<svg class="jx-back" viewBox="0 0 360 320" aria-hidden="true"><rect y="130" width="360" height="190" rx="10" fill="#1e1347"/><path class="fo" d="M0 130L180 18L360 130z" fill="#3a2680"/></svg>`;
-const envFront=`<div class="jx-env"><svg viewBox="0 0 360 320" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3cc4"/><stop offset="1" stop-color="#9a7cff"/></linearGradient><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2fa6"/><stop offset="1" stop-color="#6a4ae0"/></linearGradient></defs><path d="M0 130L180 236L360 130V320H0z" fill="url(#eg)"/><path d="M0 320L150 214M360 320L210 214" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><g class="fc"><path d="M0 130L180 236L360 130z" fill="url(#ef)"/><circle cx="180" cy="222" r="15" fill="#fff"/><path d="M180 229c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10z" fill="#5b3cc4"/></g></svg><button class="hbtn jx-b2" data-go="wingmate">Get my letter drafted</button></div>`;
+const ENV_G=`<defs><linearGradient id="ev1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eddb"/><stop offset="1" stop-color="#e5dac0"/></linearGradient><linearGradient id="ev2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99d7d"/><stop offset="1" stop-color="#8d8265"/></linearGradient></defs>`;
+const ENV_B=`<rect y="90" width="360" height="210" rx="8" fill="url(#ev2)"/><path class="fo" d="M0 90Q0 86 6 83L174 6q6-3 12 0L354 83q6 3 6 7z" fill="#e8dec5" stroke="#d6caa9" stroke-width="1.5"/>`;
+const ENV_F=`<path d="M0 90L180 196L360 90V292Q360 300 352 300H8Q0 300 0 292Z" fill="url(#ev1)"/><path d="M0 300L130 190M360 300L230 190" stroke="#d6caa9" stroke-width="2" fill="none"/><path class="fc" d="M0 90H360L194 198Q180 206 166 198Z" fill="#f7f1e1" stroke="#dcd1b4" stroke-width="1.5" stroke-linejoin="round"/>`;
+const envSvg=(mid='')=>`<svg viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_B}${mid}${ENV_F}</svg>`;
+const envBack=`<svg class="jx-back" viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_B}</svg>`;
+const envFront=`<div class="jx-env"><svg viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_F}</svg><button class="hbtn jx-b2" data-go="wingmate">Get my letter drafted</button></div>`;
 const journeyOv = `
 <div class="body jx">
   <span class="jx-bk" data-go="home-new">‹</span><span class="jx-x" data-go="home-new">✕</span>
@@ -217,15 +223,22 @@ ${sb}
 <div class="body hm">
   <div class="top" data-pin="8"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
   <div class="hm-sc">
+    <div class="hm-hi">Good afternoon, Shivam</div>
     <div data-pin="5">${prog(0)}</div>
-    <div class="hm-d">
-      <div class="hm-dh"><div><h2>Draft your letter</h2><small data-pin="2">A relationship expert writes it with you, in your words.</small></div><img class="hm-av" data-pin="4" src="${advImg}" alt="Your Wingmate"></div>
-      <!--hero--><div class="hm-img" data-pin="1"><svg viewBox="0 0 240 160" aria-hidden="true"><ellipse cx="120" cy="84" rx="108" ry="70" fill="#efeaff"/><g transform="rotate(-9 80 84)"><rect x="25" y="21" width="118" height="136" rx="6" fill="#ddd4fb"/><rect x="22" y="16" width="118" height="136" rx="6" fill="#fff" stroke="#e4ddf7"/><text x="34" y="40" font-family="Caveat,cursive" font-size="17" fill="#4b2fa6">About Meera,</text><g fill="none" stroke="#7a5cf0" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M34 56c10-3 18 3 28 0s18 3 28 0 16 2 34 0"/><path d="M34 72c12-3 20 3 30 0s16 3 26 0 14 2 32 0"/><path d="M34 88c10-3 20 3 30 0s18 3 30 0"/><path d="M34 104c12-3 18 3 28 0s18 3 32 0 12 2 20 0"/></g><text x="34" y="136" font-family="Caveat,cursive" font-size="15" fill="#5b3cc4">Her Wingmate</text></g><g transform="rotate(6 160 84)"><rect x="101" y="17" width="122" height="140" rx="6" fill="#ddd4fb"/><rect x="98" y="12" width="122" height="140" rx="6" fill="#fdfcff" stroke="#d9d0ff"/><text x="110" y="36" font-family="Caveat,cursive" font-size="17" fill="#b9a8f0">About you,</text><g stroke="#ece8f6" stroke-width="1.4"><path d="M110 54h98M110 70h98M110 86h98M110 102h98M110 118h70"/></g></g><g transform="translate(186 108) rotate(38)"><rect x="-4" y="-34" width="8" height="40" rx="2" fill="#5b3cc4"/><path d="M-4 6h8l-4 9z" fill="#2a1d55"/></g></svg></div><!--/hero-->
-      <div class="hm-pr" data-pin="3"><div class="hm-p"><s>₹500</s><b>₹299</b><small>one time</small></div><ul><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30-minute video call</li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Your letter, drafted for you</li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Compatible matches sent</li></ul></div>
-      <button class="hbtn hm-b" data-pin="6" data-go="wingmate">Draft my letter</button>
+    <div class="hm-d gc">
+      <div class="gc-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+      <h2 class="gc-t">Get your<br>letter<br>ready!</h2>
+      <!--hero--><img class="gc-ltr" data-pin="1" src="${AP}letter.png" alt=""><img class="gc-pen" src="${AP}pen.png" alt=""><!--/hero-->
+      <div class="gc-bt" data-pin="3">
+        <div class="gc-p"><b>₹299 <s>₹500</s></b><small>1 time payment</small></div>
+        <ul class="gc-l"><li data-pin="2"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>30 min video call with expert</li><li data-pin="4"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Personalized letter crafted</li><li><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#5b3cc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Compatible matches search</li></ul>
+        <button class="gc-go" data-pin="6" data-go="wingmate" aria-label="Get your letter ready"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
-    <h3 class="hm-sh">Success letters and stories</h3>
-    <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-ev"><p class="hm-q">"${x.q}"</p><svg viewBox="0 0 150 70" aria-hidden="true"><path d="M0 0l75 38L150 0v70H0z" fill="#5b3cc4"/><path d="M0 70l58-30M150 70L92 40" stroke="#4b2fa6" stroke-width="1.5"/><circle cx="75" cy="38" r="9" fill="#fff" opacity=".9"/><path d="M75 43c-4-3-6-5-6-7a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2-2 4-6 7z" fill="#5b3cc4"/></svg></div><b>${x.a} &amp; ${x.b}</b><span>${x.cap}</span></div>`).join('')}</div>
+    <div class="hm-lt">
+      <h3 class="hm-sh">see letters for yourself</h3>
+      <div class="hm-row" data-pin="7">${STO.map(x=>`<div class="hm-e" data-go="journey"><div class="hm-env"><svg viewBox="0 0 360 372" aria-hidden="true">${ENV_G}${ENV_B.replace('<path class="fo"','<path class="fo" ')}<path d="M0 292H360V364Q360 372 352 372H8Q0 372 0 364Z" fill="#e5dac0"/>${ENV_F}<defs><filter id="cbl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter></defs><ellipse cx="180" cy="262" rx="132" ry="46" fill="#f4ecd8" filter="url(#cbl)"/></svg><p class="hm-q">“${x.q}”</p><small class="hm-n">${x.a} &amp; ${x.b}</small></div></div>`).join('')}</div>
+    </div>
   </div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
@@ -239,8 +252,8 @@ ${sb}
 
 const journey = homeNew + journeyOv;
 const hv=(hero)=>homeNew.replace(/<!--hero-->[\s\S]*?<!--\/hero-->/,hero).replace(/ data-pin="\d"/g,'');
-const homeV2=hv(`<div class="hm-img v2"><div class="jp"><small>A LETTER</small><h4>About Meera</h4><p>Warm and direct, slow to trust. Wants someone who stays calm in a disagreement.</p></div></div>`);
-const homeV3=hv(`<div class="hm-img v3"><img src="${advImg}" alt=""><b>Meet your Wingmate</b></div>`);
+const homeV2=homeNew.replace('class="hm-d gc"','class="hm-d gc gcv2"').replace('Get your<br>letter<br>ready!','Get your letter ready!').replace(/ data-pin="\d"/g,'');
+const homeV3=homeNew.replace(/<div class="hm-env"><svg[\s\S]*?<\/svg>/g,`<div class="hm-env hm-img3"><img src="${AP}letter.png" alt="">`).replace(/ data-pin="\d"/g,'');
 const homeV4=hv(`<div class="hm-img v4">${shield.replace(/14/g,'34')}<b>Money back if the call doesn't happen</b></div>`);
 
 /* Placeholder: screen name, one-line intent, and the content blocks it must carry. */
@@ -255,14 +268,15 @@ ${sb}
 </div>`;
 
 window.W = {
+  env:{G:ENV_G,B:ENV_B,F:ENV_F},
   screens:{
     'home-now':{name:'Home · current',kind:'now',html:homeNow,
       note:'Recreated from the live app. This is where 9 in 10 people stop.'},
     'onb':{name:'Onboarding · 4 taps',kind:'hn',html:onb,note:'One question per screen. Answers brief the Wingmate.'},
     'home-new':{name:'Home · proposed',kind:'hn',html:homeNew,
       note:'P0. Progress toward a date, a named expert, price and refund up front, letters as proof.'},
-    'home-v2':{name:'Home · V2 letter-first',kind:'hn',html:homeV2,note:'Not chosen. Abstract without the match.'},
-    'home-v3':{name:'Home · V3 Wingmate-first',kind:'hn',html:homeV3,note:'Not chosen. Kept as a strip.'},
+    'home-v2':{name:'Home · V2 letter behind gradient',kind:'hn',html:homeV2,note:'Not chosen. Taller card, letter behind the gradient.'},
+    'home-v3':{name:'Home · V3 letter image first',kind:'hn',html:homeV3,note:'Not chosen. Letter image leads, quotes below.'},
     'home-v4':{name:'Home · V4 guarantee-first',kind:'hn',html:homeV4,note:'Not chosen. Kept as a line by the price.'},
     'story':{name:'Story · tap-through',kind:'hn sy',html:story,note:'Illustrative story. Replace with real, consented stories.'},
     'letters':{name:'Sample letters',kind:'hn',html:letters,note:'Proof before price. Three illustrative letters, swipeable.'},
@@ -274,7 +288,7 @@ window.W = {
   },
   flows:{
     current:{name:'Current flow',steps:['home-now']},
-    proposed:{name:'Proposed flow',steps:['onb','home-new','journey','wingmate','slot','pay','booked']}
+    proposed:{name:'Proposed flow',steps:['home-new','journey','wingmate']}
   },
   /* Phone shell around any screen markup. */
   frame:inner=>`<div class="shell"><i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i><div class="bz"><div class="vp"><div class="isl"></div>${inner}</div></div></div>`,

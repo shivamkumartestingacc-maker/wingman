@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A product design case study deck about reducing the drop-off at a dating app's paid first-session screen. Scroll through slides covering the problem, a user storyboard, flow review, barriers, hypotheses and tests, an annotated recreation of the current home screen, design decisions and measurement. White minimal slides with serif headlines and phone mock-ups; links to a separate prototype mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;600&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Serif+Display&family=Caveat:wght@400;600&family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="proto/phone.css">
 <style>
@@ -182,7 +182,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .hv .dev{transition:transform .25s}.hv:hover .dev,.hv:focus .dev{transform:translateY(-6px)}
 
 .hvt{display:flex;gap:8px;align-items:center}.hvt b{font-size:16px}.hvt .ot{width:auto;display:inline-block;padding:4px 10px}
-.hv small{width:240px;text-align:center;font-size:10px;line-height:1.3;color:var(--grey)}
+.hv>small{width:240px;text-align:center;font-size:10px;line-height:1.3;color:var(--grey)}
 .hv.pick .hvt b{color:#5b3cc4}
 .hl3{display:grid;gap:22px;margin-top:26px}.hl3 h3{margin:10px 0 6px;font-size:22px}.hl3 p{margin:0;font-size:16px;line-height:1.45;color:var(--grey)}
 .hl3 .ot{width:auto;display:inline-block;padding:5px 12px}
@@ -230,6 +230,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .pleg i.no{background:var(--magenta)}.pleg i.yes{background:var(--violet);margin-left:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .tapr{position:absolute;z-index:50;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(91,60,196,.28);box-shadow:0 0 0 2px rgba(255,255,255,.8);pointer-events:none;}
+.reframe{margin:22px 0 0;max-width:640px;font:600 26px/1.3 "Geist",sans-serif;color:#5b3cc4;letter-spacing:-.01em}
+.ann8 .reframe{margin:6px 0 0;max-width:none;white-space:nowrap;font:600 16px/1.2 "Geist",sans-serif;color:#5b3cc4}
 </style>
 </head>
 <body id="top">
@@ -246,8 +248,8 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <div class="row" style="gap:40px;align-items:center;height:100%">
     <div class="col" style="flex:1.1;justify-content:center">
       <p class="k">Product design assignment <span>·</span> Wingmann</p>
-      <h1>Designing the screen where <em>90%</em> drop off at the paywall</h1>
-      <p class="lede">Better conversion for a serious-relationship product, where the goal is not retention. The goal is matches.</p>
+      <h1>Designing to reduce the <em>90%</em> drop-off at the paywall</h1>
+      <p class="lede">Wingmann is a dating app for serious relationships. It is built around matches, not retention. 90% of people drop off, and not at sign in: they drop off at the screen where the paywall sits. This case study redesigns that screen.</p>
     </div>
     <div class="ba">
       <div><span class="bt">Before</span><div class="dev" data-screen="home-now" style="--s:.62"></div></div>
@@ -262,13 +264,12 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <div class="row" style="align-items:stretch;gap:64px">
     <div class="col" style="flex:1.15;justify-content:flex-start">
       <h2>Problem <em>statement</em></h2>
-      <p class="lede ps">People sign up and reach Home. When it's time for the next step, a video consultation, <b>90% drop off</b>. They never continue the dating journey.</p>
+      <p class="lede ps">People sign up and get through onboarding without any trouble. Then they reach the screen that asks for money, and <b>90% of them leave</b>. We lose them there, not at sign up.</p>
       <div class="pbx">
-        <div class="pb"><span class="ot">Context</span><p>Before a first match, Wingmann asks ₹299 for a 30-minute video call with a Wingmate, who then writes the member's letter.</p></div>
-        <div class="pb"><span class="ot">Why it matters</span><p>No session, no letter. No letter, no matches.</p></div>
-        <div class="pb"><span class="ot">Unknown</span><p>Why they leave. Price, trust, effort and clarity are all suspects.</p></div>
+        <div class="pb"><span class="ot">Context</span><p>To get a first match, you first talk to a Wingmate for 30 minutes. It costs ₹299. After the call, the Wingmate writes your letter.</p></div>
+        <div class="pb"><span class="ot">Unknown</span><p>We don't know yet why they leave. It could be the price, trust, the effort, or simply not understanding what they are paying for.</p></div>
       </div>
-      <div class="take"><b>How might we</b>Get more people from Home to a booked first call?</div>
+      <div class="take"><b>How might we</b>get people to not drop off and try the video call to start their dating journey?</div>
     </div>
     <div class="dropv dg">
       <svg viewBox="0 0 440 520" width="440" height="520" aria-label="Sign up and Home hold at 100 percent, then 90 percent drop at the session ask">
@@ -323,10 +324,23 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
       <div class="bp" style="left:4%;top:6%"><img src="proto/bench/tinder.jpg" alt="Tinder"><b>Tinder</b><span>Swiping, built for speed and matches</span></div><div class="bp" style="left:4%;top:55%"><img src="proto/bench/badoo.jpg" alt="Badoo"><b>Badoo</b><span>Free browsing, small upsells</span></div><div class="bp" style="left:17%;top:55%"><img src="proto/bench/pof.jpg" alt="Plenty of Fish"><b>Plenty of Fish</b><span>Free messaging, paid add-ons</span></div><div class="bp" style="left:30%;top:55%"><img src="proto/bench/bumble.jpg" alt="Bumble"><b>Bumble</b><span>Free closed loop</span></div><div class="bp" style="left:56%;top:55%"><img src="proto/bench/hinge.jpg" alt="Hinge"><b>Hinge</b><span>Prompts first</span></div><div class="bp" style="left:69%;top:55%"><img src="proto/bench/cmb.jpg" alt="Coffee Meets Bagel"><b>Coffee Meets Bagel</b><span>A batch at noon</span></div><div class="bp me" style="left:76%;top:12%"><div class="dev" data-screen="home-new" style="--s:.2"></div><div><b>Wingmann</b><span>Pay once. No retention. Built to end in a date.</span></div></div>
     </div>
     <div class="vsc">
-      <div class="card"><h3>Other apps optimise for retention</h3><p>Success means you keep coming back.</p><ul><li>Endless feed, free to browse</li><li>Pay to go faster or be seen</li><li>Measured on time spent</li></ul></div>
-      <div class="card night"><h3>Wingmann optimises for matches</h3><p>Success means you find your person.</p><ul><li>One call writes your letter</li><li>One payment, no subscription</li><li>Measured on dates</li></ul></div>
+      <div class="card"><h3>Other apps optimise for retention</h3><p>They want you to come back again and again. That only works for browsing, and browsing is their whole game.</p><ul><li>Their metrics are built for retention</li><li>So those metrics cannot be applied to us</li></ul></div>
+      <div class="card night"><h3>Wingmann is old-school dating</h3><p>We don't sell people on looks. We show personality.</p><ul><li>The letter is how two people first get to see each other</li><li>It all happens offline</li><li>Dating in real life is the goal, and only serious, intent-based dating</li></ul></div>
+    </div>
     </div>
   </div>
+</div></div></section>
+
+<!-- 6 scope -->
+<section class="s"><div class="fit"><div class="stg">
+  <p class="k"><b>Priority &amp; scope</b></p>
+  <h2>Fix the screen where people <em>leave</em> first</h2>
+  <div class="g g3">
+    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
+    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
+    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Wingmate screen</h3><p>Not-approved terms and refund shown before money.</p></div>
+  </div>
+  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
 </div></div></section>
 
 <!-- 8 home dissection -->
@@ -360,18 +374,6 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
     <div class="ic2"><span class="ot">Effort &amp; exposure</span><h3>Process, not outcome</h3><p>Home explains the steps: 30 minutes, on video. It never shows what happens at the end.</p></div>
     <div class="ic2"><span class="ot">Clarity &amp; fit</span><h3>Open questions at the button</h3><p>Who is the Wingmate? What if I'm not approved? What if the call never happens?</p></div>
   </div>
-</div></div></section>
-
-<!-- 6 scope -->
-<section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Priority &amp; scope</b></p>
-  <h2>Fix the screen where people <em>leave</em> first</h2>
-  <div class="g g3">
-    <div class="card"><span class="chip v">P0</span><h3 style="margin-top:16px">Home money ask</h3><p>Where 90% drop off. Mostly content, order and copy.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Onboarding</h3><p>Sets intent and becomes the Wingmate's briefing.</p></div>
-    <div class="card"><span class="chip">P1</span><h3 style="margin-top:16px">Slot &amp; pay</h3><p>Keeps the yes. Refund and not-approved terms shown first.</p></div>
-  </div>
-  <div class="take"><b>Out of scope, on purpose</b>The call itself, letter writing, matching logic, the Wingmate portal, the not-approved and reapply flow.</div>
 </div></div></section>
 
 <!-- new home ui -->
@@ -411,7 +413,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
   <div class="row">
     <div class="col">
       <h2>From a process card to a screen that shows <em>what happens</em></h2>
-      <p class="lede">Four onboarding taps, a story-led Home, the Wingmate, slot, pay, booked.</p>
+      <p class="lede">A story-led Home, the letters, then the Wingmate screen.</p>
       <a class="cta" href="proto/index.html">Open prototype mode →</a>
     </div>
     <div class="phs"><div><div class="dev" data-screen="home-now" style="--s:.62"></div><p class="cap">Before</p></div><div><div class="dev" data-screen="home-new" style="--s:.6"></div><p class="cap">After</p></div></div>
@@ -419,28 +421,26 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 </div></div></section>
 <!-- levers on the new UI -->
 <section class="s"><div class="fit"><div class="stg" style="padding:0"><div class="ann8" data-c="#5b3cc4">
-<div class="ahd"><p class="k"><b>Psychology levers</b></p><h2>What the new Home <em>leans on</em></h2></div>
+<div class="ahd"><p class="k"><b>Psychology levers</b></p><h2>What the new Home <em>leans on</em></h2><p class="reframe">The reframe: we are not selling a video call. We are asking an expert to draft the letter that gets you the match.</p></div>
 <div class="dev" data-screen="home-new" style="--s:.62"></div>
 <svg width="1600" height="900"><defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
-<div class="note ok" data-n="7" data-side="L" style="left:140px;top:640px"><b>Sealed success letters</b><em>Curiosity</em><br>Reflects: real outcomes you want to open.</div><div class="note ok" data-n="2" data-side="L" style="left:140px;top:420px"><b>"With your Wingmate"</b><em>Authority</em><br>Reflects: a relationship expert writes it.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:200px"><b>Four steps to a date</b><em>Endowed progress</em><br>Reflects: momentum. Step 1 already in view.</div><div class="note ok" data-n="1" data-side="R" style="left:1100px;top:230px"><b>A real letter is the hero</b><em>Social proof</em><br>Reflects: trust. Evidence before the price.</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:430px"><b>₹299, with what it buys</b><em>Value framing</em><br>Reflects: fair price. One time, lifetime.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:640px"><b>A real face</b><em>Trust</em><br>Shows the person who writes your letter.</div>
+<div class="note ok" data-n="7" data-side="L" style="left:140px;top:640px"><b>Sealed success letters</b><em>Curiosity</em><br>Reflects: real outcomes you want to open.</div><div class="note ok" data-n="2" data-side="L" style="left:140px;top:420px"><b>"…with expert"</b><em>Authority</em><br>Reflects: a relationship expert is on the call.</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:200px"><b>Four steps to a date</b><em>Endowed progress</em><br>Reflects: momentum. Step 1 already in view.</div><div class="note ok" data-n="1" data-side="R" style="left:1100px;top:230px"><b>A real letter is the hero</b><em>Social proof</em><br>Reflects: trust. Evidence before the price.</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:430px"><b>₹299, with what it buys</b><em>Value framing</em><br>Reflects: fair price. One time, lifetime.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:640px"><b>Personalized letter</b><em>Effort</em><br>Reflects: written for me, not a template.</div>
 </div></div></div></section>
 
 
 <!-- 14 home decisions as UI -->
 <section class="s"><div class="fit"><div class="stg">
   <p class="k"><b>Decisions</b> <span>·</span> Home</p>
-  <h2>Four Home options, <em>one leads</em></h2>
-  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V2</span><b>Letter-first</b><em class="chip v">Not shown</em></div><small>Abstract without the match. Kept inside the story.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Wingmate-first</b><em class="chip v">Merged</em></div><small>Trust in a person. Kept as a strip.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v4" style="--s:.6"></div><div class="hvt"><span class="ot">V4</span><b>Guarantee-first</b><em class="chip v">Merged</em></div><small>One fear only. Kept as a line by the price.</small></div></div>
+  <h2>Variations of Home <em>we tried</em></h2>
+  <div class="hvr"><div class="hv pick" tabindex="0"><div class="dev" data-screen="home-new" style="--s:.62"></div><div class="hvt"><span class="ot">V1</span><b>Draft + success letters</b><em class="chip ok">Chosen</em></div><small>Shows the result. Skimmable.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v2" style="--s:.6"></div><div class="hvt"><span class="ot">V2</span><b>Letter behind gradient</b><em class="chip v">Not shown</em></div><small>Taller card, the letter sits behind the gradient.</small></div><div class="hv " tabindex="0"><div class="dev" data-screen="home-v3" style="--s:.6"></div><div class="hvt"><span class="ot">V3</span><b>Letter image first</b><em class="chip v">Not shown</em></div><small>No envelope. The letter leads, quotes below.</small></div></div>
 </div></div></section>
 
 <!-- 18 slot & pay -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Decisions</b> <span>·</span> Slot &amp; pay</p>
-  <h2>Pick a time first, pay only to <em>confirm</em></h2>
-  <div class="sp3">
-    <div><div class="dev" data-screen="wingmate" style="--s:.5"></div><span class="ot">Not approved, before money</span><p>Pointers, and reapply in 90 days. Shown first.</p></div>
-    <div><div class="dev" data-screen="slot" style="--s:.5"></div><span class="ot">Commitment before cost</span><p>Choosing a slot is a small yes. Nothing is charged.</p></div>
-    <div><div class="dev" data-screen="pay" style="--s:.5"></div><span class="ot">Risk shown</span><p>Money back if the call doesn't happen. Next to the button.</p></div>
+  <p class="k"><b>Decisions</b> <span>·</span> Eligibility</p>
+  <h2>Not approved? <em>Pointers, before any money</em></h2>
+  <div class="sp3" style="justify-content:center">
+    <div><div class="dev" data-screen="wingmate" style="--s:.62"></div><span class="ot">Not approved, before money</span><p>Pointers, and reapply in 90 days. Shown first, so nobody pays for a call that may not happen.</p></div>
   </div>
 </div></div></section>
 
@@ -449,7 +449,7 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 <div class="ahd"><p class="k"><b>Measurement</b></p><h2>What we track, <em>and where</em></h2></div>
 <div class="dev" data-screen="home-new" style="--s:.58;translate:-50% -47%"></div>
 <svg width="1600" height="900"><defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#5b3cc4" stroke-width="1.6"/></marker></defs></svg>
-<div class="note ok" data-n="8" data-side="L" style="left:140px;top:190px"><b>home_viewed</b><em>Denominator</em><br>Everyone who lands on Home. Base for every rate.</div><div class="note ok" data-n="7" data-side="L" style="left:140px;top:560px"><b>story_opened</b><em>Proof</em><br>Taps on a sealed letter. Do openers book more?</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:370px"><b>steps_seen</b><em>Clarity</em><br>Scroll depth to the steps. Does seeing them lift taps?</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:190px"><b>price_variant</b><em>A/B test</em><br>₹199 vs ₹299, 50/50. Watch tap rate → paid rate, then show-ups and approval.</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:570px"><b>cta_tapped</b><em>Intent</em><br>Find your Wingmate taps ÷ home views. Our lead number.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:390px"><b>wingmate_tapped</b><em>Trust</em><br>Taps on the Wingmate face. Does a person build trust?</div>
+<div class="note ok" data-n="8" data-side="L" style="left:140px;top:190px"><b>home_viewed</b><em>Denominator</em><br>Everyone who lands on Home. Base for every rate.</div><div class="note ok" data-n="7" data-side="L" style="left:140px;top:560px"><b>story_opened</b><em>Proof</em><br>Taps on a sealed letter. Do openers book more?</div><div class="note ok" data-n="5" data-side="L" style="left:140px;top:370px"><b>steps_seen</b><em>Clarity</em><br>Scroll depth to the steps. Does seeing them lift taps?</div><div class="note ok" data-n="3" data-side="R" style="left:1100px;top:190px"><b>price_variant</b><em>A/B test</em><br>₹199 vs ₹299, 50/50. Watch tap rate → paid rate, then show-ups and approval.</div><div class="note ok" data-n="6" data-side="R" style="left:1100px;top:570px"><b>cta_tapped</b><em>Intent</em><br>Find your Wingmate taps ÷ home views. Our lead number.</div><div class="note ok" data-n="4" data-side="R" style="left:1100px;top:390px"><b>benefits_seen</b><em>Comprehension</em><br>Card fully in view. Do they read what they get?</div>
 <div class="mstrip"><span><b>Primary</b>Home view → paid booking · about 10% today, target 15% (assumption)</span><span><b>Funnel</b>Home view → CTA tap → slot held → paid</span><span><b>Guardrails</b>Show-up, approval, post-call satisfaction</span></div>
 </div></div></div></section>
 
@@ -529,7 +529,7 @@ let cur=0;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=S.indexOf(e.target);$('ct').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${n}`;$('prog').style.width=$('prog2').style.width=`${(cur+1)/n*100}%`}})},{threshold:.6});
 S.forEach(s=>io.observe(s));
 const go=i=>S[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Home dissection','Opportunities','Insights','Priority & scope','New Home','Letter opens','Prototype','Psychology levers','Home decisions','Slot & pay','Measurement','What\'s next','Thank you'];
+const T=['Title','Problem','Storyboard','Drop-off','Benchmarking','Priority & scope','Home dissection','Opportunities','Insights','New Home','Letter opens','Prototype','Psychology levers','Home decisions','Not approved','Measurement','What\'s next','Thank you'];
 $('rl').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1}: ${T[i]}"><i></i><span>${i+1} · ${T[i]}</span></button>`).join('');
 const rb=[...$('rl').children];
 rb.forEach((b,i)=>b.onclick=()=>go(i));
@@ -547,8 +547,8 @@ const sh=id=>{const s=W.screens[id],vp=el.querySelector('.vp');vp.innerHTML=`<di
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const glide=(sc,to,ms)=>new Promise(r=>{const f=sc.scrollTop,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);sc.scrollTop=f+(to-f)*ease(k);k<1?requestAnimationFrame(st):r()};requestAnimationFrame(st)});
 const K=()=>{const vp=el.querySelector('.vp');return vp.getBoundingClientRect().width/vp.offsetWidth};
-const pos=(t)=>{const vp=el.querySelector('.vp'),a=t.getBoundingClientRect(),b=vp.getBoundingClientRect(),k=K();return{x:(a.left-b.left)/k,y:(a.top-b.top)/k,w:a.width/k,h:a.height/k}};
-const tap=async(sel,keep)=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');const p=pos(t);const d=document.createElement('i');d.className='tapr';d.style.left=p.x+p.w/2+'px';d.style.top=p.y+p.h/2+'px';vp.appendChild(d);d.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:260,fill:'forwards'});await wait(450);return d};
+const pos=(t)=>{const vp=el.querySelector('.ph')||el.querySelector('.vp'),a=t.getBoundingClientRect(),b=vp.getBoundingClientRect(),k=b.width/vp.offsetWidth;return{x:(a.left-b.left)/k,y:(a.top-b.top)/k,w:a.width/k,h:a.height/k}};
+const tap=async(sel,keep)=>{const t=el.querySelector(sel),vp=el.querySelector('.vp');const p=(()=>{const a=t.getBoundingClientRect(),c=vp.getBoundingClientRect(),k=K();return{x:(a.left-c.left)/k,y:(a.top-c.top)/k,w:a.width/k,h:a.height/k}})();const d=document.createElement('i');d.className='tapr';d.style.left=p.x+p.w/2+'px';d.style.top=p.y+p.h/2+'px';vp.appendChild(d);d.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:260,fill:'forwards'});await wait(450);return d};
 const to=(sc,t,off)=>{const k=K();return sc.scrollTop+(t.getBoundingClientRect().top-sc.getBoundingClientRect().top)/k-off};
 const swipe=async(sc,t,ms)=>{const vp=el.querySelector('.vp'),W0=vp.offsetWidth,H0=vp.offsetHeight;const d=document.createElement('i');d.className='tapr';d.style.left=W0*.7+'px';d.style.top=H0*.55+'px';vp.querySelector('.ph').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'});const dist=Math.min(180,Math.abs(t-sc.scrollTop)*.5);const a=d.animate([{transform:'translateY(0)'},{transform:`translateY(${-dist}px)`}],{duration:ms,easing:E0,fill:'forwards'});await glide(sc,t,ms);await d.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished;d.remove()};
 const E0='cubic-bezier(.65,0,.35,1)';
@@ -558,24 +558,26 @@ new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()}).observe
 async function loop(){run=true;
  while(on){
   sh('home-new');await wait(1200);
-  const sc=el.querySelector('.hm-sc');await glide(sc,sc.scrollHeight,1300);await wait(400);
-  const card=el.querySelector('.hm-e .hm-ev'),clue=await tap('.hm-e');
-  const vp=el.querySelector('.vp'),p=pos(card),W0=vp.offsetWidth,H0=vp.offsetHeight,sv=sc.scrollTop,ph0=vp.querySelector('.ph');
-  const ov=document.createElement('div');ov.className='ovl';ov.style.background='rgba(0,0,0,.9)';ph0.appendChild(ov);
+  const sc=el.querySelector('.hm-sc');sc.scrollTop=sc.scrollHeight;await wait(300);
+  const card=el.querySelector('.hm-e .hm-env'),clue=await tap('.hm-e');
+  const vp=el.querySelector('.vp'),p=pos(card),ph0=vp.querySelector('.ph'),W0=ph0.offsetWidth,H0=ph0.offsetHeight,sv=sc.scrollTop;
+  const ov=document.createElement('div');ov.className='ovl';ov.style.background='rgba(0,0,0,.9)';ov.style.backdropFilter='blur(6px)';ph0.appendChild(ov);
   const E='cubic-bezier(.65,0,.35,1)';
-  ov.animate([{opacity:0},{opacity:1}],{duration:700,easing:E,fill:'forwards'});
+  ov.animate([{opacity:0},{opacity:1}],{duration:900,easing:E,fill:'forwards'});
   clue.remove();
-  const FW=W0*1.12,FH=FW*320/360,FL=-W0*.06,FT=H0+6-FH,s0=p.w/FW;
-  const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px`;
+  const FW=W0*1.12,FH=FW*300/360,FL=-W0*.06,FT=H0+6-FH,s0=p.w/FW;
+  const fly=document.createElement('div');fly.className='fly';fly.style.cssText=`left:${FL}px;top:${FT}px;width:${FW}px;height:${FH}px;transform-origin:0 0`;
   const paper=(x,y,r,c)=>`<g transform="rotate(${r} ${x+95} ${y+75})"><rect x="${x}" y="${y}" width="190" height="150" rx="4" fill="${c}"/><g stroke="#b58f62" stroke-width="2" stroke-linecap="round"><path d="M${x+18} ${y+34}h110M${x+18} ${y+54}h140M${x+18} ${y+74}h100"/></g></g>`;
-  fly.innerHTML=`<svg viewBox="0 0 360 320"><defs><linearGradient id="fe1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3cc4"/><stop offset="1" stop-color="#9a7cff"/></linearGradient><linearGradient id="fe2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2fa6"/><stop offset="1" stop-color="#6a4ae0"/></linearGradient></defs><rect y="130" width="360" height="190" rx="10" fill="#1e1347"/><path class="fo" d="M0 130L180 18L360 130z" fill="#3a2680"/><g class="fl">${paper(80,70,5,'#d9bd92')}${paper(40,60,-4,'#e2c8a0')}</g><path d="M0 130L180 236L360 130V320H0z" fill="url(#fe1)"/><path d="M0 320L150 214M360 320L210 214" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><g class="fc"><path d="M0 130L180 236L360 130z" fill="url(#fe2)"/><circle cx="180" cy="222" r="15" fill="#fff"/><path d="M180 229c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10z" fill="#5b3cc4"/></g></svg>`;
+  const q=card.querySelector('.hm-q').textContent,nm=card.querySelector('.hm-n').innerHTML;
+  fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl"></g>${W.env.F}</svg><div class="fq" style="position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;transform:scale(${1/s0});transform-origin:0 0"><p style="position:absolute;left:14px;right:14px;top:50%;margin:0;text-align:center;font:400 16px/1.05 'Instrument Serif',serif;color:#6b4a1f">${q}</p><small style="position:absolute;left:0;right:0;bottom:8%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291">${nm}</small></div><div class="fx" style="position:absolute;left:0;right:0;top:99%;height:24%;background:#e5dac0;border-radius:0 0 8px 8px"></div>`;
   ph0.appendChild(fly);
-  const tx=p.x-FL,ty=p.y+p.h-FH*s0-FT,cx=(tx*.35)-70,cy=ty*.4,N=30,D=1500,kf=[];
+  const N=70,D=1500,kf=[],tx=p.x-FL,ty=p.y-FT,BX=W0*.07,BY=H0*.2;
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  for(let i=0;i<=N;i++){const t=ez(i/N),u=1-t,x=u*u*tx+2*u*t*cx,y=u*u*ty+2*u*t*cy,sc=s0+(1-s0)*t;kf.push({transform:`translate(${x}px,${y}px) scale(${sc})`,offset:i/N})}
+  for(let i=0;i<=N;i++){const t=i/N,e=ez(t),u=4*e*(1-e);kf.push({transform:`translate(${tx*(1-e)+BX*u}px,${ty*(1-e)-BY*u}px) scale(${s0+(1-s0)*e})`,offset:t})}
   card.style.visibility='hidden';
+  fly.querySelector('.fx').animate([{opacity:1},{opacity:0}],{duration:D*.3,fill:'forwards'});fly.querySelector('.fq').animate([{opacity:1},{opacity:0}],{duration:D*.25,easing:'ease-out',fill:'forwards'});
   const part=(q,from,to,t0,t1)=>fly.querySelector(q).animate([{transform:from},{transform:to}],{duration:D*(t1-t0),delay:D*t0,easing:E,fill:'both'});
-  part('.fc','scaleY(1)','scaleY(0)',.2,.5);part('.fo','scaleY(0)','scaleY(1)',.4,.7);part('.fl','translateY(30px)','translateY(-10px)',.1,1);
+  part('.fc','scaleY(1)','scaleY(0)',.3,.6);part('.fo','scaleY(0)','scaleY(1)',.5,.8);
   await fly.animate(kf,{duration:D,easing:'linear',fill:'forwards'}).finished;
   const ph=sh('journey');ph.querySelector('.jx').classList.add('pre');el.querySelector('.hm-sc').scrollTop=sv;await wait(3200);
   const jr=el.querySelector('.jr');
