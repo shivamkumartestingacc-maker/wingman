@@ -273,6 +273,6 @@
 .hn .nav{height:88px;box-shadow:0 -1px 0 #e8e5ee;padding-top:12px}
 .hn .nav span{gap:5px;font:500 11.5px/1 var(--sans);color:#9a95a6}
 .hn .nav svg{width:24px;height:24px;stroke-width:1.5;stroke:#9a95a6}
-.hn .nav span.on{color:#14101f;font-weight:700}
-.hn .nav span.on svg{stroke:#14101f;fill:#14101f;stroke-width:2}
+.hn .nav span.on{color:#5b3cc4;font-weight:700}
+.hn .nav span.on svg{stroke:#5b3cc4;fill:#5b3cc4;stroke-width:2}
 .hn .nav .mid{color:#9a95a6;font-weight:500}.hn .nav .mid svg{stroke:#9a95a6;stroke-width:1.5}
