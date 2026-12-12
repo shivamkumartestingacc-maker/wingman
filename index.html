@@ -571,7 +571,7 @@ async function loop(){run=true;
   const q=card.querySelector('.hm-q').textContent,nm=card.querySelector('.hm-n').innerHTML;
   fly.innerHTML=`<svg viewBox="0 0 360 300">${W.env.G}${W.env.B}<g class="fl"></g>${W.env.F}</svg><div class="fq" style="position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;transform:scale(${1/s0});transform-origin:0 0"><p style="position:absolute;left:14px;right:14px;top:38%;margin:0;text-align:center;font:400 16px/1.05 'Instrument Serif',serif;color:#6b4a1f">${q}</p><small style="position:absolute;left:0;right:0;bottom:9%;text-align:center;font:500 10.5px/1 var(--sans);color:#a9a291">${nm}</small></div>`;
   ph0.appendChild(fly);
-  const N=70,D=1500,kf=[],tx=p.x-FL,ty=p.y-FT,BX=W0*.28,BY=H0*.5;
+  const N=70,D=1500,kf=[],tx=p.x-FL,ty=p.y-FT,BX=W0*.07,BY=H0*.2;
   const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   for(let i=0;i<=N;i++){const t=i/N,e=ez(t),u=4*e*(1-e);kf.push({transform:`translate(${tx*(1-e)+BX*u}px,${ty*(1-e)-BY*u}px) scale(${s0+(1-s0)*e})`,offset:t})}
   card.style.visibility='hidden';
