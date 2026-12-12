@@ -171,23 +171,22 @@ ${sb}
 
 const homeNew = `
 ${sb}
-<div class="body">
+<div class="body hh">
   <div class="top"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
-  
-  ${prog(0)}
-  <div class="hn-card hn-call">
-    <h3>A letter that finds your match.</h3>
-    <div class="hn-w"><img src="${advImg}" alt=""><div><b>Your Wingmate</b><small>Relationship expert · human behaviour &amp; emotion</small></div></div>
-    <ul class="hn-get">
-      <li>${tick}<span><b>Your letter</b>, written after one 30-min video call</span></li>
-      <li>${tick}<span><b>Matches at 12:00 PM</b>, each sent with your letter</span></li>
-      <li>${tick}<span><b>Lifetime access.</b> No subscription.</span></li>
-    </ul>
-    <div class="hn-pay"><div><b>₹299</b><small>One time, everything included</small></div><button>Choose a time</button></div>
-    <div class="hn-ref">${shield} Call doesn't happen? Full refund.</div>
+  <h1 class="hh-h">A little help<br>in finding <span class="hh-l">love.</span></h1>
+  <p class="hh-s">Real letters. A Wingmate by your side.</p>
+  <div class="hh-ltr">
+    <img src="${envImg}" alt="">
+    <div><span class="hh-tag">Illustrative letter</span><p>“The date was easy. She’s exactly who I wanted.”</p><small>Rohan, 28 · Bangalore</small></div>
   </div>
-  <div class="hn-sec"><b>Letters that led to dates</b><small>Illustrative</small></div>
-  <div class="hn-row">${`<div class="hn-s"><div class="hn-e"><img src="${envImg}" alt=""></div><p>"The date was easy. She is exactly who I wanted."</p><small>Meera & Karan · Pune</small></div><div class="hn-s"><div class="hn-e"><img src="${envImg}" alt=""></div><p>"My letter sounded like me. He had read it twice."</p><small>Aditi & Rohan · Bengaluru</small></div><div class="hn-s"><div class="hn-e"><img src="${envImg}" alt=""></div><p>"Three weeks of chat, then a real date. No games."</p><small>Neha & Vikram · Mumbai</small></div>`}</div>
+  <div class="hh-wm"><img src="${advImg}" alt=""><div><b>Meet your Wingmate</b><small>A relationship expert who helps you find better matches.</small></div><i>›</i></div>
+  <div class="hh-pr">
+    <div class="hh-p"><b>₹299</b><small>One-time, lifetime access</small></div>
+    <ul><li>${tick}Matched with real people</li><li>${tick}30-min guided video call</li><li>${tick}Money-back if no call</li></ul>
+  </div>
+  <button class="hbtn hh-b">Find your Wingmate <span>›</span></button>
+  <div class="hh-r">${shield}<span>Call doesn’t happen? <u>Get your money back.</u></span></div>
+  <div class="hh-pgw">${prog(0)}</div>
   <nav class="nav">
     <span class="on">${ico.home('#4b2fa6')}Home</span>
     <span>${ico.heart('#9a93ad')}Matches</span>
