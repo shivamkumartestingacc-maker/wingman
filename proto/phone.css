@@ -796,3 +796,6 @@
 .hn .hm-lt .hm-n{z-index:2;bottom:8%}
 .hn .hm-lt .hm-env{background:linear-gradient(transparent 80%,#e5dac0 80%)}
 .hn .hm-lt .hm-row{margin-top:-24px}
+/* letters = separate card, spaced from the price card */
+.hn .hm-d.gc{border-radius:18px;margin-bottom:14px}
+.hn .hm-lt{margin-top:0;border-radius:20px;box-shadow:0 3px 8px rgba(0,0,0,.08)}
