@@ -73,7 +73,7 @@ const cv=$('cv'),world=$('world');
 const st={x:0,y:0,z:1,i:0,playing:false,t:null,ann:false,edit:false};
 const PS=W.flows.proposed.steps;
 
-const cap=id=>{const s=W.screens[id];return `<figcaption>${s.name}<small>${s.kind==='ghost'?'Placeholder':'Live'}</small></figcaption>`};
+const cap=id=>{const s=W.screens[id];return `<figcaption>${s.name}<small>${s.kind==='ghost'?'Placeholder':s.kind==='now'?'Live':'Designed'}</small></figcaption>`};
 const fig=(id,i,n)=>`<figure data-id="${id}"><div class="dev" data-screen="${id}"></div>${cap(id)}</figure>${i<n-1?'<div class="ar"><svg width="44" height="14" viewBox="0 0 44 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h38M34 2l6 5-6 5"/></svg></div>':''}`;
 
 function build(){
