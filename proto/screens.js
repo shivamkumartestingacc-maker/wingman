@@ -249,8 +249,8 @@ ${sb}
 
 const journey = homeNew + journeyOv;
 const hv=(hero)=>homeNew.replace(/<!--hero-->[\s\S]*?<!--\/hero-->/,hero).replace(/ data-pin="\d"/g,'');
-const homeV2=hv(`<div class="hm-img v2"><div class="jp"><small>A LETTER</small><h4>About Meera</h4><p>Warm and direct, slow to trust. Wants someone who stays calm in a disagreement.</p></div></div>`);
-const homeV3=hv(`<div class="hm-img v3"><img src="${advImg}" alt=""><b>Meet your Wingmate</b></div>`);
+const homeV2=homeNew.replace('class="hm-d gc"','class="hm-d gc gcv2"').replace('Get your<br>letter<br>ready!','Get your letter ready!').replace(/ data-pin="\d"/g,'');
+const homeV3=homeNew.replace(/<div class="hm-env"><svg[\s\S]*?<\/svg>/g,`<div class="hm-env hm-img3"><img src="${AP}letter.png" alt="">`).replace(/ data-pin="\d"/g,'');
 const homeV4=hv(`<div class="hm-img v4">${shield.replace(/14/g,'34')}<b>Money back if the call doesn't happen</b></div>`);
 
 /* Placeholder: screen name, one-line intent, and the content blocks it must carry. */
@@ -272,8 +272,8 @@ window.W = {
     'onb':{name:'Onboarding · 4 taps',kind:'hn',html:onb,note:'One question per screen. Answers brief the Wingmate.'},
     'home-new':{name:'Home · proposed',kind:'hn',html:homeNew,
       note:'P0. Progress toward a date, a named expert, price and refund up front, letters as proof.'},
-    'home-v2':{name:'Home · V2 letter-first',kind:'hn',html:homeV2,note:'Not chosen. Abstract without the match.'},
-    'home-v3':{name:'Home · V3 Wingmate-first',kind:'hn',html:homeV3,note:'Not chosen. Kept as a strip.'},
+    'home-v2':{name:'Home · V2 letter behind gradient',kind:'hn',html:homeV2,note:'Not chosen. Taller card, letter behind the gradient.'},
+    'home-v3':{name:'Home · V3 letter image first',kind:'hn',html:homeV3,note:'Not chosen. Letter image leads, quotes below.'},
     'home-v4':{name:'Home · V4 guarantee-first',kind:'hn',html:homeV4,note:'Not chosen. Kept as a line by the price.'},
     'story':{name:'Story · tap-through',kind:'hn sy',html:story,note:'Illustrative story. Replace with real, consented stories.'},
     'letters':{name:'Sample letters',kind:'hn',html:letters,note:'Proof before price. Three illustrative letters, swipeable.'},
