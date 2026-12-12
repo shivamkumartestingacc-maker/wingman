@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wingmann prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Serif+Display&family=Caveat:wght@400;600&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="phone.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#f4f3f8;display:grid;place-items:center}
+.dev .vp .ph{transition:translate .5s var(--ease),opacity .5s var(--ease)}
+.dev .vp .ph.in{translate:60px 0;opacity:0}.dev .vp .ph.out{translate:-40px 0;opacity:0}
+.dev .vp .ph.back.in{translate:-60px 0}.dev .vp .ph.back.out{translate:40px 0}
+</style></head><body>
+<div id="player"></div>
+<script src="screens.js"></script>
+<script>
+{
+const PS=W.flows.proposed.steps;let i=0;
+const pl=document.getElementById('player');
+const fit=()=>Math.min(1,(innerHeight-24)/880);
+const ph=(id,c='')=>{const s=W.screens[id];return `<div class="ph ${s.kind} ${c}">${s.html}</div>`};
+const draw=()=>{pl.innerHTML=`<div class="dev" style="--s:${fit()}">${W.frame(ph(PS[i]))}</div>`};
+function go(j){
+  if(j===i||j<0)return;const dir=j>i?'':' back';i=j;
+  const vp=pl.querySelector('.vp');
+  if(!vp||matchMedia('(prefers-reduced-motion:reduce)').matches)return draw();
+  const old=vp.querySelector('.ph:not(.out)');vp.insertAdjacentHTML('beforeend',ph(PS[i],'in'+dir));
+  const nw=vp.lastElementChild;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('in');old.className+=' out'+dir}));
+  setTimeout(()=>old.remove(),520);
+}
+pl.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const j=PS.indexOf(g.dataset.go);if(j>=0)go(j)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('close-proto','*')});addEventListener('resize',draw);draw();
+}
+</script></body></html>
