@@ -117,6 +117,25 @@ td b{color:var(--ink)}
 .rl button span{position:absolute;left:34px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--ink);color:#fff;font-size:10px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
 .rl button:hover span,.rl button:focus-visible span{opacity:1}
 @media(max-width:700px){.rl{display:none}}
+
+/* funnel */
+.fnc{border:1px solid var(--line);border-radius:20px;background:#fff;margin-top:28px;padding:30px 28px 22px;box-shadow:0 14px 40px -28px rgba(38,37,102,.3)}
+.fn{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.fn:before{content:"";position:absolute;left:12.5%;right:12.5%;top:77px;border-top:2px dotted #c4bfd9}
+.nd{text-align:center;display:flex;flex-direction:column;align-items:center}
+.nd .top{height:60px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.nd .top b{font:600 32px/1 var(--sans);letter-spacing:-.02em}
+.nd .top small{font-size:15px;color:var(--grey)}
+.nd i{display:block;width:16px;height:16px;border-radius:50%;background:#2a1a5e;margin:9px 0 14px;position:relative}
+.nd.hot i{width:26px;height:26px;margin:4px 0 9px;background:var(--magenta);box-shadow:0 0 0 7px rgba(216,70,127,.16)}
+.nd p{margin:0;font-size:18px;font-weight:500;line-height:1.3}
+.nd .foc{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--magenta)}
+.nd .ten{font:600 28px/1.2 var(--sans)}
+.toast{display:inline-flex;align-items:center;font-size:16px;font-weight:600;color:#d92d3f;background:#fdecee;border:1px solid #f6c4ca;border-radius:12px;padding:8px 14px;box-shadow:0 8px 20px -12px rgba(217,45,63,.5)}
+.after{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--grey)}
+.after em{font-style:normal;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:14px;color:var(--grey)}
+.fp{margin-top:16px;background:#f3ecff;border-radius:18px;padding:20px 26px;font-size:17px;line-height:1.5;color:#3a3650}
+.fp b{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -172,14 +191,18 @@ td b{color:var(--ink)}
 
 <!-- 4 -->
 <section class="s"><div class="fit"><div class="stg">
-  <p class="k"><b>Flow review</b></p>
+  <p class="k"><b>Flow review</b> <span>·</span> per 100 sign-ups</p>
   <h2>The ask arrives before <em>any value</em> does</h2>
-  <div class="rail" id="rail"></div>
-  <div class="g g3" style="margin-top:44px">
-    <div class="card t"><h3>Ask before value</h3><p>No profile, match or letter is seen before ₹299.</p></div>
-    <div class="card t"><h3>Process, not outcome</h3><p>Home explains steps. It never shows what happens at the end.</p></div>
-    <div class="card t"><h3>Questions at the button</h3><p>Who is the Wingmate? What if I'm not approved? What if the call never happens?</p></div>
+  <div class="fnc">
+    <div class="fn">
+      <div class="nd"><div class="top"><b>100</b></div><i></i><p>Signed up</p></div>
+      <div class="nd"><div class="top"><small>Most finish</small></div><i></i><p>Onboarded</p></div>
+      <div class="nd hot"><div class="top"><small>Home screen</small></div><i></i><p>Sees the ₹299 ask<span class="foc">Special focus</span></p></div>
+      <div class="nd"><div class="top"><span class="toast">Drop-off 90% ↓</span></div><i></i><p>Books and pays<br><b class="ten">10</b></p></div>
+    </div>
+    <div class="after"><span>After booking, untouched by the drop:</span><em>30-min call</em><em>Letter</em><em>Quiz &amp; vibe</em><em>First picks</em><em>Letters 12:00 PM</em><em>2-day chat</em><em>Date</em></div>
   </div>
+  <div class="fp"><b>Nine in ten sign-ups stop at this one screen.</b>They have not seen a person, a result, or what happens if they aren't approved. The steps after it, from the call to the date, aren't where the drop happens. People never reach them.</div>
 </div></div></section>
 
 <!-- 5 levers -->
@@ -409,9 +432,6 @@ fill('sbx',[
   ['30 minutes, on video, with a stranger.','Not today.'],
   ['She closes the app and doesn\'t return.','',1]
 ],([t,q,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><u>${i+1}</u>Illustration</div><div class="tx"><p>${t}</p>${q?`<q>"${q}"</q>`:'<q style="color:var(--magenta)">Drop-off</q>'}</div></div>`);
-
-fill('rail',[['Sign up'],['Onboarding'],['Home<br>₹299 ask','x'],['Pick slot','gr'],['30-min call','gr'],['Letter','gr'],['Quiz','gr'],['First picks','gr'],['Letters<br>12:00 PM','gr'],['2-day chat','gr'],['Date','gr']],
-  ([t,c])=>`<div class="${c||''}"><i></i>${t}${c==='x'?'<br>90% leave':''}</div>`);
 
 fill('lev',[
   ['Social proof','People like me did this','Story strip'],
