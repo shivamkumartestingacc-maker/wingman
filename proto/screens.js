@@ -67,10 +67,12 @@ const lock = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke
 const cup = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7a4a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg>`;
 const tile = svg => `<span class="pg-t">${svg}</span>`;
 const prog = (cur=0) => {
-  const st=[['ic-letter.png','Letter drafting'],['ic-match.png','Matching'],['ic-date.png','Date']],at=Math.min(2,Math.max(0,cur-1));
-  return `<div class="hn-card sp sp3">
-    <div class="sp-h"><b>You are just a few steps away from your date</b></div>
-    <div class="sp-g">${st.map(([i,l],n)=>`<div class="sp-c${n===at?' next':''}"><span class="sp-i"><img src="${AP}${i}" alt=""></span><b>${l}</b></div>`).join('')}</div>
+  const ic=[null,null,'ic-letter.png','ic-match.png','ic-date.png'],lb=['Sign up','Onboarding','Letter drafting','Matching','Date'],at=2+Math.min(2,Math.max(0,cur-1));
+  const chk='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  return `<div class="hn-card sp pgb">
+    <b class="pgb-t">You are just a few steps away from your date</b>
+    <div class="pgb-trk"><i class="pgb-f" style="width:${(at+.5)*20+10}%"></i>${lb.map((l,n)=>`<span class="pgb-n ${n<at?'done':n===at?'cur':'todo'}">${ic[n]?`<img src="${AP}${ic[n]}" alt="">`:chk}</span>`).join('')}</div>
+    <div class="pgb-l">${lb.map((l,n)=>`<small class="${n===at?'cur':n<at?'done':''}">${l}</small>`).join('')}</div>
   </div>`};
 
 const onb = `
@@ -221,6 +223,7 @@ ${sb}
 <div class="body hm">
   <div class="top" data-pin="8"><span class="ic">${ico.menu}</span><b>Wingmann</b><span class="ic">${ico.bell}</span></div>
   <div class="hm-sc">
+    <div class="hm-hi">Good afternoon, Shivam</div>
     <div data-pin="5">${prog(0)}</div>
     <div class="hm-d gc">
       <div class="gc-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
