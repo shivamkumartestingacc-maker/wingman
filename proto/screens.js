@@ -200,7 +200,7 @@ ${sb}
 const DATE=['dinner.jpg'];
 const stamp=(f,k=0)=>`<div class="stp" style="--k:${k}"><img src="${AP}${f}" alt=""></div>`;
 const jStory=(x,i)=>`<div class="jr">
-  <div class="jr-who"><div class="jx-dots">${[0,1,2].map(n=>`<i${n===i?' class="on"':''}></i>`).join('')}</div><b>${x.a} &amp; ${x.b}</b><small>${x.c} · illustrative</small></div>
+  <div class="jr-who"><b>${x.a} &amp; ${x.b}</b><small>${x.c} · illustrative</small></div>
   <div class="jr-in">
     <div class="jl jl1"><div class="jp"><small>A LETTER</small><h4>About ${x.a}</h4><p>${x.t1}</p><em>Her Wingmate</em><i class="jst">♥</i></div></div>
     <div class="jn jn1"><svg viewBox="0 0 60 40" width="54" height="36"><path d="M4 6c14 2 30 10 40 26" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round"/><path d="M36 30l9 4 1-10" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Her Wingmate wrote this after one 30-min call</span></div>
@@ -221,6 +221,7 @@ const envBack=`<svg class="jx-back" viewBox="0 0 360 300" aria-hidden="true">${E
 const envFront=`<div class="jx-env"><svg viewBox="0 0 360 300" aria-hidden="true">${ENV_G}${ENV_F}</svg><button class="hbtn jx-b2" data-go="wingmate">Get my letter drafted</button></div>`;
 const journeyOv = `
 <div class="body jx">
+  <div class="jx-sb">${sb}</div>
   <span class="jx-bk" data-go="home-new">‹</span><span class="jx-x" data-go="home-new">✕</span>
   ${envBack}
   <div class="jx-row">${STO.map(jStory).join('')}</div>
