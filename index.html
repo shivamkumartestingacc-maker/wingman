@@ -54,11 +54,11 @@ h3{font:600 15px/1.2 var(--sans);margin:0 0 8px}
 .card{border:1px solid var(--line);border-radius:22px;padding:24px 26px;background:#fff}
 .card p,.card li{color:var(--grey);font-size:17px;line-height:1.4;margin:0}
 .card.t{background:var(--soft);border:0}
-.dr{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:20px 30px;border-radius:22px;background:#1e1440;color:#fff;box-shadow:0 18px 40px -22px rgba(60,30,130,.7)}
+.dr{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:20px 30px;border-radius:22px;background:linear-gradient(90deg,#ffd89a 0%,#ffc58a 15%,#c4adf3 27%,#7d5fc4 37%,#5b3cc4 70%,#4f3a8a 100%);color:#1e1440;box-shadow:0 18px 34px -18px rgba(60,30,160,.5)}
 .dr h3{margin:0;font:400 31px/1.2 "Instrument Serif",serif;white-space:nowrap}
-.dr mark{background:linear-gradient(180deg,#f3edff,#e3d8fb);color:#5b3cc4;padding:0 12px;border-radius:10px;box-shadow:0 0 0 1px #d6c9f4}
-.dr mark.n{background:none;box-shadow:none;color:#cbb8ff;padding:0;font-style:italic}
-.dr p{margin:0;font-size:17px;line-height:1.45;color:#d9d0f0}
+.dr mark{background:linear-gradient(180deg,#f3edff,#e3d8fb);color:#5b3cc4;padding:0 12px;border-radius:10px;box-shadow:0 0 0 1px #d6c9f4,0 6px 16px -6px rgba(40,20,100,.4)}
+.dr mark.n{background:none;box-shadow:none;color:#1e1440;padding:0;font-style:italic}
+.dr p{margin:0 0 0 46px;font-size:16px;line-height:1.45;color:#fff;text-shadow:0 1px 10px rgba(60,30,130,.35)}
 .take{margin-top:26px;padding:22px 26px;border-radius:20px;background:var(--soft);font-size:18px;line-height:1.4}
 .take b{display:block;font-size:14px;color:var(--grey);font-weight:600;margin-bottom:6px}
 ul.lc{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
@@ -117,6 +117,19 @@ ul.lb.sm li{font-size:15px;line-height:1.4}ul.lb.sm li b{font-size:14px}ul.lb.sm
 .sc q{display:block;margin-top:8px;font:500 14px/1.2 var(--sans);color:var(--violet)}
 .sc q:before,.sc q:after{content:none}
 .sc.drop{border-color:#f3c6d4}
+/* stamp cards */
+.sw{position:relative;transition:transform .35s cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 0 .6px #b9aed6) drop-shadow(0 8px 10px rgba(60,30,130,.1))}
+.sw:nth-child(odd):hover{transform:rotate(-2.2deg) translateY(-6px)}.sw:nth-child(even):hover{transform:rotate(2deg) translateY(-6px)}
+.sw:before,.sw:after{content:"";position:absolute;inset:18px -6px -26px 8px;opacity:0;transition:opacity .35s;pointer-events:none;z-index:0}
+.sw:before{background:rgba(70,40,150,.55);filter:blur(18px);border-radius:20px}
+.sw:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .12 0 0 0 0 .5 0 0 0 1.6 -.35'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent 100%);mask:radial-gradient(closest-side,#000 40%,transparent 100%)}
+.sw:hover:before{opacity:.75}.sw:hover:after{opacity:.9}
+.sw .sc{position:relative;z-index:1;height:100%;box-sizing:border-box;border:0;border-radius:0;padding:16px;background:#fffdf8;
+ -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 18px) calc(100% - 18px) no-repeat,radial-gradient(circle at 9px 0,#0000 5px,#000 5.5px) 0 0/18px 9px repeat-x,radial-gradient(circle at 9px 9px,#0000 5px,#000 5.5px) 0 100%/18px 9px repeat-x,radial-gradient(circle at 0 9px,#0000 5px,#000 5.5px) 0 0/9px 18px repeat-y,radial-gradient(circle at 9px 9px,#0000 5px,#000 5.5px) 100% 0/9px 18px repeat-y;
+ mask:linear-gradient(#000 0 0) center/calc(100% - 18px) calc(100% - 18px) no-repeat,radial-gradient(circle at 9px 0,#0000 5px,#000 5.5px) 0 0/18px 9px repeat-x,radial-gradient(circle at 9px 9px,#0000 5px,#000 5.5px) 0 100%/18px 9px repeat-x,radial-gradient(circle at 0 9px,#0000 5px,#000 5.5px) 0 0/9px 18px repeat-y,radial-gradient(circle at 9px 9px,#0000 5px,#000 5.5px) 100% 0/9px 18px repeat-y}
+.sw .sc.drop{background:#fff3f4}
+.sw .sc .im{border-radius:3px;box-shadow:0 0 0 1px #e6dfd0}
+.sw .sc .tx{padding:12px 4px 4px}
 /* rail */
 .rail{display:flex;margin-top:40px}
 .rail div{flex:1;position:relative;text-align:center;font-size:14px;color:var(--grey);line-height:1.25}
@@ -491,7 +504,7 @@ fill('sbx',[
   ['Onboarding','They actually get me.','She answers what she is looking for.'],
   ['The ask','₹299 before I\'ve seen anyone?','Home asks for a paid 30-min video call.'],
   ['Drop-off','Maybe later.','She closes the app and never returns.',1]
-],([s,q,t,d],i)=>`<div class="sc${d?' drop':''}"><div class="im"><img src="proto/sb/${i+1}.jpg" alt=""></div><div class="tx"><small>0${i+1} · ${s}</small><b>"${q}"</b><p>${t}</p>${d?'<span class="sdp">90% stop here</span>':''}</div></div>`);
+],([s,q,t,d],i)=>`<div class="sw"><div class="sc${d?' drop':''}"><div class="im"><img src="proto/sb/${i+1}.jpg" alt=""></div><div class="tx"><small>0${i+1} · ${s}</small><b>"${q}"</b><p>${t}</p>${d?'<span class="sdp">90% stop here</span>':''}</div></div></div>`);
 W.mount();
 
 /* scale the 1600x900 stage to the viewport */
