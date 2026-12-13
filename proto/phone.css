@@ -1187,3 +1187,4 @@
 .hn .body.jx:before{content:"";position:absolute;left:0;right:0;top:0;height:50px;background:#000;z-index:7}
 .hn .jr-who{padding-top:14px}
 .hn .jx-sb{position:absolute;left:0;right:0;top:0;z-index:9;color:#fff}.hn .jx-sb .stb{color:#fff}.hn .jx-sb .stb svg{fill:#fff;stroke:none}
+.hn .jr-who{align-self:stretch;width:100%;box-sizing:border-box;text-align:left}.hn .jr-who b,.hn .jr-who small{padding-left:46px;text-align:left}
