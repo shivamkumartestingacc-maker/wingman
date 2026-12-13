@@ -54,6 +54,11 @@ h3{font:600 15px/1.2 var(--sans);margin:0 0 8px}
 .card{border:1px solid var(--line);border-radius:22px;padding:24px 26px;background:#fff}
 .card p,.card li{color:var(--grey);font-size:17px;line-height:1.4;margin:0}
 .card.t{background:var(--soft);border:0}
+.dr{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:20px 30px;border-radius:22px;background:#1e1440;color:#fff;box-shadow:0 18px 40px -22px rgba(60,30,130,.7)}
+.dr h3{margin:0;font:400 31px/1.2 "Instrument Serif",serif;white-space:nowrap}
+.dr mark{background:linear-gradient(180deg,#f3edff,#e3d8fb);color:#5b3cc4;padding:0 12px;border-radius:10px;box-shadow:0 0 0 1px #d6c9f4}
+.dr mark.n{background:none;box-shadow:none;color:#cbb8ff;padding:0;font-style:italic}
+.dr p{margin:0;font-size:17px;line-height:1.45;color:#d9d0f0}
 .take{margin-top:26px;padding:22px 26px;border-radius:20px;background:var(--soft);font-size:18px;line-height:1.4}
 .take b{display:block;font-size:14px;color:var(--grey);font-weight:600;margin-bottom:6px}
 ul.lc{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
@@ -190,7 +195,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 .hl3{display:grid;gap:22px;margin-top:26px}.hl3 h3{margin:10px 0 6px;font-size:22px}.hl3 p{margin:0;font-size:16px;line-height:1.45;color:var(--grey)}
 .hl3 .ot{width:auto;display:inline-block;padding:5px 12px}
 .bm{display:grid;grid-template-columns:1fr 360px;gap:36px;margin-top:20px}
-.mx{position:relative;height:560px;border-radius:22px;background:var(--soft)}
+.mx{position:relative;height:500px;border-radius:22px;background:var(--soft)}
 .ax{position:absolute;background:#d5d0e6}.ax.h{left:4%;right:4%;top:50%;height:2px}.ax.v{top:4%;bottom:4%;left:50%;width:2px}
 .mx .l{position:absolute;text-decoration:none;font-size:13px;font-weight:600;color:var(--grey)}
 .t1{left:14px;top:50%;translate:0 8px}.t2{right:14px;top:50%;translate:0 8px}.t3{left:50%;top:10px;translate:-50%}.t4{left:50%;bottom:10px;translate:-50%}
@@ -199,7 +204,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
 .bp img{width:80px;height:142px;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 8px 18px -10px rgba(40,30,80,.5);margin-bottom:4px}
 .bp.me{width:210px;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:14px;border-radius:20px;background:#5b3cc4;box-shadow:0 14px 30px -12px rgba(91,60,196,.7)}
 .bp.me b{font-size:16px;color:#fff}.bp.me span{font-size:12px;color:#e4dcff}.bp.me .dev{margin:-32px 0 -30px -26px}.bp.me>div:last-child{display:grid;gap:4px}
-.vsc{display:grid;gap:14px;align-content:start}.vsc .card{margin:0}
+.vsc{display:grid;gap:14px;align-content:start}.vsc .card{margin:0}.vsc .card{padding:16px 22px}.vsc .card p{font-size:15.5px;margin:6px 0}.vsc .card li{font-size:15.5px}.vsc .card ul{margin:6px 0 0}
 .note.ok{background:linear-gradient(180deg,#fbf9ff,#efe8fe);color:#1a1038;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px #d9ccf6,0 12px 26px -14px rgba(60,40,120,.4)}
 .note.ok em{background:linear-gradient(180deg,#f3edff,#dccffa);color:#5b3cc4;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 0 0 1px #cdbff2}
 .og{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
@@ -307,7 +312,7 @@ button.cta{border:0;cursor:pointer;font-family:inherit}
       <div class="card night"><h3>Wingmann is old-school dating</h3><p>We don't sell people on looks. We show personality.</p><ul><li>The letter is how two people first get to see each other</li><li>It all happens offline</li><li>Dating in real life is the goal, and only serious, intent-based dating</li></ul></div>
     </div>
     </div>
-  <div class="take" style="margin-top:16px;padding:16px 24px;font-size:16px"><b>Why desk research</b>The best way would have been user research: find where users actually face friction, then draw insights from that. We didn't have the time for it in this assignment. So we did desk research instead, learning from existing apps and from the mental models people already carry.</div>
+  <div class="dr"><h3>Best method: <mark>user research</mark>.<br>Next best: <mark class="n">desk research</mark>.</h3><p>User research shows where people actually face friction, and insights come from that. We didn't have the time for it in this assignment. So we learned from existing apps and from the mental models people already carry.</p></div>
   </div>
 </div></div></section>
 
