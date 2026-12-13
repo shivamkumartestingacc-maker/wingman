@@ -1182,3 +1182,8 @@
 @media (prefers-reduced-motion:reduce){.hn .w4-o,.hn .w4-e,.hn .w4-gl,.hn .w4-lg,.hn .w4-tx,.hn .w4-b{animation:none;opacity:1}.hn .w4-gl{opacity:.35}}
 
 .hn .w4-e .mc{scale:.46;box-shadow:0 10px 18px -8px rgba(60,30,130,.5),0 0 0 1px rgba(91,60,196,.18)}
+
+/* journey header: solid black under the status bar */
+.hn .body.jx:before{content:"";position:absolute;left:0;right:0;top:0;height:50px;background:#000;z-index:7}
+.hn .jr-who{padding-top:14px}
+.hn .jx-sb{position:absolute;left:0;right:0;top:0;z-index:9;color:#fff}.hn .jx-sb .stb{color:#fff}.hn .jx-sb .stb svg{fill:#fff;stroke:none}
