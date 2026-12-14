@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigged hand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--or:#f5925f;--bg:#0b0b0c;--pn:#1b1b1d;--ln:#2c2c2f;--tx:#f2f2f2;--mu:#9a9aa0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 30% 40%,#161618,#050505 70%);color:var(--tx);font-family:Jost,system-ui,sans-serif;overflow:hidden}
+canvas{display:block}
+.panel{position:fixed;right:4vw;top:50%;transform:translateY(-50%);width:300px;background:var(--pn);border:1px solid var(--ln);border-radius:24px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tabs{display:flex;background:#141416;border-radius:14px;padding:4px;gap:4px}
+.tabs button{flex:1;height:38px;border:0;border-radius:10px;background:none;color:var(--mu);font:500 15px Jost,sans-serif;cursor:pointer}
+.tabs button.on{background:#2a2a2d;color:var(--tx)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+.hd b{font-weight:500;font-size:16px}
+.hd button,.hd span{background:none;border:0;color:var(--mu);font:14px Jost,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:60px 1fr 42px;align-items:center;gap:10px;height:34px;font-size:15px}
+.row output{text-align:right;color:var(--mu);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:2px;background:linear-gradient(var(--or),var(--or)) 0/var(--p,0%) 100% no-repeat,#3a3a3e;outline:0;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--or);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--or);cursor:pointer}
+input.w::-webkit-slider-thumb{background:#eee}
+input.w::-moz-range-thumb{background:#eee}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 4px}
+.presets button{height:44px;border:1px solid var(--ln);border-radius:10px;background:#18181a;color:var(--mu);font:13px Jost,sans-serif;cursor:pointer}
+.presets button.on{border-color:var(--or);color:var(--or)}
+.light{display:grid;grid-template-columns:auto 1fr 40px;gap:12px;align-items:center;border-top:1px solid var(--ln);margin-top:14px;padding-top:14px;font-size:15px}
+.light output{text-align:right;color:var(--mu)}
+.times{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;margin-top:10px}
+.ctl{display:flex;align-items:center;gap:6px;margin-top:14px}
+.play{width:40px;height:40px;border-radius:50%;border:0;background:var(--or);color:#111;font:600 14px Jost,sans-serif;cursor:pointer;margin-right:auto}
+.spd{height:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--mu);font:14px Jost,sans-serif;cursor:pointer}
+.spd.on{background:#2a2a2d;color:var(--tx)}
+select{width:100%;height:36px;border-radius:10px;border:1px solid var(--ln);background:#141416;color:var(--tx);font:14px Jost,sans-serif;padding:0 10px;margin-top:4px}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;font-size:12px;color:var(--mu)}
+.read div{background:#141416;border-radius:8px;padding:6px 8px}
+.read b{display:block;color:var(--tx);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.mats{position:fixed;left:6vw;bottom:72px;display:flex;align-items:center;gap:4px;background:rgba(27,27,29,.85);border:1px solid var(--ln);border-radius:40px;padding:6px}
+.mats button{display:flex;align-items:center;gap:9px;height:44px;padding:0 18px;border:0;border-radius:30px;background:none;color:var(--tx);font:16px Jost,sans-serif;cursor:pointer}
+.mats button.on{background:#2c2c2f}
+.mats i{width:20px;height:20px;border-radius:50%}
+.mats hr{width:1px;height:24px;border:0;background:var(--ln);margin:0 4px}
+.hint{position:fixed;left:6vw;bottom:30px;width:380px;text-align:center;color:var(--mu);font-size:14px}
+.stats{position:fixed;right:4vw;bottom:30px;color:var(--mu);font-size:14px}
+.stats b{color:var(--tx);font-weight:500}
+[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="panel">
+  <div class="tabs"><button class="on" data-tab="pose">Pose</button><button data-tab="motion">Motion</button></div>
+  <section id="pose">
+    <div class="hd"><b>Finger curl</b><button id="reset">Reset</button></div>
+    <div id="sliders"></div>
+    <div class="presets" id="presets"></div>
+  </section>
+  <section id="motion" hidden>
+    <select id="clip"></select>
+    <div class="hd"><b id="clipname">Recorded motion</b><span id="frame">0 / 210</span></div>
+    <input type="range" id="scrub" min="0" max="209" value="0">
+    <div class="times"><span id="tnow">0.00 s</span><span id="tend">7.00 s</span></div>
+    <div class="ctl"><button class="play" id="play">||</button><button class="spd" data-s=".25">0.25×</button><button class="spd" data-s=".5">0.5×</button><button class="spd on" data-s="1">1×</button></div>
+    <div class="read" id="read"></div>
+  </section>
+  <div class="light">Light angle <input type="range" class="w" id="light" min="-90" max="90" value="-26"><output id="lightv">-26°</output></div>
+</div>
+<div class="mats"><button class="on" data-m="skin"><i style="background:radial-gradient(circle at 35% 35%,#f2b393,#b86b4b)"></i>Skin</button><button data-m="clay"><i style="background:radial-gradient(circle at 35% 35%,#fff,#9a9a9a)"></i>Clay</button><button data-m="wire"><i style="background:repeating-conic-gradient(#7aa3c4 0 15deg,#20384d 0 30deg)"></i>Wireframe</button><hr><button id="home" title="Reset view">&#8635;</button></div>
+<div class="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</div>
+<div class="stats"><b id="nv">0</b> vertices &nbsp; <b id="nt">0</b> triangles</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.25;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 18; controls.maxDistance = 70;
+const home = () => { camera.position.set(0, 3.5, 54); controls.target.set(0, 3.5, 0); controls.update(); };
+home();
+
+const key = new THREE.DirectionalLight(0xfff1e6, 3.2);
+const rim = new THREE.DirectionalLight(0xffd2c0, 1.4); rim.position.set(-10, 8, -14);
+scene.add(key, rim, new THREE.HemisphereLight(0xffffff, 0x1a1210, 0.3));
+const setLight = a => { const r = a * Math.PI / 180; key.position.set(Math.sin(r) * 22, 14, Math.cos(r) * 22); };
+
+// ---------- materials ----------
+const srgb = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace);
+const SKIN = srgb(.85, .58, .47), TIP = srgb(.88, .45, .42), PALM = srgb(.9, .64, .55);
+const mats = {
+  skin: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .52, sheen: .6, sheenColor: 0xff8a6a, sheenRoughness: .5, clearcoat: .08, clearcoatRoughness: .6 }),
+  nail: new THREE.MeshPhysicalMaterial({ color: srgb(.9, .62, .58), roughness: .45, clearcoat: .15 }),
+  clay: new THREE.MeshStandardMaterial({ color: 0xd8d3cc, roughness: .85 }),
+  wire: new THREE.MeshBasicMaterial({ color: 0x8fb4d4, wireframe: true, transparent: true, opacity: .55 }),
+};
+const meshes = [];
+const track = (m, nail) => (m.userData.nail = nail, meshes.push(m), m);
+const setMat = mode => meshes.forEach(m => m.material = mode === 'skin' ? (m.userData.nail ? mats.nail : mats.skin) : mats[mode]);
+
+function paint(geo, fn) {
+  const p = geo.attributes.position, c = new Float32Array(p.count * 3), col = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { fn(col, p.getX(i), p.getY(i), p.getZ(i)); col.toArray(c, i * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+}
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// ---------- hand ----------
+const wrist = new THREE.Group();       // pivot for whole-hand rotation (rx, ry, rz)
+wrist.position.y = -6;
+scene.add(wrist);
+const palm = new THREE.Group(); palm.position.y = 4.6; wrist.add(palm);
+
+// palm: superellipsoid "pillow", tapered toward wrist, domed + thenar/hypothenar pads on the palm side (+z)
+{
+  const g = new THREE.SphereGeometry(1, 72, 56);
+  const p = g.attributes.position, se = v => Math.sign(v) * Math.abs(v) ** 0.55;
+  for (let i = 0; i < p.count; i++) {
+    let x = se(p.getX(i)) * 4.2, y = se(p.getY(i)) * 4.7, z = se(p.getZ(i)) * 1.35;
+    const v = (y + 4.7) / 9.4;
+    x *= 0.76 + 0.24 * v;
+    if (z > 0) {
+      const k = z / 1.35;
+      z += k * (0.45 * (1 - (x / 4.2) ** 2) * Math.sin(Math.PI * Math.min(1, v * 1.15))
+        + 0.75 * Math.exp(-((x - 2.4) ** 2 + (y + 2.3) ** 2) / 4.5)
+        + 0.4 * Math.exp(-((x + 2.6) ** 2 + (y + 1.2) ** 2) / 5));
+    }
+    if (x < 0) y -= 0.6 * Math.max(0, v - 0.6) * (-x / 4.2);     // pinky side sits lower
+    p.setXYZ(i, x, y, z);
+  }
+  g.computeVertexNormals();
+  paint(g, (c, x, y) => c.copy(SKIN).lerp(PALM, 0.5 * Math.exp(-(x * x + (y + 0.5) ** 2) / 10)));
+  palm.add(track(new THREE.Mesh(g)));
+}
+// forearm
+{
+  const g = new THREE.CylinderGeometry(3.05, 3.3, 16, 48, 12, true);
+  g.scale(1, 1, 0.52); g.translate(0, -8 - 2.8, 0);
+  paint(g, (c, x, y) => c.copy(SKIN).lerp(PALM, sstep(-10, -4, y)));
+  palm.add(track(new THREE.Mesh(g)));
+}
+
+// one skinned digit: lathe profile around Y, 4 bones [anchor, proximal, middle, distal]
+function digit({ pos, rot, len, r0, r1, flat = 0.84 }) {
+  const L = len[0] + len[1] + len[2], pts = [];
+  const base = -r0 * 1.6;
+  pts.push(new THREE.Vector2(0, base));
+  for (let i = 0; i <= 3; i++) { const a = i / 3 * Math.PI / 2; pts.push(new THREE.Vector2(r0 * Math.sin(a) * 0.95, base + r0 * 0.6 * (1 - Math.cos(a)))); }
+  const joints = [0, len[0], len[0] + len[1]];
+  const N = 40, yTop = L - r1;
+  for (let i = 1; i <= N; i++) {
+    const y = base + r0 * 0.6 + (yTop - base - r0 * 0.6) * i / N;
+    let r = THREE.MathUtils.lerp(r0, r1, Math.max(0, y) / L);
+    for (const j of joints.slice(1)) r *= 1 + 0.07 * Math.exp(-(((y - j) / (r0 * 0.6)) ** 2));   // knuckle bulge
+    pts.push(new THREE.Vector2(r, y));
+  }
+  for (let i = 1; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push(new THREE.Vector2(r1 * Math.cos(a), yTop + r1 * Math.sin(a) * 1.15)); }
+  const g = new THREE.LatheGeometry(pts, 32);
+  g.scale(1, 1, flat);
+
+  const p = g.attributes.position, si = [], sw = [];
+  const b = r0 * 0.7;
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i);
+    const s0 = sstep(-b * 1.4, b * 0.6, y), s1 = sstep(joints[1] - b, joints[1] + b, y), s2 = sstep(joints[2] - b, joints[2] + b, y);
+    si.push(0, 1, 2, 3); sw.push(1 - s0, s0 * (1 - s1), s1 * (1 - s2), s2);
+  }
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+  g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+  paint(g, (c, x, y) => c.copy(SKIN).lerp(TIP, sstep(L * 0.55, L, y)));
+
+  const bones = [0, 1, 2, 3].map(() => new THREE.Bone());
+  bones[0].add(bones[1]); bones[1].add(bones[2]); bones[2].add(bones[3]);
+  bones[2].position.y = len[0]; bones[3].position.y = len[1];
+  const mesh = track(new THREE.SkinnedMesh(g));
+  mesh.position.set(...pos); mesh.rotation.set(...rot);
+  mesh.add(bones[0]);
+  mesh.userData.bones = bones;
+  // nail on the back (-z) of the distal bone
+  const nail = track(new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12)), true);
+  nail.scale.set(r1 * 0.72, len[2] * 0.4, 0.09);
+  nail.position.set(0, len[2] * 0.56, -r1 * flat * 0.88);
+  bones[3].add(nail);
+  palm.add(mesh);
+  return mesh;
+}
+
+const fingers = {
+  index:  digit({ pos: [2.85, 4.2, 0], rot: [0, 0, -0.07], len: [3.9, 2.3, 2.0], r0: .92, r1: .72 }),
+  middle: digit({ pos: [0.95, 4.45, 0], rot: [0, 0, 0], len: [4.3, 2.7, 2.1], r0: .95, r1: .74 }),
+  ring:   digit({ pos: [-0.95, 4.2, 0], rot: [0, 0, 0.05], len: [4.1, 2.6, 2.0], r0: .88, r1: .7 }),
+  pinky:  digit({ pos: [-2.8, 3.55, 0], rot: [0, 0, 0.13], len: [3.2, 1.9, 1.8], r0: .76, r1: .62 }),
+};
+// thumb: base low on the palm (CMC), rests pointing up and out toward +x
+const thumb = digit({ pos: [3.0, -2.4, 0.4], rot: [0.15, -0.55, -0.5], len: [3.6, 2.7, 2.3], r0: 1.4, r1: .86, flat: .9 });
+
+wrist.updateMatrixWorld(true);
+for (const m of [...Object.values(fingers), thumb]) m.bind(new THREE.Skeleton(m.userData.bones));
+
+// counts
+{
+  let v = 0, t = 0;
+  meshes.forEach(m => { const g = m.geometry; v += g.attributes.position.count; t += (g.index ? g.index.count : g.attributes.position.count) / 3; });
+  nv.textContent = v.toLocaleString(); nt.textContent = t.toLocaleString();
+}
+
+// ---------- pose state ----------
+const D = Math.PI / 180;
+const KEYS = ['thumb', 'index', 'middle', 'ring', 'pinky'];
+const ZERO = { rx: 0, ry: 0, rz: 0, thumb: 0, index: 0, middle: 0, ring: 0, pinky: 0 };
+const cur = { ...ZERO }, target = { ...ZERO };
+
+function apply(s) {
+  for (const k of KEYS.slice(1)) {
+    const c = s[k] / 100, [, b1, b2, b3] = fingers[k].userData.bones;
+    b1.rotation.x = c * 85 * D; b2.rotation.x = c * 100 * D; b3.rotation.x = c * 70 * D;
+  }
+  // thumb: two pivots that matter — CMC (b1, swings across palm) and MCP/IP (b2,b3, bend)
+  const c = s.thumb / 100, [, t1, t2, t3] = thumb.userData.bones;
+  t1.rotation.set(c * 52 * D, c * 12 * D, c * 26 * D);
+  t2.rotation.set(c * 42 * D, 0, c * 12 * D);
+  t3.rotation.x = c * 60 * D;
+  wrist.rotation.set(s.rx * D, s.ry * D, s.rz * D, 'YXZ');
+}
+
+// ---------- pose UI ----------
+const PRESETS = {
+  Relax: { thumb: 22, index: 18, middle: 24, ring: 30, pinky: 36 },
+  Open:  { thumb: 0, index: 0, middle: 0, ring: 0, pinky: 0 },
+  Fist:  { thumb: 80, index: 100, middle: 100, ring: 100, pinky: 100 },
+  Peace: { thumb: 75, index: 0, middle: 0, ring: 100, pinky: 100 },
+  Point: { thumb: 75, index: 0, middle: 100, ring: 100, pinky: 100 },
+};
+const inputs = {};
+for (const k of KEYS) {
+  const row = document.createElement('label'); row.className = 'row';
+  row.innerHTML = `<span>${k[0].toUpperCase() + k.slice(1)}</span><input type="range" min="0" max="100" value="0"><output>0%</output>`;
+  const inp = row.querySelector('input');
+  inp.oninput = () => { stop(); target[k] = +inp.value; markPreset(); };
+  inputs[k] = inp; sliders.append(row);
+}
+for (const name in PRESETS) {
+  const b = document.createElement('button'); b.textContent = name; b.dataset.p = name;
+  b.onclick = () => { stop(); Object.assign(target, PRESETS[name], { rx: 0, ry: 0, rz: 0 }); markPreset(); };
+  presets.append(b);
+}
+function markPreset() {
+  presets.querySelectorAll('button').forEach(b => b.classList.toggle('on', KEYS.every(k => Math.round(target[k]) === PRESETS[b.dataset.p][k])));
+}
+reset.onclick = () => { stop(); Object.assign(target, ZERO); markPreset(); };
+function syncSliders() {
+  for (const k of KEYS) {
+    const v = Math.round(cur[k]), inp = inputs[k];
+    if (document.activeElement !== inp) inp.value = v;
+    inp.style.setProperty('--p', inp.value + '%'); inp.nextElementSibling.textContent = v + '%';
+  }
+}
+
+// ---------- motion clips (keyframes; values: degrees + curl %) ----------
+const K = (t, rx, ry, rz, thumb, index, middle, ring, pinky) => ({ t, rx, ry, rz, thumb, index, middle, ring, pinky });
+const CLIPS = {
+  'Recorded motion': [
+    K(0, 0, 0, 0, 0, 0, 0, 0, 0), K(1, -18, 32, 10, 28, 35, 25, 15, 10), K(1.8, -10, 22, 6, 30, 10, 30, 45, 58),
+    K(2.6, 0, -15, -5, 80, 100, 100, 100, 100), K(3.4, 6, -25, -8, 75, 0, 0, 100, 100), K(4.2, 0, 0, 0, 20, 5, 0, 0, 5),
+    K(5, -6, 18, 4, 75, 0, 100, 100, 100), K(5.8, 10, -12, -6, 40, 50, 60, 70, 80), K(7, 0, 0, 0, 0, 0, 0, 0, 0)],
+  'Tap': [
+    K(0, 22, -10, 0, 75, 8, 100, 100, 100), K(.3, 26, -10, 0, 75, 42, 100, 100, 100), K(.45, 22, -10, 0, 75, 8, 100, 100, 100),
+    K(.9, 22, -10, 0, 75, 8, 100, 100, 100), K(1.2, 26, -10, 0, 75, 42, 100, 100, 100), K(1.35, 22, -10, 0, 75, 8, 100, 100, 100),
+    K(2.4, 22, -10, 0, 75, 8, 100, 100, 100)],
+  'Scroll (thumb)': [
+    K(0, -12, -35, 4, 15, 55, 62, 68, 74), K(.6, -12, -35, 4, 70, 55, 62, 68, 74), K(.75, -12, -35, 4, 70, 55, 62, 68, 74),
+    K(1.4, -12, -35, 4, 15, 55, 62, 68, 74), K(1.5, -12, -35, 4, 15, 55, 62, 68, 74), K(2.1, -12, -35, 4, 70, 55, 62, 68, 74),
+    K(2.25, -12, -35, 4, 70, 55, 62, 68, 74), K(3, -12, -35, 4, 15, 55, 62, 68, 74)],
+  'Count': [
+    K(0, 0, 0, 0, 80, 100, 100, 100, 100), K(.8, 0, 0, 0, 80, 0, 100, 100, 100), K(1.6, 0, 0, 0, 80, 0, 0, 100, 100),
+    K(2.4, 0, 0, 0, 80, 0, 0, 0, 100), K(3.2, 0, 0, 0, 80, 0, 0, 0, 0), K(4, 0, 0, 0, 0, 0, 0, 0, 0), K(5, 0, 0, 0, 80, 100, 100, 100, 100)],
+};
+function sample(keys, t) {
+  let i = 0; while (i < keys.length - 2 && t >= keys[i + 1].t) i++;
+  const a = keys[i], b = keys[i + 1], u = sstep(0, 1, (t - a.t) / (b.t - a.t)), o = {};
+  for (const k in ZERO) o[k] = a[k] + (b[k] - a[k]) * u;
+  return o;
+}
+const FPS = 30;
+let clip = 'Recorded motion', mt = 0, playing = false, speed = 1;
+for (const n in CLIPS) clipEl().append(new Option(n, n));
+function clipEl() { return document.getElementById('clip'); }
+const dur = () => CLIPS[clip].at(-1).t;
+function setClip(n) { clip = n; mt = 0; clipname.textContent = n; scrub.max = Math.round(dur() * FPS) - 1; tend.textContent = dur().toFixed(2) + ' s'; }
+clipEl().onchange = e => { setClip(e.target.value); start(); };
+function start() { playing = true; play.textContent = '||'; }
+function stop() { playing = false; play.textContent = '▶'; }
+play.onclick = () => playing ? stop() : start();
+scrub.oninput = () => { stop(); mt = scrub.value / FPS; };
+document.querySelectorAll('.spd').forEach(b => b.onclick = () => {
+  speed = +b.dataset.s; document.querySelectorAll('.spd').forEach(x => x.classList.toggle('on', x === b));
+});
+const readEl = document.getElementById('read');
+function syncMotion() {
+  const f = Math.min(+scrub.max, Math.floor(mt * FPS));
+  if (document.activeElement !== scrub) scrub.value = f;
+  scrub.style.setProperty('--p', (f / scrub.max * 100) + '%');
+  frame.textContent = `${f + 1} / ${+scrub.max + 1}`; tnow.textContent = mt.toFixed(2) + ' s';
+  readEl.innerHTML = [['Rot X', cur.rx, '°'], ['Rot Y', cur.ry, '°'], ['Rot Z', cur.rz, '°'], ...KEYS.map(k => [k[0].toUpperCase() + k.slice(1), cur[k], '%'])]
+    .map(([n, v, u]) => `<div>${n}<b>${Math.round(v)}${u}</b></div>`).join('');
+}
+
+// ---------- tabs / materials / light ----------
+let tab = 'pose';
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('pose').hidden = tab !== 'pose'; document.getElementById('motion').hidden = tab !== 'motion';
+  if (tab === 'motion') { setClip(clip); start(); } else { stop(); Object.assign(target, cur); }
+});
+document.querySelectorAll('.mats [data-m]').forEach(b => b.onclick = () => {
+  setMat(b.dataset.m); document.querySelectorAll('.mats [data-m]').forEach(x => x.classList.toggle('on', x === b));
+});
+document.getElementById('home').onclick = home;
+const lightEl = document.getElementById('light');
+lightEl.oninput = () => { setLight(+lightEl.value); lightv.textContent = lightEl.value + '°'; lightEl.style.setProperty('--p', (+lightEl.value + 90) / 1.8 + '%'); };
+lightEl.oninput();
+setMat('skin'); setClip(clip); stop(); markPreset();
+
+// Scriptable API, e.g. hand.set({index: 60}), hand.play('Tap')
+window.hand = {
+  set(p) { stop(); Object.assign(target, p); markPreset(); },
+  play(n = clip) { document.querySelector('[data-tab=motion]').click(); clipEl().value = n; setClip(n); start(); },
+  stop, clips: Object.keys(CLIPS), state: cur,
+};
+
+// ---------- loop ----------
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h); camera.aspect = w / h;
+  if (w > 900) camera.setViewOffset(w, h, w * 0.2, 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (tab === 'motion') {
+    if (playing) mt = (mt + dt * speed) % dur();
+    Object.assign(cur, sample(CLIPS[clip], mt)); syncMotion();
+  } else {
+    const k = 1 - Math.exp(-dt * 12);
+    for (const n in cur) cur[n] += (target[n] - cur[n]) * k;
+  }
+  apply(cur); syncSliders();
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
