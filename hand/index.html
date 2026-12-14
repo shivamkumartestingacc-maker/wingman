@@ -72,7 +72,7 @@ select{width:100%;height:36px;border-radius:10px;border:1px solid var(--ln);back
   </section>
   <div class="light">Light angle <input type="range" class="w" id="light" min="-90" max="90" value="-26"><output id="lightv">-26°</output></div>
 </div>
-<div class="mats"><button class="on" data-m="skin"><i style="background:radial-gradient(circle at 35% 35%,#f2b393,#b86b4b)"></i>Skin</button><button data-m="clay"><i style="background:radial-gradient(circle at 35% 35%,#fff,#9a9a9a)"></i>Clay</button><button data-m="wire"><i style="background:repeating-conic-gradient(#7aa3c4 0 15deg,#20384d 0 30deg)"></i>Wireframe</button><hr><button id="home" title="Reset view">&#8635;</button></div>
+<div class="mats"><button class="on" data-m="skin"><i style="background:radial-gradient(circle at 35% 35%,#f2b393,#b86b4b)"></i>Skin</button><button data-m="clay"><i style="background:radial-gradient(circle at 35% 35%,#fff,#9a9a9a)"></i>Clay</button><button data-m="points"><i style="background:radial-gradient(circle,#ffc3a8 1.5px,transparent 2px) 0 0/5px 5px,#2a1d18"></i>Points</button><button data-m="wire"><i style="background:repeating-conic-gradient(#7aa3c4 0 15deg,#20384d 0 30deg)"></i>Wireframe</button><hr><button id="home" title="Reset view">&#8635;</button></div>
 <div class="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</div>
 <div class="stats"><b id="nv">0</b> vertices &nbsp; <b id="nt">0</b> triangles</div>
 
@@ -113,7 +113,12 @@ const mats = {
 };
 const meshes = [];
 const track = (m, nail) => (m.userData.nail = nail, meshes.push(m), m);
-const setMat = mode => meshes.forEach(m => m.material = mode === 'skin' ? (m.userData.nail ? mats.nail : mats.skin) : mats[mode]);
+const setMat = mode => {
+  const pts = mode === 'points';
+  meshes.forEach(m => { m.visible = !pts; if (!pts) m.material = mode === 'skin' ? (m.userData.nail ? mats.nail : mats.skin) : mats[mode]; });
+  if (cloud) cloud.points.visible = pts;
+};
+let cloud;
 
 function paint(geo, fn) {
   const p = geo.attributes.position, c = new Float32Array(p.count * 3), col = new THREE.Color();
@@ -158,7 +163,7 @@ const palm = new THREE.Group(); palm.position.y = 4.6; wrist.add(palm);
 }
 
 // one skinned digit: lathe profile around Y, 4 bones [anchor, proximal, middle, distal]
-function digit({ pos, rot, len, r0, r1, flat = 0.84 }) {
+function digit({ pos, rot, order = 'XYZ', len, r0, r1, flat = 0.84 }) {
   const L = len[0] + len[1] + len[2], pts = [];
   const base = -r0 * 1.6;
   pts.push(new THREE.Vector2(0, base));
@@ -190,7 +195,7 @@ function digit({ pos, rot, len, r0, r1, flat = 0.84 }) {
   bones[0].add(bones[1]); bones[1].add(bones[2]); bones[2].add(bones[3]);
   bones[2].position.y = len[0]; bones[3].position.y = len[1];
   const mesh = track(new THREE.SkinnedMesh(g));
-  mesh.position.set(...pos); mesh.rotation.set(...rot);
+  mesh.position.set(...pos); mesh.rotation.set(...rot, order);
   mesh.add(bones[0]);
   mesh.userData.bones = bones;
   // nail on the back (-z) of the distal bone
@@ -209,10 +214,73 @@ const fingers = {
   pinky:  digit({ pos: [-2.8, 3.55, 0], rot: [0, 0, 0.13], len: [3.2, 1.9, 1.8], r0: .76, r1: .62 }),
 };
 // thumb: base low on the palm (CMC), rests pointing up and out toward +x
-const thumb = digit({ pos: [3.0, -2.4, 0.4], rot: [0.15, -0.55, -0.5], len: [3.6, 2.7, 2.3], r0: 1.4, r1: .86, flat: .9 });
+// Thumb is spun ~80° about its own long axis (Y first, order ZXY): its nail faces outward and
+// its bend axis lies across the palm plane, so it folds sideways over the palm, not toward the viewer.
+const thumb = digit({ pos: [2.75, -2.9, 0.1], rot: [0.55, -1.4, -0.6], order: 'ZXY', len: [3.5, 2.6, 2.3], r0: 1.12, r1: .84, flat: .88 });
 
 wrist.updateMatrixWorld(true);
 for (const m of [...Object.values(fingers), thumb]) m.bind(new THREE.Skeleton(m.userData.bones));
+
+// point cloud: area-weighted random samples on every surface, re-skinned each frame on the CPU
+cloud = (() => {
+  const N = 32000, v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const parts = meshes.map(m => ({ m, pos: new Float32Array(m.geometry.attributes.position.count * 3) }));
+  const world = () => parts.forEach(({ m, pos }) => {
+    const P = m.geometry.attributes.position;
+    for (let i = 0; i < P.count; i++) {
+      if (m.isSkinnedMesh) m.getVertexPosition(i, v); else v.fromBufferAttribute(P, i);
+      v.applyMatrix4(m.matrixWorld).toArray(pos, i * 3);
+    }
+  });
+  world();
+  const tri = [], cum = [];
+  let total = 0;
+  parts.forEach(({ m, pos }, pi) => {
+    const g = m.geometry, I = g.index, n = I ? I.count : g.attributes.position.count;
+    for (let t = 0; t < n; t += 3) {
+      const i0 = I ? I.getX(t) : t, i1 = I ? I.getX(t + 1) : t + 1, i2 = I ? I.getX(t + 2) : t + 2;
+      a.fromArray(pos, i0 * 3); b.fromArray(pos, i1 * 3); c.fromArray(pos, i2 * 3);
+      total += b.sub(a).cross(c.sub(a)).length() / 2;
+      tri.push([pi, i0, i1, i2]); cum.push(total);
+    }
+  });
+  const S = new Int32Array(N * 4), W = new Float32Array(N * 3), col = new Float32Array(N * 3), tint = new THREE.Color();
+  for (let k = 0; k < N; k++) {
+    const r = Math.random() * total;
+    let lo = 0, hi = cum.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] < r) lo = mid + 1; else hi = mid; }
+    S.set(tri[lo], k * 4);
+    let u = Math.random(), w = Math.random(); if (u + w > 1) { u = 1 - u; w = 1 - w; }
+    W.set([1 - u - w, u, w], k * 3);
+    const C = parts[tri[lo][0]].m.geometry.attributes.color;
+    if (C) tint.fromBufferAttribute(C, tri[lo][1]); else tint.copy(mats.nail.color);
+    tint.multiplyScalar(1.5).toArray(col, k * 3);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const dot = document.createElement('canvas'); dot.width = dot.height = 32;
+  const cx = dot.getContext('2d'), gr = cx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, '#fff'); gr.addColorStop(.4, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 32, 32);
+  const points = new THREE.Points(geo, new THREE.PointsMaterial({ size: .2, map: new THREE.CanvasTexture(dot), vertexColors: true,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8 }));
+  points.frustumCulled = false; points.visible = false;
+  scene.add(points);
+  const out = geo.attributes.position.array;
+  return {
+    points,
+    update() {
+      world();
+      for (let k = 0; k < N; k++) {
+        const pos = parts[S[k * 4]].pos, w0 = W[k * 3], w1 = W[k * 3 + 1], w2 = W[k * 3 + 2];
+        const i0 = S[k * 4 + 1] * 3, i1 = S[k * 4 + 2] * 3, i2 = S[k * 4 + 3] * 3;
+        for (let d = 0; d < 3; d++) out[k * 3 + d] = pos[i0 + d] * w0 + pos[i1 + d] * w1 + pos[i2 + d] * w2;
+      }
+      geo.attributes.position.needsUpdate = true;
+    },
+  };
+})();
 
 // counts
 {
@@ -234,9 +302,9 @@ function apply(s) {
   }
   // thumb: two pivots that matter — CMC (b1, swings across palm) and MCP/IP (b2,b3, bend)
   const c = s.thumb / 100, [, t1, t2, t3] = thumb.userData.bones;
-  t1.rotation.set(c * 52 * D, c * 12 * D, c * 26 * D);
-  t2.rotation.set(c * 42 * D, 0, c * 12 * D);
-  t3.rotation.x = c * 60 * D;
+  t1.rotation.set(c * 34 * D, 0, -c * 30 * D);   // CMC: swing across palm + opposition toward viewer
+  t2.rotation.set(c * 40 * D, 0, -c * 6 * D);
+  t3.rotation.x = c * 62 * D;
   wrist.rotation.set(s.rx * D, s.ry * D, s.rz * D, 'YXZ');
 }
 
@@ -365,6 +433,7 @@ renderer.setAnimationLoop(() => {
     for (const n in cur) cur[n] += (target[n] - cur[n]) * k;
   }
   apply(cur); syncSliders();
+  if (cloud.points.visible) { scene.updateMatrixWorld(); cloud.update(); }
   controls.update(); renderer.render(scene, camera);
 });
 </script>
