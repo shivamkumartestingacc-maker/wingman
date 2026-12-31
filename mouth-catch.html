@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mouth Catch</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#111;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}
+#stage{position:relative;width:min(96vw,960px);aspect-ratio:4/3;background:#000;border-radius:16px;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:clamp(18px,3vw,30px);font-weight:700;padding:8px 18px;border-radius:999px;background:#0008;opacity:0;transition:opacity .2s;white-space:nowrap}
+#toast.ok{color:#7bf0a8}#toast.miss{color:#ff8c8c}
+#hud{font-size:20px}
+button{font:600 18px system-ui;padding:12px 28px;border:0;border-radius:999px;background:#fff;color:#111;cursor:pointer}
+#msg{opacity:.7;font-size:14px}
+</style></head><body>
+<div id="stage"><video id="v" playsinline muted></video><canvas id="c"></canvas><div id="toast"></div></div>
+<div id="hud">Eaten: <b id="eat">0</b> · Missed: <b id="miss">0</b></div>
+<button id="go">Start camera</button>
+<div id="msg">Open your mouth wide to catch falling food. Keep it closed and it falls past.</div>
+<script type="module">
+import {FaceLandmarker,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+const FOODS=[["grapes","🍇",1.1],["cookie","🍪",1.6],["apple","🍎",1.4],["pizza","🍕",1.8],["donut","🍩",1.5],["banana","🍌",1.2]]; // [name, emoji, fall speed in %height/s... see SPEED]
+const SPEED=.16; // canvas heights per second at speed 1
+const $=id=>document.getElementById(id), v=$("v"), cv=$("c"), ctx=cv.getContext("2d"), toast=$("toast");
+let items=[],mouth=null,lastT=0,spawnT=0,eaten=0,missed=0,landmarker,tt;
+const say=(t,c)=>{toast.textContent=t;toast.className=c;toast.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>toast.style.opacity=0,1200)};
+
+$("go").onclick=async()=>{
+  $("go").disabled=true;$("go").textContent="Loading…";
+  try{
+    const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    landmarker=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
+    v.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"}});
+    await v.play();
+    $("go").style.display="none";requestAnimationFrame(loop);
+  }catch(e){$("msg").textContent="Failed: "+e.message+" (camera needs https or localhost, and permission)";$("go").disabled=false;$("go").textContent="Retry"}
+};
+
+function loop(t){
+  const dt=Math.min((t-lastT)/1000,.1);lastT=t;
+  const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight;
+  // mouth: landmarks 13/14 inner lips, 61/291 corners; jawOpen blendshape decides open
+  const r=landmarker.detectForVideo(v,t);
+  mouth=null;
+  if(r.faceLandmarks[0]){
+    const L=r.faceLandmarks[0],p=i=>[(1-L[i].x)*W,L[i].y*H]; // x flipped: video is mirrored
+    const a=p(13),b=p(14),c1=p(61),c2=p(291);
+    const jaw=r.faceBlendshapes[0].categories.find(k=>k.categoryName==="jawOpen").score;
+    mouth={x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,rad:Math.hypot(c1[0]-c2[0],c1[1]-c2[1])*.75,open:jaw>.3};
+  }
+  // spawn
+  spawnT-=dt;
+  if(spawnT<=0){spawnT=1.1+Math.random()*1.2;const f=FOODS[Math.random()*FOODS.length|0];items.push({n:f[0],e:f[1],s:f[2],x:W*(.1+Math.random()*.8),y:-40})}
+  // update items
+  const size=Math.max(40,W*.07);ctx.font=size+"px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  items=items.filter(it=>{
+    it.y+=it.s*SPEED*H*dt;
+    if(mouth&&mouth.open&&Math.hypot(it.x-mouth.x,it.y-mouth.y)<mouth.rad){eaten++;$("eat").textContent=eaten;say("You ate "+it.n+" "+it.e,"ok");return false}
+    if(it.y>H+size){missed++;$("miss").textContent=missed;say("You missed the "+it.n,"miss");return false}
+    ctx.fillText(it.e,it.x,it.y);return true;
+  });
+  // mouth marker
+  if(mouth){ctx.strokeStyle=mouth.open?"#7bf0a8":"#fff6";ctx.lineWidth=3;ctx.beginPath();ctx.arc(mouth.x,mouth.y,mouth.rad,0,7);ctx.stroke()}
+  requestAnimationFrame(loop);
+}
+</script></body></html>
