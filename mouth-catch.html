@@ -17,7 +17,7 @@ button{font:600 18px system-ui;padding:12px 28px;border:0;border-radius:999px;ba
 <button id="go">Start camera</button>
 <div id="msg">Open your mouth wide to catch falling food. Keep it closed and it falls past.</div>
 <script type="module">
-import {FaceLandmarker,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+import {FaceLandmarker,FilesetResolver} from "./mouth-catch-assets/vision_bundle.mjs";
 const FOODS=[["grapes","🍇",1.1],["cookie","🍪",1.6],["apple","🍎",1.4],["pizza","🍕",1.8],["donut","🍩",1.5],["banana","🍌",1.2]]; // [name, emoji, fall speed in %height/s... see SPEED]
 const SPEED=.16; // canvas heights per second at speed 1
 const $=id=>document.getElementById(id), v=$("v"), cv=$("c"), ctx=cv.getContext("2d"), toast=$("toast");
@@ -27,12 +27,12 @@ const say=(t,c)=>{toast.textContent=t;toast.className=c;toast.style.opacity=1;cl
 $("go").onclick=async()=>{
   $("go").disabled=true;$("go").textContent="Loading…";
   try{
-    const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-    landmarker=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
+    const fs=await FilesetResolver.forVisionTasks("./mouth-catch-assets");
+    landmarker=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"./mouth-catch-assets/face_landmarker.task"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
     v.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"}});
     await v.play();
     $("go").style.display="none";requestAnimationFrame(loop);
-  }catch(e){$("msg").textContent="Failed: "+e.message+" (camera needs https or localhost, and permission)";$("go").disabled=false;$("go").textContent="Retry"}
+  }catch(e){$("msg").textContent="Failed: "+e.message+" (open via http://localhost, not file://; allow camera)";$("go").disabled=false;$("go").textContent="Retry"}
 };
 
 function loop(t){
