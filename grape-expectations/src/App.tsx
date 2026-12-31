@@ -23,10 +23,9 @@ const pct = (a: number[], p: number) => { const s = [...a].sort((x, y) => x - y)
 
 function cameraError(e: unknown): { title: string; msg: string } {
   const name = (e as { name?: string })?.name
-  // A frame without camera permission (some viewers) fails instantly, with no prompt at all.
-  const policy = (document as { featurePolicy?: { allowsFeature(f: string): boolean } }).featurePolicy
-  if (window !== window.top && policy && !policy.allowsFeature('camera'))
-    return { title: 'this window blocks the camera', msg: 'The viewer this page is open in does not allow camera access, so no permission prompt can appear. Run the game locally (npm run dev in grape-expectations) or from a normal browser tab.' }
+  // Inside the claude.ai viewer the first request is delegated: a prompt appears, allowing reloads the page, and the call itself still rejects.
+  if (window !== window.top && name === 'NotAllowedError')
+    return { title: 'allow the camera', msg: 'If a permission prompt appeared, allow it. The page reloads, then press “Turn camera on” again. No prompt? This viewer can’t share your camera, so run the game locally (npm run dev in grape-expectations).' }
   if (name === 'NotAllowedError' || name === 'SecurityError')
     return { title: 'camera is blocked', msg: 'Allow camera access using the camera icon in your browser’s address bar, then try again.' }
   if (name === 'NotFoundError' || name === 'OverconstrainedError' || name === 'DevicesNotFoundError')
