@@ -27,12 +27,14 @@ const say=(t,c)=>{toast.textContent=t;toast.className=c;toast.style.opacity=1;cl
 $("go").onclick=async()=>{
   $("go").disabled=true;$("go").textContent="Loading…";
   try{
-    const fs=await FilesetResolver.forVisionTasks("./mouth-catch-assets");
-    landmarker=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"./mouth-catch-assets/face_landmarker.task"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
+    $("msg").textContent="Asking for camera…";
     v.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"}});
     await v.play();
-    $("go").style.display="none";requestAnimationFrame(loop);
-  }catch(e){$("msg").textContent="Failed: "+e.message+" (open via http://localhost, not file://; allow camera)";$("go").disabled=false;$("go").textContent="Retry"}
+    $("msg").textContent="Loading face model…";
+    const fs=await FilesetResolver.forVisionTasks("./mouth-catch-assets");
+    landmarker=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"./mouth-catch-assets/face_landmarker.task"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
+    $("go").style.display="none";$("msg").textContent="Open your mouth wide to catch falling food. Keep it closed and it falls past.";requestAnimationFrame(loop);
+  }catch(e){$("msg").textContent="Failed at step ["+$("msg").textContent+"]: "+(e.name||"")+" "+e.message+" (open via http://localhost, not file://; allow camera)";$("go").disabled=false;$("go").textContent="Retry"}
 };
 
 function loop(t){
